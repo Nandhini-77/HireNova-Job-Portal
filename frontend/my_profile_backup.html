@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | HireNova</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F3F3F7;
+            color: #263653;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background: #182848;
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background: #7250B5;
+            padding: 10px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            background: #4F80DF;
+        }
+
+        /* Main Container */
+
+        .main-container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .page-heading {
+            color: #182848;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #718096;
+            margin-bottom: 25px;
+        }
+
+        /* Profile Header */
+
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 5px 20px rgba(24, 40, 72, 0.07);
+            border: 1px solid #E2E6F0;
+        }
+
+        .photo-section {
+            text-align: center;
+            min-width: 160px;
+        }
+
+        .profile-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #4F80DF;
+            background: #EAF0FF;
+        }
+
+        .default-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #182848, #4F80DF);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            font-weight: bold;
+            margin: auto;
+            border: 5px solid #E2E6F0;
+        }
+
+        .profile-details h2 {
+            color: #182848;
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+
+        .profile-details p {
+            color: #718096;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .account-badge {
+            display: inline-block;
+            margin-top: 10px;
+            background: #EAF0FF;
+            color: #4F80DF;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* Profile Completion */
+
+        .completion-card {
+            background: white;
+            margin-top: 22px;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid #E2E6F0;
+            box-shadow: 0 5px 18px rgba(24, 40, 72, 0.05);
+        }
+
+        .completion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 13px;
+        }
+
+        .completion-header h3 {
+            margin: 0;
+            color: #182848;
+        }
+
+        .completion-number {
+            color: #4F80DF;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .progress-background {
+            width: 100%;
+            height: 12px;
+            background: #E8ECF5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: {{ profile_completion }}%;
+            background: linear-gradient(90deg, #4F80DF, #7250B5);
+            border-radius: 20px;
+        }
+
+        .completion-card p {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        /* Information Cards */
+
+        .section-title {
+            color: #182848;
+            margin: 30px 0 18px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid #E2E6F0;
+            box-shadow: 0 5px 18px rgba(24, 40, 72, 0.05);
+        }
+
+        .info-card h3 {
+            color: #4F80DF;
+            margin-top: 0;
+            font-size: 17px;
+        }
+
+        .info-card p {
+            color: #263653;
+            line-height: 1.6;
+            margin-bottom: 0;
+            overflow-wrap: anywhere;
+        }
+
+        /* Settings Card */
+
+        .settings-card {
+            background: white;
+            margin-top: 25px;
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #E2E6F0;
+            box-shadow: 0 5px 18px rgba(24, 40, 72, 0.05);
+        }
+
+        .settings-card h2 {
+            color: #182848;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-top: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #263653;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .upload-label {
+            display: inline-block;
+            background: #4F80DF;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .upload-label:hover {
+            background: #7250B5;
+        }
+
+        .photo-input {
+            display: none;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 14px;
+            border: 1px solid #E2E6F0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4F80DF;
+            box-shadow: 0 0 0 3px rgba(79, 128, 223, 0.12);
+        }
+
+        .hint {
+            color: #8993A7;
+            font-size: 13px;
+            margin-top: 9px;
+        }
+
+        .save-btn {
+            background: #7250B5;
+            color: white;
+            border: none;
+            padding: 13px 27px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+
+        .save-btn:hover {
+            background: #4F80DF;
+        }
+
+        .success {
+            background: #E5F8EC;
+            color: #18743A;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: #182848;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #4F80DF;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 650px) {
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 16px 20px;
+            }
+
+            .main-container {
+                margin-top: 20px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>🚀 HireNova</h2>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    </div>
+
+    <div class="main-container">
+
+        <h1 class="page-heading">My Profile</h1>
+        <p class="page-subtitle">
+            Manage your professional information and build your career profile.
+        </p>
+
+        {% if profile_saved %}
+            <div class="success">
+                ✓ Your profile has been updated successfully!
+            </div>
+        {% endif %}
+
+        <!-- Profile Header -->
+
+        <div class="profile-card">
+
+            <div class="photo-section">
+
+                {% if user.profile_photo %}
+
+                    <img
+                        src="{{ url_for('static', filename='profile_photos/' + user.profile_photo) }}"
+                        class="profile-photo"
+                        alt="Profile Photo"
+                    >
+
+                {% else %}
+
+                    <div class="default-avatar">
+                        {{ user.full_name[0]|upper }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="profile-details">
+
+                <h2>{{ user.full_name }}</h2>
+
+                <p>
+                    Welcome to your HireNova professional profile!
+                </p>
+
+                <span class="account-badge">
+                    {{ user.user_type|replace('_', ' ')|title }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Profile Completion -->
+
+        <div class="completion-card">
+
+            <div class="completion-header">
+                <h3>Profile Completion</h3>
+
+                <span class="completion-number">
+                    {{ profile_completion }}%
+                </span>
+            </div>
+
+            <div class="progress-background">
+                <div class="progress-fill"></div>
+            </div>
+
+            <p>
+                Complete your profile to help employers understand your background.
+            </p>
+
+        </div>
+
+        <!-- Basic Information -->
+
+        <h2 class="section-title">Basic Information</h2>
+
+        <div class="info-grid">
+
+            <div class="info-card">
+                <h3>📧 Email Address</h3>
+                <p>{{ user.email }}</p>
+            </div>
+
+            <div class="info-card">
+                <h3>📱 Phone Number</h3>
+                <p>{{ user.phone or 'Not provided' }}</p>
+            </div>
+
+            <div class="info-card">
+                <h3>👤 Full Name</h3>
+                <p>{{ user.full_name }}</p>
+            </div>
+
+            <div class="info-card">
+                <h3>💼 Account Type</h3>
+                <p>{{ user.user_type|replace('_', ' ')|title }}</p>
+            </div>
+
+        </div>
+
+        <!-- Profile Settings -->
+
+        <div class="settings-card">
+
+            <h2>⚙️ Profile Settings</h2>
+
+            <p class="hint">
+                Update your profile photo and professional skills here.
+            </p>
+
+            <form
+                method="POST"
+                action="{{ url_for('my_profile') }}"
+                enctype="multipart/form-data"
+            >
+
+                <div class="form-group">
+
+                    <label>Upload Profile Photo</label>
+
+                    <label for="profile_photo" class="upload-label">
+                        📷 Choose Profile Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="profile_photo"
+                        name="profile_photo"
+                        class="photo-input"
+                        accept=".jpg,.jpeg,.png,.webp"
+                    >
+
+                    <p class="hint">
+                        Accepted formats: JPG, JPEG, PNG and WEBP.
+                    </p>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="skills">My Professional Skills</label>
+
+                    <textarea
+                        id="skills"
+                        name="skills"
+                        placeholder="Example: Python, HTML, CSS, JavaScript, MySQL"
+                    >{{ user.skills or '' }}</textarea>
+
+                    <p class="hint">
+                        Enter your skills separated by commas.
+                    </p>
+
+                </div>
+
+                <button type="submit" class="save-btn">
+                    Save Profile
+                </button>
+
+            </form>
+
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

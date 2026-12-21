@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Guidance | HireNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #101D3A;
+    --blue: #2563EB;
+    --background: #F4F7FC;
+    --text: #172554;
+    --muted: #64748B;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(9, 24, 55, 0.91),
+            rgba(21, 64, 115, 0.84),
+            rgba(8, 105, 130, 0.78)
+        ),
+        url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--navy);
+    padding: 15px 6%;
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    width: 180px;
+    height: auto;
+    display: block;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: white;
+    background: var(--blue);
+    padding: 11px 19px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.back-btn:hover {
+    background: #38BDF8;
+    transform: translateY(-2px);
+}
+
+/* MAIN */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* HERO */
+.hero {
+    min-height: 280px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(16, 29, 58, 0.94),
+            rgba(29, 78, 216, 0.68)
+        ),
+        url("{{ url_for('static', filename='images/career image.jpg') }}");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 45px;
+    color: white;
+    border-radius: 18px;
+    margin-bottom: 32px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(16, 29, 58, .15);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 31px;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.hero p {
+    font-size: 14px;
+    color: #DBEAFE;
+    line-height: 1.9;
+    max-width: 620px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 17px;
+    backdrop-filter: blur(5px);
+}
+
+/* SECTION */
+.section-heading {
+    margin-bottom: 20px;
+    color: white;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #DBEAFE;
+    font-size: 13px;
+}
+
+/* CAREER CARDS */
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.career-card {
+    background: white;
+    border: 1px solid #E5EAF3;
+    border-radius: 15px;
+    padding: 23px;
+    transition: .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.career-card::before {
+    content: "";
+    position: absolute;
+    height: 4px;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: var(--accent);
+}
+
+.career-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 13px 28px rgba(37, 99, 235, .18);
+    border-color: #BFDBFE;
+}
+
+.career-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--tint);
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin-bottom: 17px;
+    transition: .3s;
+}
+
+.career-card:hover .career-icon {
+    transform: scale(1.1) rotate(4deg);
+}
+
+.career-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.career-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    min-height: 61px;
+}
+
+.skill-label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.skill-tags span {
+    font-size: 10px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: var(--tint);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* CAREER JOURNEY */
+.road-section {
+    margin-top: 35px;
+}
+
+.road-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.road-card {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    border: 1px solid #E5EAF3;
+    transition: .3s;
+}
+
+.road-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 23px rgba(15, 23, 42, .15);
+}
+
+.road-number {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #EEF4FF;
+    color: var(--blue);
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.road-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.road-card p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* GUIDANCE BOX */
+.guidance-box {
+    margin-top: 30px;
+    background: white;
+    border-radius: 15px;
+    padding: 26px;
+    border: 1px solid #E5EAF3;
+}
+
+.guidance-box h2 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.guidance-box > p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.guidance-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.guidance-item {
+    display: flex;
+    gap: 12px;
+    background: #F8FAFF;
+    border-radius: 10px;
+    padding: 15px;
+    transition: .3s;
+}
+
+.guidance-item:hover {
+    background: #EEF4FF;
+    transform: translateX(4px);
+}
+
+.guidance-item span {
+    font-size: 20px;
+}
+
+.guidance-item h4 {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.guidance-item p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* CAREER REMINDER */
+.tip {
+    margin-top: 25px;
+    background: linear-gradient(120deg, #E8F0FF, #F1ECFF, #E5F6FC);
+    border: 1px solid #C7D8FF;
+    padding: 25px;
+    border-radius: 16px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
+    transition: .3s ease;
+}
+
+.tip:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(99, 102, 241, 0.16);
+    border-color: #A5B4FC;
+}
+
+.tip-icon {
+    font-size: 30px;
+    min-width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+    border-radius: 14px;
+}
+
+.tip h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+    color: #3730A3;
+    font-weight: 800;
+}
+
+.tip p {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #DBEAFE;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .career-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .road-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .career-grid,
+    .road-grid,
+    .guidance-list {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 28px;
+        min-height: 250px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .logo img {
+        width: 135px;
+    }
+
+    .navbar {
+        padding: 14px 5%;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .tip {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .tip-icon {
+        min-width: 45px;
+        height: 45px;
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">
+        <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}" alt="HireNova Logo">
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">HIRENOVA CAREER DEVELOPMENT</span>
+            <h1>Career Guidance Centre 🎯</h1>
+            <p>
+                Discover your potential, explore different IT career paths
+                and understand the skills needed to achieve your professional
+                goals. Your career journey starts with the right direction.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Explore IT Career Paths</h2>
+            <p>Discover popular career opportunities and their essential skills.</p>
+        </div>
+
+        <div class="career-grid">
+
+            <div class="career-card" style="--accent:#2563EB;--tint:#EFF6FF;">
+                <div class="career-icon">💻</div>
+                <h3>Software Developer</h3>
+                <p>Design, develop and maintain software applications for real-world problems.</p>
+                <span class="skill-label">KEY SKILLS</span>
+                <div class="skill-tags">
+                    <span>Python</span><span>Java</span><span>DSA</span><span>Git</span>
+                </div>
+            </div>
+
+            <div class="career-card" style="--accent:#0D9488;--tint:#E0F7F4;">
+                <div class="career-icon">🤖</div>
+                <h3>AI / ML Engineer</h3>
+                <p>Build intelligent systems that learn from data and solve complex problems.</p>
+                <span class="skill-label">KEY SKILLS</span>
+                <div class="skill-tags">
+                    <span>Python</span><span>Machine Learning</span><span>Statistics</span><span>SQL</span>
+                </div>
+            </div>
+
+            <div class="career-card" style="--accent:#8271D9;--tint:#F0EDFF;">
+                <div class="career-icon">🌐</div>
+                <h3>Web Developer</h3>
+                <p>Create responsive websites and interactive web applications.</p>
+                <span class="skill-label">KEY SKILLS</span>
+                <div class="skill-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Flask</span>
+                </div>
+            </div>
+
+            <div class="career-card" style="--accent:#D97706;--tint:#FFF4E5;">
+                <div class="career-icon">📊</div>
+                <h3>Data Analyst</h3>
+                <p>Analyse data, identify trends and support business decisions.</p>
+                <span class="skill-label">KEY SKILLS</span>
+                <div class="skill-tags">
+                    <span>SQL</span><span>Python</span><span>Excel</span><span>Power BI</span>
+                </div>
+            </div>
+
+            <div class="career-card" style="--accent:#DB6B91;--tint:#FFF0F5;">
+                <div class="career-icon">🔐</div>
+                <h3>Cybersecurity Analyst</h3>
+                <p>Protect computer systems, networks and data from security threats.</p>
+                <span class="skill-label">KEY SKILLS</span>
+                <div class="skill-tags">
+                    <span>Networking</span><span>Linux</span><span>Security</span><span>Python</span>
+                </div>
+            </div>
+
+            <div class="career-card" style="--accent:#2599C9;--tint:#E5F6FC;">
+                <div class="career-icon">☁️</div>
+                <h3>Cloud Engineer</h3>
+                <p>Build and manage scalable applications and infrastructure in the cloud.</p>
+                <span class="skill-label">KEY SKILLS</span>
+                <div class="skill-tags">
+                    <span>AWS</span><span>Linux</span><span>Networking</span><span>Docker</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="road-section">
+        <div class="section-heading">
+            <h2>Your Career Growth Journey</h2>
+            <p>Follow these four steps to prepare yourself for professional opportunities.</p>
+        </div>
+
+        <div class="road-grid">
+
+            <div class="road-card">
+                <div class="road-number">01</div>
+                <h3>Learn</h3>
+                <p>Build strong programming fundamentals and learn the technologies required for your chosen role.</p>
+            </div>
+
+            <div class="road-card">
+                <div class="road-number">02</div>
+                <h3>Practice</h3>
+                <p>Solve coding problems, complete exercises and strengthen your technical knowledge.</p>
+            </div>
+
+            <div class="road-card">
+                <div class="road-number">03</div>
+                <h3>Build</h3>
+                <p>Create real-world projects and showcase your work through GitHub and your portfolio.</p>
+            </div>
+
+            <div class="road-card">
+                <div class="road-number">04</div>
+                <h3>Apply</h3>
+                <p>Prepare your resume, practice interviews and apply for suitable internships and jobs.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="guidance-box">
+        <h2>Essential Career Success Tips ✨</h2>
+        <p>Small improvements every day can make a big difference in your career.</p>
+
+        <div class="guidance-list">
+
+            <div class="guidance-item">
+                <span>📘</span>
+                <div>
+                    <h4>Keep Learning</h4>
+                    <p>Learn new technologies and stay updated with industry trends.</p>
+                </div>
+            </div>
+
+            <div class="guidance-item">
+                <span>💡</span>
+                <div>
+                    <h4>Build Projects</h4>
+                    <p>Demonstrate your knowledge through practical applications.</p>
+                </div>
+            </div>
+
+            <div class="guidance-item">
+                <span>🤝</span>
+                <div>
+                    <h4>Improve Communication</h4>
+                    <p>Practice explaining your ideas clearly and confidently.</p>
+                </div>
+            </div>
+
+            <div class="guidance-item">
+                <span>🎤</span>
+                <div>
+                    <h4>Practice Interviews</h4>
+                    <p>Prepare technical and HR questions before attending interviews.</p>
+                </div>
+            </div>
+
+            <div class="guidance-item">
+                <span>🌟</span>
+                <div>
+                    <h4>Build Your Network</h4>
+                    <p>Connect with professionals, mentors and other learners.</p>
+                </div>
+            </div>
+
+            <div class="guidance-item">
+                <span>🎯</span>
+                <div>
+                    <h4>Set Clear Goals</h4>
+                    <p>Break your career ambitions into achievable weekly targets.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="tip">
+        <div class="tip-icon">💡</div>
+        <div>
+            <h3>Your Career Reminder</h3>
+            <p>
+                You do not need to know everything to start your career.
+                Focus on learning the fundamentals, building projects and
+                improving consistently. Every expert was once a beginner!
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 HireNova | Find • Apply • Grow
+</footer>
+
+</body>
+</html>pip install mysql-connector-python

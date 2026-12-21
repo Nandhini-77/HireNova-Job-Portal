@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Applications | HireNova</title>
+
+<style>
+:root {
+    --navy: #101D3A;
+    --navy-light: #1E3155;
+    --blue: #2563EB;
+    --sky: #38BDF8;
+    --background: #F0F5FC;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    min-height: 82px;
+    background: var(--navy);
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 160px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+}
+
+/* BACK TO DASHBOARD BUTTON */
+
+.back-dashboard {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: #2563EB;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-dashboard:hover {
+    background: #38BDF8;
+    color: #101D3A;
+    transform: translateY(-2px);
+}
+
+/* APPLICATIONS HERO SECTION */
+
+.applications-hero {
+    max-width: 1400px;
+    min-height: 260px;
+    margin: 30px auto 0;
+    padding: 45px 5%;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(8, 25, 61, 0.95),
+            rgba(21, 75, 145, 0.82),
+            rgba(8, 105, 160, 0.55)
+        ),
+        url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=85");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(16, 29, 58, 0.15);
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(125, 211, 252, 0.5);
+    color: #BAE6FD;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 17px;
+    letter-spacing: 0.5px;
+}
+
+.hero-content h1 {
+    color: white;
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.hero-highlight {
+    color: #7DD3FC;
+}
+
+.hero-content p {
+    color: #DBEAFE;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px 4%;
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 25px;
+    align-items: start;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 13px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(16,29,58,0.04);
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--sky);
+    box-shadow: 0 8px 25px rgba(37,99,235,0.15);
+}
+
+.stat-card.selected {
+    border: 2px solid var(--blue);
+    background: #EFF6FF;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 13px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.total-icon { background: #DBEAFE; color: #2563EB; }
+.pending-icon { background: #FEF3C7; color: #D97706; }
+.accepted-icon { background: #DCFCE7; color: #15803D; }
+.rejected-icon { background: #FEE2E2; color: #DC2626; }
+
+/* SECTION */
+
+.section-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(16,29,58,0.04);
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    font-size: 19px;
+    color: var(--navy);
+}
+
+.application-count {
+    background: #EFF6FF;
+    color: var(--blue);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* SEARCH */
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 180px;
+}
+
+.search-box input,
+.sort-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    font-size: 13px;
+}
+
+.search-box input:focus,
+.sort-select:focus {
+    border-color: var(--blue);
+}
+
+.sort-select {
+    width: 150px;
+}
+
+/* FILTERS */
+
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+}
+
+/* APPLICATION CARDS */
+
+.application-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 19px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.application-card:hover {
+    border-color: #93C5FD;
+    box-shadow: 0 5px 17px rgba(37,99,235,0.08);
+}
+
+.application-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.job-details {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+.company-icon {
+    width: 47px;
+    height: 47px;
+    background: #DBEAFE;
+    color: var(--blue);
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.job-details h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.company-name {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-pending { background: #FEF3C7; color: #B45309; }
+.status-accepted { background: #DCFCE7; color: #15803D; }
+.status-rejected { background: #FEE2E2; color: #DC2626; }
+
+.job-info {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 17px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.application-meta {
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+    padding-top: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.application-meta p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.details-toggle {
+    border: none;
+    background: none;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* PROGRESS */
+
+.progress-area {
+    display: none;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.progress-area.show {
+    display: block;
+}
+
+.progress-title {
+    color: var(--navy);
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.progress-track {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+}
+
+.progress-track::before {
+    content: "";
+    position: absolute;
+    height: 3px;
+    background: #E2E8F0;
+    top: 12px;
+    left: 12%;
+    right: 12%;
+}
+
+.progress-step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    width: 33.33%;
+}
+
+.progress-dot {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    margin: auto auto 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+}
+
+.progress-step.completed .progress-dot {
+    background: var(--blue);
+}
+
+.progress-step.current .progress-dot {
+    background: var(--sky);
+    box-shadow: 0 0 0 4px #E0F2FE;
+}
+
+.progress-step p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.progress-step.completed p,
+.progress-step.current p {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.no-results {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    display: none;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sidebar-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 21px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(16,29,58,0.04);
+}
+
+.sidebar-card h3 {
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 17px;
+}
+
+.activity-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+}
+
+.activity-icon {
+    width: 34px;
+    height: 34px;
+    background: #EFF6FF;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.activity-item h4 {
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+.activity-item p,
+.tip-item p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.tip-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tip-icon {
+    color: var(--blue);
+    font-size: 17px;
+}
+
+/* APPLICATION IMAGE */
+
+.application-image-card {
+    width: 100%;
+    height: 260px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--navy);
+    box-shadow: 0 5px 18px rgba(16,29,58,0.12);
+}
+
+.application-image-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.application-image-card:hover img {
+    transform: scale(1.04);
+}
+
+/* POPUP */
+
+.stats-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(16,29,58,0.65);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.stats-popup.show {
+    display: flex;
+}
+
+.popup-content {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(16,29,58,0.2);
+    animation: popupOpen 0.3s ease;
+}
+
+@keyframes popupOpen {
+    from { opacity: 0; transform: translateY(25px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.popup-header h2 {
+    color: var(--navy);
+    font-size: 21px;
+}
+
+.popup-close {
+    border: none;
+    background: #EFF6FF;
+    color: var(--blue);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.popup-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.popup-job {
+    background: #F0F5FC;
+    border-left: 4px solid var(--blue);
+    padding: 15px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+.popup-job h4 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.popup-job p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.popup-empty {
+    text-align: center;
+    padding: 28px 15px;
+    background: #F0F5FC;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .application-image-card {
+        grid-column: 1 / -1;
+        height: 300px;
+    }
+}
+
+@media(max-width: 700px) {
+    .stats-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .application-top {
+        flex-direction: column;
+    }
+
+    .sort-select {
+        width: 100%;
+    }
+
+    .applications-hero {
+        min-height: 230px;
+        margin: 20px 15px 0;
+        padding: 30px 22px;
+    }
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .navbar {
+        padding: 12px 4%;
+    }
+
+    .logo img {
+        width: 135px;
+    }
+
+    .back-dashboard {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="/" class="logo">
+        <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+             alt="HireNova Logo">
+    </a>
+
+    <a href="/dashboard" class="back-dashboard">
+        ← Back to Dashboard
+    </a>
+
+</nav>
+
+<!-- NEW HERO SECTION -->
+
+<section class="applications-hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">✦ YOUR CAREER JOURNEY</span>
+
+        <h1>
+            Track Your <span class="hero-highlight">Applications</span>
+        </h1>
+
+        <p>
+            Every application brings you one step closer to your dream career.
+            Monitor your progress, follow employer updates, and discover
+            exciting opportunities with HireNova.
+        </p>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+    <div class="main-layout">
+
+        <main>
+
+            {% set stats = namespace(total=0, pending=0, accepted=0, rejected=0) %}
+
+            {% for application in applications %}
+                {% set stats.total = stats.total + 1 %}
+
+                {% if application.status == 'Pending' %}
+                    {% set stats.pending = stats.pending + 1 %}
+                {% elif application.status == 'Accepted' %}
+                    {% set stats.accepted = stats.accepted + 1 %}
+                {% elif application.status == 'Rejected' %}
+                    {% set stats.rejected = stats.rejected + 1 %}
+                {% endif %}
+            {% endfor %}
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card" onclick="openStatsPopup('all', this)">
+                    <div class="stat-icon total-icon">📄</div>
+                    <h2>{{ stats.total }}</h2>
+                    <p>Total Applied</p>
+                </div>
+
+                <div class="stat-card" onclick="openStatsPopup('pending', this)">
+                    <div class="stat-icon pending-icon">⏳</div>
+                    <h2>{{ stats.pending }}</h2>
+                    <p>Pending Review</p>
+                </div>
+
+                <div class="stat-card" onclick="openStatsPopup('accepted', this)">
+                    <div class="stat-icon accepted-icon">✓</div>
+                    <h2>{{ stats.accepted }}</h2>
+                    <p>Accepted</p>
+                </div>
+
+                <div class="stat-card" onclick="openStatsPopup('rejected', this)">
+                    <div class="stat-icon rejected-icon">✕</div>
+                    <h2>{{ stats.rejected }}</h2>
+                    <p>Not Selected</p>
+                </div>
+
+            </div>
+
+            <!-- APPLICATION LIST -->
+
+            <section class="section-card">
+
+                <div class="section-title">
+                    <h2>My Applications</h2>
+                    <span class="application-count">{{ stats.total }} Applications</span>
+                </div>
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <input type="text"
+                               id="searchInput"
+                               placeholder="Search job title or company..."
+                               onkeyup="filterApplications()">
+                    </div>
+
+                    <select class="sort-select"
+                            id="sortSelect"
+                            onchange="sortApplications()">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+
+                </div>
+
+                <div class="filter-buttons">
+
+                    <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+                    <button class="filter-btn" onclick="setFilter('pending', this)">Pending</button>
+                    <button class="filter-btn" onclick="setFilter('accepted', this)">Accepted</button>
+                    <button class="filter-btn" onclick="setFilter('rejected', this)">Rejected</button>
+
+                </div>
+
+                <div id="applicationList">
+
+                    {% for application in applications %}
+
+                    {% set status_value = application.status|lower %}
+
+                    <div class="application-card"
+                         data-status="{{ status_value }}"
+                         data-title="{{ application.job_title|lower }}"
+                         data-company="{{ application.company_name|lower }}"
+                         data-date="{{ application.applied_at.timestamp() if application.applied_at else 0 }}">
+
+                        <div class="application-top">
+
+                            <div class="job-details">
+
+                                <div class="company-icon">
+                                    {{ application.company_name[0]|upper if application.company_name else 'J' }}
+                                </div>
+
+                                <div>
+                                    <h3>{{ application.job_title }}</h3>
+                                    <p class="company-name">{{ application.company_name }}</p>
+                                </div>
+
+                            </div>
+
+                            <span class="status
+                                {% if status_value == 'accepted' %}
+                                    status-accepted
+                                {% elif status_value == 'rejected' %}
+                                    status-rejected
+                                {% else %}
+                                    status-pending
+                                {% endif %}">
+                                {{ application.status }}
+                            </span>
+
+                        </div>
+
+                        <div class="job-info">
+                            <span>📍 {{ application.location }}</span>
+                            <span>📅 {{ application.applied_at.strftime('%d %b %Y') if application.applied_at else 'Date unavailable' }}</span>
+                        </div>
+
+                        <div class="application-meta">
+
+                            <p>Application ID: #{{ application.application_id }}</p>
+
+                            <button class="details-toggle" onclick="toggleProgress(this)">
+                                View Progress ↓
+                            </button>
+
+                        </div>
+
+                        <div class="progress-area">
+
+                            <h4 class="progress-title">Your Application Journey</h4>
+
+                            <div class="progress-track">
+
+                                <div class="progress-step completed">
+                                    <div class="progress-dot">✓</div>
+                                    <p>Applied</p>
+                                </div>
+
+                                <div class="progress-step
+                                    {% if status_value == 'pending' %}
+                                        current
+                                    {% elif status_value == 'accepted' or status_value == 'rejected' %}
+                                        completed
+                                    {% endif %}">
+                                    <div class="progress-dot">✓</div>
+                                    <p>Review</p>
+                                </div>
+
+                                <div class="progress-step
+                                    {% if status_value == 'accepted' or status_value == 'rejected' %}
+                                        completed
+                                    {% endif %}">
+                                    <div class="progress-dot">
+                                        {% if status_value == 'accepted' or status_value == 'rejected' %}✓{% endif %}
+                                    </div>
+                                    <p>Decision</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div style="text-align:center; padding:30px;">
+                        <h3>No Applications Yet</h3>
+                        <p style="margin-top:10px;color:#64748B;">
+                            Start exploring new job opportunities!
+                        </p>
+                        <a href="/jobs"
+                           style="display:inline-block;margin-top:18px;background:#2563EB;color:white;padding:11px 20px;border-radius:8px;text-decoration:none;">
+                            Explore Jobs
+                        </a>
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="no-results" id="noSearchResults">
+                    <h3>No matching applications found</h3>
+                    <p style="margin-top:8px;">Try another search or filter.</p>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-card">
+
+                <h3>Application Overview</h3>
+
+                <div class="activity-item">
+                    <div class="activity-icon">📄</div>
+                    <div>
+                        <h4>Total Applications</h4>
+                        <p>You have submitted {{ stats.total }} job applications.</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">⏳</div>
+                    <div>
+                        <h4>Waiting for Review</h4>
+                        <p>{{ stats.pending }} applications are currently pending.</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">🏆</div>
+                    <div>
+                        <h4>Positive Results</h4>
+                        <p>{{ stats.accepted }} applications have been accepted.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="sidebar-card">
+
+                <h3>Career Toolkit</h3>
+
+                <div class="tip-item">
+                    <div class="tip-icon">✦</div>
+                    <p>Keep your profile updated with your latest skills and qualifications.</p>
+                </div>
+
+                <div class="tip-item">
+                    <div class="tip-icon">✦</div>
+                    <p>Apply for opportunities that match your skills and interests.</p>
+                </div>
+
+                <div class="tip-item">
+                    <div class="tip-icon">✦</div>
+                    <p>Prepare for interviews by practising technical and communication skills.</p>
+                </div>
+
+                <div class="tip-item">
+                    <div class="tip-icon">✦</div>
+                    <p>Check your application status regularly for employer updates.</p>
+                </div>
+
+            </div>
+
+            <div class="application-image-card">
+                <img src="{{ url_for('static', filename='images/application image.jpg') }}"
+                     alt="Professional career opportunities">
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    © 2026 HireNova. All Rights Reserved.
+</footer>
+
+<!-- POPUP -->
+
+<div class="stats-popup" id="statsPopup">
+
+    <div class="popup-content">
+
+        <div class="popup-header">
+            <h2 id="popupTitle">Applications</h2>
+            <button class="popup-close" onclick="closeStatsPopup()">×</button>
+        </div>
+
+        <p class="popup-description" id="popupDescription"></p>
+
+        <div id="popupApplications"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentFilter = "all";
+
+function setFilter(filter, button) {
+
+    currentFilter = filter;
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    filterApplications();
+}
+
+function filterApplications() {
+
+    const searchValue = document.getElementById("searchInput").value.toLowerCase();
+
+    const cards = document.querySelectorAll(".application-card");
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const title = card.dataset.title;
+        const company = card.dataset.company;
+        const status = card.dataset.status;
+
+        const matchesSearch = title.includes(searchValue) || company.includes(searchValue);
+
+        const matchesFilter = currentFilter === "all" || status === currentFilter;
+
+        if (matchesSearch && matchesFilter) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("noSearchResults").style.display =
+        visibleCount === 0 && cards.length > 0 ? "block" : "none";
+}
+
+function sortApplications() {
+
+    const list = document.getElementById("applicationList");
+
+    const cards = Array.from(list.querySelectorAll(".application-card"));
+
+    const sortValue = document.getElementById("sortSelect").value;
+
+    cards.sort((a, b) => {
+
+        const dateA = Number(a.dataset.date);
+        const dateB = Number(b.dataset.date);
+
+        return sortValue === "newest" ? dateB - dateA : dateA - dateB;
+
+    });
+
+    cards.forEach(card => list.appendChild(card));
+}
+
+function toggleProgress(button) {
+
+    const card = button.closest(".application-card");
+
+    const progress = card.querySelector(".progress-area");
+
+    progress.classList.toggle("show");
+
+    button.innerText = progress.classList.contains("show")
+        ? "Hide Progress ↑"
+        : "View Progress ↓";
+}
+
+function openStatsPopup(type, selectedCard) {
+
+    document.querySelectorAll(".stat-card").forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    selectedCard.classList.add("selected");
+
+    const popup = document.getElementById("statsPopup");
+    const title = document.getElementById("popupTitle");
+    const description = document.getElementById("popupDescription");
+    const results = document.getElementById("popupApplications");
+
+    const headings = {
+        all: "All Applications",
+        pending: "Pending Applications",
+        accepted: "Accepted Applications",
+        rejected: "Not Selected"
+    };
+
+    const messages = {
+        all: "Here are all the jobs you have applied for.",
+        pending: "These applications are waiting for an employer decision.",
+        accepted: "Congratulations! These applications have been accepted.",
+        rejected: "These applications have been rejected."
+    };
+
+    title.innerText = headings[type];
+    description.innerText = messages[type];
+
+    results.innerHTML = "";
+
+    const cards = document.querySelectorAll(".application-card");
+
+    let found = 0;
+
+    cards.forEach(card => {
+
+        const status = card.dataset.status;
+
+        if (type === "all" || status === type) {
+
+            found++;
+
+            const jobBox = document.createElement("div");
+            jobBox.className = "popup-job";
+
+            const heading = document.createElement("h4");
+            heading.textContent = card.querySelector(".job-details h3").innerText;
+
+            const company = document.createElement("p");
+            company.textContent = card.querySelector(".company-name").innerText;
+
+            const location = document.createElement("p");
+            location.textContent = card.querySelector(".job-info span").innerText;
+
+            const applicationStatus = document.createElement("p");
+            applicationStatus.textContent =
+                "Status: " + card.querySelector(".status").innerText;
+
+            jobBox.appendChild(heading);
+            jobBox.appendChild(company);
+            jobBox.appendChild(location);
+            jobBox.appendChild(applicationStatus);
+
+            results.appendChild(jobBox);
+        }
+
+    });
+
+    if (found === 0) {
+
+        const empty = document.createElement("div");
+        empty.className = "popup-empty";
+
+        const emptyHeading = document.createElement("h3");
+        emptyHeading.textContent = "No Applications Found";
+
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent =
+            "There are currently no applications in this category.";
+
+        empty.appendChild(emptyHeading);
+        empty.appendChild(emptyMessage);
+
+        results.appendChild(empty);
+    }
+
+    popup.classList.add("show");
+}
+
+function closeStatsPopup() {
+
+    document.getElementById("statsPopup").classList.remove("show");
+
+    document.querySelectorAll(".stat-card").forEach(card => {
+        card.classList.remove("selected");
+    });
+}
+
+document.getElementById("statsPopup").addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeStatsPopup();
+    }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeStatsPopup();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

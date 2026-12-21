@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Preparation | HireNova</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(10, 25, 55, 0.88),
+                    rgba(37, 99, 235, 0.72),
+                    rgba(6, 182, 212, 0.55)
+                ),
+                url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=85");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #172554;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(16, 29, 58, 0.97);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.16);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo img {
+            width: 190px;
+            height: 55px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: linear-gradient(135deg, #2563EB, #06B6D4);
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, #1D4ED8, #0891B2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(
+                135deg,
+                rgba(16, 29, 58, 0.96),
+                rgba(37, 99, 235, 0.91),
+                rgba(6, 182, 212, 0.86)
+            );
+            padding: 38px 25px;
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .page-heading h1 {
+            font-size: 34px;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .page-heading p {
+            color: #E0F2FE;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* CATEGORY CARDS */
+
+        .category-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 25px;
+            border-radius: 17px;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 20px rgba(16, 29, 58, 0.12);
+            cursor: pointer;
+            transition: 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        #technicalCard {
+            border-bottom: 5px solid #2563EB;
+        }
+
+        #hrCard {
+            border-bottom: 5px solid #06B6D4;
+        }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 14px 30px rgba(37, 99, 235, 0.2);
+        }
+
+        #technicalCard:hover {
+            background: #EFF6FF;
+        }
+
+        #hrCard:hover {
+            background: #ECFEFF;
+        }
+
+        .category-card.active {
+            border-color: #2563EB;
+            background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+        }
+
+        .category-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #101D3A;
+        }
+
+        .category-card p {
+            font-size: 13px;
+            color: #64748B;
+            line-height: 1.6;
+        }
+
+        .category-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+            display: flex;
+            width: 58px;
+            height: 58px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+        }
+
+        #hrCard .category-icon {
+            background: linear-gradient(135deg, #CFFAFE, #A5F3FC);
+        }
+
+        /* QUIZ CARD */
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(16, 29, 58, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-top h2 {
+            color: #101D3A;
+            font-size: 20px;
+        }
+
+        .question-count {
+            background: linear-gradient(135deg, #DBEAFE, #CFFAFE);
+            color: #1D4ED8;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* PROGRESS BAR */
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #E2E8F0;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #2563EB, #06B6D4, #38BDF8);
+            border-radius: 20px;
+            transition: 0.4s;
+        }
+
+        .question {
+            font-size: 19px;
+            font-weight: 700;
+            color: #101D3A;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        /* ANSWERS */
+
+        .answers {
+            display: grid;
+            gap: 13px;
+        }
+
+        .answer-btn {
+            width: 100%;
+            text-align: left;
+            padding: 15px 18px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 12px;
+            background: white;
+            font-family: inherit;
+            font-size: 14px;
+            color: #334155;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .answer-btn:hover:not(:disabled) {
+            border-color: #2563EB;
+            background: #EFF6FF;
+            color: #1D4ED8;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.1);
+        }
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .answer-btn.correct {
+            background: #DCFCE7;
+            border-color: #22C55E;
+            color: #166534;
+            font-weight: 600;
+        }
+
+        .answer-btn.wrong {
+            background: #FEE2E2;
+            border-color: #EF4444;
+            color: #991B1B;
+        }
+
+        /* FEEDBACK */
+
+        .feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .feedback.correct-feedback {
+            display: block;
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .feedback.wrong-feedback {
+            display: block;
+            background: #FEF2F2;
+            color: #991B1B;
+        }
+
+        /* BUTTONS */
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            gap: 12px;
+        }
+
+        .quiz-btn {
+            border: none;
+            padding: 12px 24px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #2563EB, #06B6D4);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .quiz-btn:hover {
+            background: linear-gradient(135deg, #1D4ED8, #0891B2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        .quiz-btn:disabled {
+            background: #94A3B8;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .secondary-btn {
+            background: #E2E8F0;
+            color: #334155;
+        }
+
+        .secondary-btn:hover {
+            background: #CBD5E1;
+            color: #101D3A;
+        }
+
+        /* RESULT */
+
+        .result-section {
+            display: none;
+            text-align: center;
+            padding: 30px 15px;
+            border-top: 5px solid #06B6D4;
+        }
+
+        .result-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .result-section h2 {
+            color: #101D3A;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .result-score {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #2563EB, #06B6D4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 18px 0;
+        }
+
+        .result-section p {
+            color: #64748B;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .result-message {
+            background: linear-gradient(135deg, #EFF6FF, #ECFEFF);
+            color: #1D4ED8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: white;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 650px) {
+            .category-section {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-card {
+                padding: 20px;
+            }
+
+            .page-heading {
+                padding: 28px 18px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .quiz-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .quiz-actions {
+                flex-direction: column;
+            }
+
+            .quiz-btn {
+                width: 100%;
+            }
+
+            .logo img {
+                width: 145px;
+            }
+
+            .navbar {
+                padding: 12px 4%;
+            }
+
+            .back-btn {
+                font-size: 12px;
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="/" class="logo">
+        <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}" alt="HireNova Logo">
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</nav>
+
+<div class="container">
+
+    <!-- HEADING -->
+
+    <div class="page-heading">
+
+        <h1>🎤 Interview Preparation</h1>
+
+        <p>
+            Improve your interview skills with practice questions.
+            Prepare confidently for your next career opportunity!
+        </p>
+
+    </div>
+
+    <!-- CATEGORY SELECTION -->
+
+    <div class="category-section">
+
+        <div class="category-card active"
+             id="technicalCard"
+             onclick="changeCategory('technical')">
+
+            <div class="category-icon">💻</div>
+
+            <h3>Technical Interview</h3>
+
+            <p>
+                Practice programming, Python, JavaScript, HTML,
+                SQL, DBMS and other technical questions.
+            </p>
+
+        </div>
+
+        <div class="category-card"
+             id="hrCard"
+             onclick="changeCategory('hr')">
+
+            <div class="category-icon">🤝</div>
+
+            <h3>HR Interview</h3>
+
+            <p>
+                Practice communication, teamwork, strengths,
+                weaknesses and common HR interview questions.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- QUIZ -->
+
+    <div class="quiz-card" id="quizSection">
+
+        <div class="quiz-top">
+
+            <h2 id="categoryTitle">Technical Interview Practice</h2>
+
+            <span class="question-count" id="questionCount">
+                Question 1 of 20
+            </span>
+
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question" id="questionText"></div>
+
+        <div class="answers" id="answerOptions"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="quiz-actions">
+
+            <button class="quiz-btn secondary-btn" onclick="restartQuiz()">
+                ↻ Restart
+            </button>
+
+            <button class="quiz-btn" id="nextBtn" onclick="nextQuestion()" disabled>
+                Next Question →
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- RESULT -->
+
+    <div class="quiz-card result-section" id="resultSection">
+
+        <div class="result-icon">🏆</div>
+
+        <h2>Practice Completed!</h2>
+
+        <p>Your interview practice results are ready.</p>
+
+        <div class="result-score" id="finalScore">
+            0 / 20
+        </div>
+
+        <div class="result-message" id="resultMessage"></div>
+
+        <button class="quiz-btn" onclick="restartQuiz()">
+            Practice Again ↻
+        </button>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    © 2026 HireNova | Find • Apply • Grow
+</div>
+
+<script>
+
+/* =====================================
+   QUESTION BANK
+===================================== */
+
+const questions = {
+
+    technical: [
+
+        {
+            question: "What does HTML stand for?",
+            options: [
+                "Hyper Text Markup Language",
+                "High Text Machine Language",
+                "Hyper Transfer Markup Language",
+                "Home Tool Markup Language"
+            ],
+            answer: 0,
+            explanation: "HTML stands for Hyper Text Markup Language. It is used to structure web pages."
+        },
+
+        {
+            question: "Which data structure follows FIFO?",
+            options: ["Stack", "Queue", "Tree", "Graph"],
+            answer: 1,
+            explanation: "Queue follows First In, First Out (FIFO). The first inserted element is removed first."
+        },
+
+        {
+            question: "Which keyword is used to define a class in Python?",
+            options: ["function", "define", "class", "object"],
+            answer: 2,
+            explanation: "The class keyword is used to create a class in Python."
+        },
+
+        {
+            question: "Which SQL command is used to retrieve data?",
+            options: ["INSERT", "UPDATE", "DELETE", "SELECT"],
+            answer: 3,
+            explanation: "SELECT is used to retrieve records from a database table."
+        },
+
+        {
+            question: "What is OOP?",
+            options: [
+                "Object Oriented Programming",
+                "Online Operating Program",
+                "Object Output Process",
+                "Open Object Programming"
+            ],
+            answer: 0,
+            explanation: "OOP stands for Object Oriented Programming. It uses concepts such as classes and objects."
+        },
+
+        {
+            question: "Which symbol is used for a single-line comment in Python?",
+            options: ["//", "#", "/* */", "<!-- -->"],
+            answer: 1,
+            explanation: "The # symbol is used for single-line comments in Python."
+        },
+
+        {
+            question: "Which SQL command is used to insert new records?",
+            options: ["SELECT", "UPDATE", "INSERT INTO", "DROP"],
+            answer: 2,
+            explanation: "INSERT INTO adds new records to a database table."
+        },
+
+        {
+            question: "Which language is mainly used to add interactivity to web pages?",
+            options: ["HTML", "CSS", "SQL", "JavaScript"],
+            answer: 3,
+            explanation: "JavaScript adds dynamic behavior and interactivity to web pages."
+        },
+
+        {
+            question: "Which data structure follows LIFO?",
+            options: ["Queue", "Stack", "Array", "Linked List"],
+            answer: 1,
+            explanation: "Stack follows Last In, First Out (LIFO). The last inserted element is removed first."
+        },
+
+        {
+            question: "What is the full form of DBMS?",
+            options: [
+                "Database Management System",
+                "Data Backup Management Software",
+                "Digital Base Management System",
+                "Database Machine Software"
+            ],
+            answer: 0,
+            explanation: "DBMS stands for Database Management System. It helps create and manage databases."
+        },
+
+        {
+            question: "Which HTML tag is used to create a hyperlink?",
+            options: ["<p>", "<img>", "<a>", "<h1>"],
+            answer: 2,
+            explanation: "The <a> tag creates hyperlinks in HTML."
+        },
+
+        {
+            question: "Which SQL command is used to remove a table completely?",
+            options: ["DELETE", "DROP", "UPDATE", "SELECT"],
+            answer: 1,
+            explanation: "DROP TABLE removes the table structure and its data from the database."
+        },
+
+        {
+            question: "What is the file extension of a Python file?",
+            options: [".java", ".html", ".css", ".py"],
+            answer: 3,
+            explanation: "Python source files normally use the .py extension."
+        },
+
+        {
+            question: "How is inheritance written in Python?",
+            options: [
+                "class Child extends Parent",
+                "class Child inherits Parent",
+                "class Child(Parent)",
+                "inherit Child(Parent)"
+            ],
+            answer: 2,
+            explanation: "Python uses parentheses in the class definition: class Child(Parent)."
+        },
+
+        {
+            question: "Which language is used to style HTML pages?",
+            options: ["CSS", "SQL", "Python", "Java"],
+            answer: 0,
+            explanation: "CSS stands for Cascading Style Sheets. It controls the appearance of web pages."
+        },
+
+        {
+            question: "Which SQL clause filters records?",
+            options: ["ORDER BY", "WHERE", "GROUP BY", "INSERT"],
+            answer: 1,
+            explanation: "The WHERE clause filters records based on specified conditions."
+        },
+
+        {
+            question: "Which HTTP method is commonly used to retrieve data?",
+            options: ["POST", "DELETE", "GET", "PATCH"],
+            answer: 2,
+            explanation: "GET is an HTTP method commonly used to request data from a server."
+        },
+
+        {
+            question: "What does API stand for?",
+            options: [
+                "Application Programming Interface",
+                "Advanced Program Integration",
+                "Application Process Internet",
+                "Automated Programming Instruction"
+            ],
+            answer: 0,
+            explanation: "API stands for Application Programming Interface. It allows different software systems to communicate."
+        },
+
+        {
+            question: "Which keyword is used to define a function in Python?",
+            options: ["func", "function", "method", "def"],
+            answer: 3,
+            explanation: "The def keyword is used to define a function in Python."
+        },
+
+        {
+            question: "Which SQL command changes existing records?",
+            options: ["INSERT", "UPDATE", "CREATE", "SELECT"],
+            answer: 1,
+            explanation: "UPDATE modifies existing records in a database table."
+        }
+
+    ],
+
+    hr: [
+
+        {
+            question: "Tell me about yourself.",
+            options: [
+                "Give a short introduction about your education, skills and interests.",
+                "Talk only about your family.",
+                "Say that you have nothing to explain.",
+                "Avoid answering the question."
+            ],
+            answer: 0,
+            explanation: "Give a clear introduction covering your education, technical skills, projects and career interests."
+        },
+
+        {
+            question: "What will you do if you don't know the answer to an interview question?",
+            options: [
+                "Give a random answer.",
+                "Stay silent.",
+                "Honestly admit it and explain how you would learn it.",
+                "Argue with the interviewer."
+            ],
+            answer: 2,
+            explanation: "Be honest. Show your willingness to learn and explain how you would find the correct answer."
+        },
+
+        {
+            question: "What is your greatest strength?",
+            options: [
+                "I never make mistakes.",
+                "I am a quick learner and adaptable.",
+                "I do not like working with others.",
+                "I avoid challenges."
+            ],
+            answer: 1,
+            explanation: "Mention a genuine strength and support it with a practical example."
+        },
+
+        {
+            question: "How would you handle constructive criticism?",
+            options: [
+                "Ignore it.",
+                "Become angry.",
+                "Blame other people.",
+                "Listen carefully and improve."
+            ],
+            answer: 3,
+            explanation: "Accept feedback positively and use it to improve your performance."
+        },
+
+        {
+            question: "Why should we hire you?",
+            options: [
+                "Because I need a job.",
+                "Because I am better than everyone.",
+                "Because my skills, learning attitude and dedication match the role.",
+                "Because I have no other choice."
+            ],
+            answer: 2,
+            explanation: "Connect your skills, projects and willingness to learn with the company's requirements."
+        },
+
+        {
+            question: "Where do you see yourself in five years?",
+            options: [
+                "I want to develop my skills and grow into a responsible professional.",
+                "I have no plans.",
+                "I want to avoid responsibility.",
+                "I do not want to learn anything new."
+            ],
+            answer: 0,
+            explanation: "Show career ambition and a willingness to grow professionally."
+        },
+
+        {
+            question: "How do you handle tight deadlines?",
+            options: [
+                "Ignore the deadline.",
+                "Panic and stop working.",
+                "Leave the work to others.",
+                "Prioritize tasks and manage time effectively."
+            ],
+            answer: 3,
+            explanation: "Break work into smaller tasks, prioritize important activities and communicate progress."
+        },
+
+        {
+            question: "What motivates you?",
+            options: [
+                "Avoiding all responsibilities.",
+                "Learning new skills and achieving goals.",
+                "Doing nothing.",
+                "Avoiding teamwork."
+            ],
+            answer: 1,
+            explanation: "Explain what genuinely motivates you, such as learning, solving problems or achieving goals."
+        },
+
+        {
+            question: "How do you work in a team?",
+            options: [
+                "I prefer to ignore everyone.",
+                "I avoid sharing ideas.",
+                "I communicate, cooperate and support team members.",
+                "I always want to work alone."
+            ],
+            answer: 2,
+            explanation: "Teamwork requires communication, cooperation and respect for different ideas."
+        },
+
+        {
+            question: "What would you do if you disagreed with your manager?",
+            options: [
+                "Discuss the issue respectfully and understand their perspective.",
+                "Argue loudly.",
+                "Ignore all instructions.",
+                "Stop working."
+            ],
+            answer: 0,
+            explanation: "Communicate professionally, explain your viewpoint and listen to the manager's perspective."
+        },
+
+        {
+            question: "How do you handle work pressure?",
+            options: [
+                "Avoid all tasks.",
+                "Stay calm, organize tasks and focus on solutions.",
+                "Blame colleagues.",
+                "Stop communicating."
+            ],
+            answer: 1,
+            explanation: "Stay calm, prioritize tasks and focus on completing work efficiently."
+        },
+
+        {
+            question: "What do you know about our company?",
+            options: [
+                "Nothing at all.",
+                "I did not research the company.",
+                "I am not interested in the company.",
+                "Explain the company's services, products and work."
+            ],
+            answer: 3,
+            explanation: "Research the company before the interview. Understand its products, services and values."
+        },
+
+        {
+            question: "Why do you want this job?",
+            options: [
+                "Because I have no other option.",
+                "Because I do not want to study.",
+                "Because the role matches my skills and career interests.",
+                "Because I want an easy job."
+            ],
+            answer: 2,
+            explanation: "Connect the role with your skills, interests and professional goals."
+        },
+
+        {
+            question: "What is one weakness you are working to improve?",
+            options: [
+                "I sometimes spend extra time checking my work, and I am improving my time management.",
+                "I have no weaknesses.",
+                "I never listen to feedback.",
+                "I do not want to improve."
+            ],
+            answer: 0,
+            explanation: "Choose a genuine weakness and explain the steps you are taking to improve it."
+        },
+
+        {
+            question: "How do you learn a new technology?",
+            options: [
+                "I avoid learning it.",
+                "I read documentation, practice and build small projects.",
+                "I wait for others to do everything.",
+                "I only memorize definitions."
+            ],
+            answer: 1,
+            explanation: "Practical learning through documentation, tutorials and projects helps develop technical skills."
+        },
+
+        {
+            question: "Tell me about a mistake you made and what you learned.",
+            options: [
+                "I never make mistakes.",
+                "I blame other people.",
+                "I hide every mistake.",
+                "I explain the mistake, how I corrected it and what I learned."
+            ],
+            answer: 3,
+            explanation: "Take responsibility and explain how the experience helped you improve."
+        },
+
+        {
+            question: "How do you improve your professional skills?",
+            options: [
+                "I avoid new learning.",
+                "I only depend on others.",
+                "I practice regularly, take courses and work on projects.",
+                "I do not set learning goals."
+            ],
+            answer: 2,
+            explanation: "Continuous learning through practice, courses and projects helps improve professional skills."
+        },
+
+        {
+            question: "How do you prioritize multiple tasks?",
+            options: [
+                "I complete urgent and important tasks first.",
+                "I choose tasks randomly.",
+                "I ignore difficult tasks.",
+                "I delay everything."
+            ],
+            answer: 0,
+            explanation: "Identify urgency and importance, then plan your work accordingly."
+        },
+
+        {
+            question: "What are your salary expectations?",
+            options: [
+                "I will accept anything without discussion.",
+                "I am open to a fair salary based on the role, responsibilities and company standards.",
+                "I refuse to discuss it.",
+                "Salary is the only thing that matters."
+            ],
+            answer: 1,
+            explanation: "Give a professional answer that shows flexibility and awareness of the role and industry."
+        },
+
+        {
+            question: "Do you have any questions for us?",
+            options: [
+                "No, I am not interested.",
+                "I have no questions because I did not research.",
+                "Can I leave now?",
+                "Could you tell me about the team and learning opportunities?"
+            ],
+            answer: 3,
+            explanation: "Ask meaningful questions about the role, team, company culture or learning opportunities."
+        }
+
+    ]
+
+};
+
+
+/* =====================================
+   QUIZ VARIABLES
+===================================== */
+
+let currentCategory = "technical";
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let answered = false;
+
+let currentQuestions = questions.technical;
+
+
+/* =====================================
+   LOAD QUESTION
+===================================== */
+
+function loadQuestion() {
+
+    answered = false;
+
+    const questionData = currentQuestions[currentQuestion];
+
+    document.getElementById("questionText").textContent =
+        questionData.question;
+
+    document.getElementById("questionCount").textContent =
+        `Question ${currentQuestion + 1} of ${currentQuestions.length}`;
+
+    document.getElementById("progressBar").style.width =
+        `${((currentQuestion + 1) / currentQuestions.length) * 100}%`;
+
+    document.getElementById("feedback").style.display = "none";
+
+    document.getElementById("feedback").className = "feedback";
+
+    document.getElementById("nextBtn").disabled = true;
+
+    document.getElementById("nextBtn").textContent =
+        currentQuestion === currentQuestions.length - 1
+            ? "View Results →"
+            : "Next Question →";
+
+    const answerContainer =
+        document.getElementById("answerOptions");
+
+    answerContainer.innerHTML = "";
+
+    questionData.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer-btn";
+
+        button.textContent =
+            String.fromCharCode(65 + index) + ". " + option;
+
+        button.onclick = function() {
+            checkAnswer(index, button);
+        };
+
+        answerContainer.appendChild(button);
+
+    });
+
+}
+
+
+/* =====================================
+   CHECK ANSWER
+===================================== */
+
+function checkAnswer(selectedIndex, selectedButton) {
+
+    if (answered) {
+        return;
+    }
+
+    answered = true;
+
+    const questionData = currentQuestions[currentQuestion];
+
+    const buttons =
+        document.querySelectorAll(".answer-btn");
+
+    const feedback =
+        document.getElementById("feedback");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
+
+    if (selectedIndex === questionData.answer) {
+
+        score++;
+
+        selectedButton.classList.add("correct");
+
+        feedback.className =
+            "feedback correct-feedback";
+
+        feedback.innerHTML =
+            "✓ Correct Answer!<br>" +
+            questionData.explanation;
+
+    }
+
+    else {
+
+        selectedButton.classList.add("wrong");
+
+        buttons[questionData.answer].classList.add("correct");
+
+        feedback.className =
+            "feedback wrong-feedback";
+
+        feedback.innerHTML =
+            "✕ Incorrect Answer.<br>" +
+            "Correct Answer: " +
+            questionData.options[questionData.answer] +
+            "<br>" +
+            questionData.explanation;
+
+    }
+
+    feedback.style.display = "block";
+
+    document.getElementById("nextBtn").disabled = false;
+
+}
+
+
+/* =====================================
+   NEXT QUESTION
+===================================== */
+
+function nextQuestion() {
+
+    if (!answered) {
+        return;
+    }
+
+    if (currentQuestion < currentQuestions.length - 1) {
+
+        currentQuestion++;
+
+        loadQuestion();
+
+    }
+
+    else {
+
+        showResult();
+
+    }
+
+}
+
+
+/* =====================================
+   SHOW RESULT
+===================================== */
+
+function showResult() {
+
+    document.getElementById("quizSection").style.display = "none";
+
+    document.getElementById("resultSection").style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+        score + " / " + currentQuestions.length;
+
+    let percentage =
+        (score / currentQuestions.length) * 100;
+
+    let message = "";
+
+    if (percentage >= 80) {
+
+        message =
+            "🌟 Excellent! You are well prepared. Keep practicing!";
+
+    }
+
+    else if (percentage >= 60) {
+
+        message =
+            "👏 Good job! Keep improving your interview skills.";
+
+    }
+
+    else if (percentage >= 40) {
+
+        message =
+            "💪 Nice effort! Practice more to improve your confidence.";
+
+    }
+
+    else {
+
+        message =
+            "📚 Keep learning! Regular practice will help you improve.";
+
+    }
+
+    document.getElementById("resultMessage").textContent =
+        message;
+
+}
+
+
+/* =====================================
+   CHANGE CATEGORY
+===================================== */
+
+function changeCategory(category) {
+
+    currentCategory = category;
+
+    currentQuestions = questions[category];
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    answered = false;
+
+    document.getElementById("quizSection").style.display = "block";
+
+    document.getElementById("resultSection").style.display = "none";
+
+    document.getElementById("technicalCard").classList.remove("active");
+
+    document.getElementById("hrCard").classList.remove("active");
+
+    if (category === "technical") {
+
+        document.getElementById("technicalCard").classList.add("active");
+
+        document.getElementById("categoryTitle").textContent =
+            "Technical Interview Practice";
+
+    }
+
+    else {
+
+        document.getElementById("hrCard").classList.add("active");
+
+        document.getElementById("categoryTitle").textContent =
+            "HR Interview Practice";
+
+    }
+
+    loadQuestion();
+
+}
+
+
+/* =====================================
+   RESTART QUIZ
+===================================== */
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    answered = false;
+
+    document.getElementById("quizSection").style.display = "block";
+
+    document.getElementById("resultSection").style.display = "none";
+
+    loadQuestion();
+
+}
+
+
+/* =====================================
+   INITIALIZE
+===================================== */
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,382 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HireNova - Submit Assignment</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(9, 24, 55, 0.91),
+                    rgba(21, 64, 115, 0.84),
+                    rgba(8, 105, 130, 0.78)
+                ),
+                url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1920&q=85");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+            margin: 20px auto;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+            animation: appear 0.6s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand h2 {
+            color: #101D3A;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: #2563EB;
+        }
+
+        .brand p {
+            color: #64748B;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #172554;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .details {
+            background: linear-gradient(135deg, #EFF6FF, #ECFEFF);
+            padding: 22px;
+            border-radius: 14px;
+            margin: 25px 0;
+            border-left: 5px solid #2563EB;
+        }
+
+        .details h3 {
+            color: #1D4ED8;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .details p {
+            color: #475569;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .deadline {
+            display: inline-block;
+            background: #DBEAFE;
+            color: #1D4ED8;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .section-title {
+            color: #172554;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 25px 0 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: 700;
+            color: #1E293B;
+            font-size: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 220px;
+            padding: 16px;
+            margin-top: 12px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            resize: vertical;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+            outline: none;
+            transition: 0.3s;
+            background: #F8FAFC;
+        }
+
+        textarea:focus {
+            border-color: #2563EB;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+        }
+
+        .counter-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+            color: #64748B;
+            font-size: 12px;
+        }
+
+        .tips {
+            background: #F0FDFA;
+            border: 1px solid #99F6E4;
+            padding: 17px;
+            border-radius: 12px;
+            margin-top: 22px;
+        }
+
+        .tips h4 {
+            color: #0F766E;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .tips ul {
+            padding-left: 20px;
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #2563EB, #0891B2);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 25px;
+            width: 100%;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            color: #1D4ED8;
+            background: #EFF6FF;
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .navigation a:hover {
+            background: #2563EB;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            color: #94A3B8;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 23px 18px;
+            }
+
+            .page-heading h1 {
+                font-size: 21px;
+            }
+
+            .counter-row {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">
+        <h2>Hire<span>Nova</span></h2>
+        <p>FIND • APPLY • GROW</p>
+    </div>
+
+    <div class="page-heading">
+        <h1>Submit Your Assignment</h1>
+        <p>Show your skills and take the next step in your career.</p>
+    </div>
+
+    <div class="details">
+
+        <h3>{{ assignment.title }}</h3>
+
+        <p>{{ assignment.description }}</p>
+
+        <div class="deadline">
+            📅 Deadline:
+            {{ assignment.due_date if assignment.due_date else "Not specified" }}
+        </div>
+
+    </div>
+
+    <h3 class="section-title">✍️ Your Assignment Answer</h3>
+
+    <form method="POST" id="assignmentForm">
+
+        <label for="answer">Write Your Answer</label>
+
+        <textarea
+            id="answer"
+            name="answer"
+            placeholder="Start writing your assignment answer here..."
+            required
+        ></textarea>
+
+        <div class="counter-row">
+            <span>Words: <strong id="wordCount">0</strong></span>
+            <span>Characters: <strong id="charCount">0</strong></span>
+        </div>
+
+        <div class="tips">
+            <h4>💡 Tips for a Better Submission</h4>
+
+            <ul>
+                <li>Read the assignment description carefully.</li>
+                <li>Write your answer clearly and professionally.</li>
+                <li>Include relevant examples wherever possible.</li>
+                <li>Check your spelling before submitting.</li>
+            </ul>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            🚀 Submit Assignment
+        </button>
+
+    </form>
+
+    <div class="navigation">
+        <a href="/view-assignments">← Back to Assignments</a>
+        <a href="/dashboard">⌂ Back to Dashboard</a>
+    </div>
+
+    <div class="footer">
+        © 2026 HireNova | Build Your Career With Confidence
+    </div>
+
+</div>
+
+<script>
+    const answer = document.getElementById("answer");
+    const wordCount = document.getElementById("wordCount");
+    const charCount = document.getElementById("charCount");
+    const form = document.getElementById("assignmentForm");
+
+    answer.addEventListener("input", function () {
+        const text = answer.value.trim();
+
+        const words = text
+            ? text.split(/\s+/).length
+            : 0;
+
+        wordCount.textContent = words;
+        charCount.textContent = answer.value.length;
+    });
+
+    form.addEventListener("submit", function (event) {
+        if (!answer.value.trim()) {
+            event.preventDefault();
+            alert("Please write your assignment answer before submitting.");
+            answer.focus();
+            return;
+        }
+
+        const confirmSubmit = confirm(
+            "Are you sure you want to submit your assignment?"
+        );
+
+        if (!confirmSubmit) {
+            event.preventDefault();
+        }
+    });
+</script>
+
+</body>
+</html>

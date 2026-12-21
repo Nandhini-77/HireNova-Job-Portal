@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Company Profile | HireNova</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FFFFFF;
+    color: #172554;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 75px;
+    background: #101D3A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    color: white;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #38BDF8;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    background: #2563EB;
+}
+
+.navbar a:hover {
+    background: #1D4ED8;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.heading {
+    color: #101D3A;
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #64748b;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    border-left: 5px solid #2563EB;
+    box-shadow: 0 5px 18px rgba(16, 29, 58, 0.07);
+}
+
+.stat-card p {
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    color: #101D3A;
+    font-size: 27px;
+}
+
+/* PROFILE LAYOUT */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    margin-bottom: 22px;
+}
+
+/* COMPANY CARD */
+
+.company-card {
+    text-align: center;
+}
+
+.company-logo {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: contain;
+    border: 3px solid #dbeafe;
+    padding: 5px;
+    margin-bottom: 15px;
+    background: #f8fafc;
+}
+
+.company-card h2 {
+    color: #101D3A;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.company-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* PROFILE COMPLETION */
+
+.completion {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.completion-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.progress {
+    width: 100%;
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #2563EB;
+    border-radius: 20px;
+}
+
+/* FORM */
+
+.section-title {
+    color: #101D3A;
+    font-size: 19px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    font-family: Arial, sans-serif;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.file-input {
+    background: #f8fafc;
+}
+
+/* BUTTON */
+
+.save-btn {
+    background: #2563EB;
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.save-btn:hover {
+    background: #1D4ED8;
+}
+
+/* SUCCESS MESSAGE */
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .navbar {
+        padding: 0 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Hire<span>Nova</span></div>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>Company Profile</h1>
+        <p>Manage your company identity and recruitment information.</p>
+    </div>
+
+    {% if saved %}
+    <div class="success">
+        Company profile updated successfully!
+    </div>
+    {% endif %}
+
+    <!-- RECRUITMENT STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Jobs Posted</p>
+            <h2>{{ total_jobs }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Applications Received</p>
+            <h2>{{ total_applications }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Profile Completion</p>
+            <h2>{{ completion }}%</h2>
+        </div>
+
+    </section>
+
+    <div class="profile-layout">
+
+        <!-- LEFT PROFILE PANEL -->
+
+        <aside>
+
+            <div class="card company-card">
+
+                {% if profile.company_logo %}
+                    <img
+                        src="{{ url_for('static', filename='profile_photos/' + profile.company_logo) }}"
+                        class="company-logo"
+                        alt="Company Logo">
+                {% else %}
+                    <div class="company-logo"
+                         style="display:flex;align-items:center;justify-content:center;margin-left:auto;margin-right:auto;font-size:38px;color:#2563EB;">
+                        🏢
+                    </div>
+                {% endif %}
+
+                <h2>
+                    {{ profile.company_name or "Your Company" }}
+                </h2>
+
+                <p>
+                    {{ profile.industry or "Add your company industry" }}
+                </p>
+
+                <div class="completion">
+
+                    <div class="completion-header">
+                        <span>Profile Completion</span>
+                        <span>{{ completion }}%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                             style="width: {{ completion }}%;">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3 class="section-title">Account Information</h3>
+
+                <p style="font-size:14px;margin-bottom:12px;">
+                    <strong>Contact Person:</strong><br>
+                    {{ user.full_name }}
+                </p>
+
+                <p style="font-size:14px;">
+                    <strong>Registered Email:</strong><br>
+                    {{ user.email }}
+                </p>
+
+            </div>
+
+        </aside>
+
+        <!-- RIGHT PROFILE FORM -->
+
+        <section>
+
+            <form method="POST"
+                  action="{{ url_for('employer_profile') }}"
+                  enctype="multipart/form-data">
+
+                <!-- COMPANY OVERVIEW -->
+
+                <div class="card">
+
+                    <h2 class="section-title">Company Overview</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Company Name</label>
+                            <input type="text"
+                                   name="company_name"
+                                   value="{{ profile.company_name or '' }}"
+                                   placeholder="Enter company name"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Industry</label>
+                            <select name="industry">
+
+                                <option value="">Select Industry</option>
+
+                                {% for item in [
+                                    "Information Technology",
+                                    "Software Development",
+                                    "Finance",
+                                    "Healthcare",
+                                    "Education",
+                                    "Manufacturing",
+                                    "Marketing",
+                                    "Other"
+                                ] %}
+
+                                <option value="{{ item }}"
+                                    {% if profile.industry == item %}selected{% endif %}>
+                                    {{ item }}
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Company Website</label>
+                            <input type="url"
+                                   name="website"
+                                   value="{{ profile.website or '' }}"
+                                   placeholder="https://www.example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Company Size</label>
+                            <select name="company_size">
+
+                                <option value="">Select Company Size</option>
+
+                                {% for item in [
+                                    "1-10 Employees",
+                                    "11-50 Employees",
+                                    "51-200 Employees",
+                                    "201-500 Employees",
+                                    "501-1000 Employees",
+                                    "1000+ Employees"
+                                ] %}
+
+                                <option value="{{ item }}"
+                                    {% if profile.company_size == item %}selected{% endif %}>
+                                    {{ item }}
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Founded Year</label>
+                            <input type="number"
+                                   name="founded_year"
+                                   min="1800"
+                                   max="2100"
+                                   value="{{ profile.founded_year or '' }}"
+                                   placeholder="Example: 2015">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Company Location</label>
+                            <input type="text"
+                                   name="company_location"
+                                   value="{{ profile.company_location or '' }}"
+                                   placeholder="City, State">
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Company Description</label>
+                            <textarea name="company_description"
+                                      placeholder="Describe your company, services and work culture...">{{ profile.company_description or '' }}</textarea>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Company Logo</label>
+                            <input type="file"
+                                   name="company_logo"
+                                   class="file-input"
+                                   accept=".png,.jpg,.jpeg,.webp">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="card">
+
+                    <h2 class="section-title">Contact Information</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Contact Person / HR Manager</label>
+                            <input type="text"
+                                   name="contact_person"
+                                   value="{{ profile.contact_person or '' }}"
+                                   placeholder="Enter contact person's name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Company Email</label>
+                            <input type="email"
+                                   name="company_email"
+                                   value="{{ profile.company_email or '' }}"
+                                   placeholder="hr@company.com">
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Company Phone</label>
+                            <input type="tel"
+                                   name="company_phone"
+                                   value="{{ profile.company_phone or '' }}"
+                                   placeholder="Enter company contact number">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Save Company Profile
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

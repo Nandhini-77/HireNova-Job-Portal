@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Resources | HireNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #101D3A;
+    --blue: #2563EB;
+    --background: #F4F7FC;
+    --text: #172554;
+    --muted: #64748B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(9, 24, 55, 0.91),
+            rgba(21, 64, 115, 0.84),
+            rgba(8, 105, 130, 0.78)
+        ),
+        url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1920&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--navy);
+    padding: 15px 6%;
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    width: 180px;
+    height: auto;
+    display: block;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: white;
+    background: var(--blue);
+    padding: 11px 19px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.back-btn:hover {
+    background: #38BDF8;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(56,189,248,.25);
+}
+
+/* MAIN */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* HERO */
+.hero {
+    min-height: 270px;
+    padding: 45px;
+    border-radius: 20px;
+    margin-bottom: 35px;
+    color: white;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(16, 29, 58, 0.94),
+            rgba(29, 78, 216, 0.78),
+            rgba(6, 182, 212, 0.65)
+        ),
+        url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=85");
+
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 12px 30px rgba(37,99,235,.18);
+}
+
+.hero::before {
+    content: "📚";
+    position: absolute;
+    right: 9%;
+    top: 25px;
+    font-size: 150px;
+    opacity: .13;
+    transform: rotate(-12deg);
+}
+
+.hero-content {
+    max-width: 680px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 8px 14px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-size: 31px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #DBEAFE;
+}
+
+/* SECTION HEADING */
+.section-heading {
+    margin-bottom: 20px;
+    color: white;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #DBEAFE;
+}
+
+/* SEARCH */
+.search-box {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 12px;
+    background: white;
+    padding: 13px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(15,23,42,.08);
+    transition: .3s;
+}
+
+.search-box:focus-within {
+    border-color: #38BDF8;
+    box-shadow: 0 0 0 4px rgba(56,189,248,.15);
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    background: transparent;
+}
+
+.search-box span {
+    font-size: 21px;
+    padding: 5px 10px;
+}
+
+/* FILTERS */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    border: 1px solid #DCE5F3;
+    background: white;
+    padding: 10px 17px;
+    border-radius: 25px;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(37,99,235,.2);
+}
+
+/* RESOURCE GRID */
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.resource-card {
+    background: white;
+    border: 1px solid #E5EAF3;
+    border-radius: 16px;
+    padding: 23px;
+    position: relative;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.resource-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--accent);
+}
+
+.resource-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 30px rgba(37,99,235,.18);
+    border-color: var(--accent);
+}
+
+.resource-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tint);
+    border-radius: 14px;
+    font-size: 27px;
+    margin-bottom: 17px;
+    transition: .3s;
+}
+
+.resource-card:hover .resource-icon {
+    transform: scale(1.12) rotate(5deg);
+}
+
+.resource-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.resource-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    min-height: 65px;
+}
+
+.resource-tag {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--tint);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.start-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 11px;
+    border-radius: 9px;
+    background: var(--tint);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.start-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* NO RESULTS */
+.no-results {
+    display: none;
+    text-align: center;
+    background: white;
+    border-radius: 14px;
+    padding: 35px;
+    color: var(--muted);
+    font-size: 13px;
+    grid-column: 1 / -1;
+}
+
+/* LEARNING TIP */
+.learning-tip {
+    margin-top: 35px;
+    padding: 27px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    border-radius: 17px;
+    border: 1px solid #C7D8FF;
+    background: linear-gradient(120deg, #E8F0FF, #F1ECFF, #E5F6FC);
+    box-shadow: 0 6px 20px rgba(37,99,235,.07);
+    transition: .3s;
+}
+
+.learning-tip:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(99,102,241,.15);
+}
+
+.tip-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+    border-radius: 14px;
+    font-size: 29px;
+}
+
+.learning-tip h3 {
+    color: #3730A3;
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.learning-tip p {
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #DBEAFE;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 28px;
+        min-height: 240px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .hero::before {
+        font-size: 90px;
+        right: 5%;
+        top: 15px;
+    }
+
+    .logo img {
+        width: 135px;
+    }
+
+    .navbar {
+        padding: 14px 5%;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .learning-tip {
+        padding: 19px;
+        gap: 12px;
+    }
+
+    .tip-icon {
+        width: 45px;
+        min-width: 45px;
+        height: 45px;
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">
+        <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}" alt="HireNova Logo">
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+</nav>
+
+<main class="container">
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-label">HIRENOVA LEARNING HUB</span>
+        <h1>Explore. Learn. Grow.</h1>
+        <p>
+            Discover useful learning platforms, improve your technical
+            knowledge and develop the skills needed for your dream IT career.
+            Start learning today and take one step closer to your goals!
+        </p>
+    </div>
+</section>
+
+<div class="section-heading">
+    <h2>Discover Learning Resources</h2>
+    <p>Choose a subject and explore trusted learning platforms.</p>
+</div>
+
+<div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="resourceSearch" placeholder="Search Python, Java, AI, SQL, Web Development...">
+</div>
+
+<div class="filters">
+    <button class="filter-btn active" data-filter="all">All Resources</button>
+    <button class="filter-btn" data-filter="programming">Programming</button>
+    <button class="filter-btn" data-filter="web">Web Development</button>
+    <button class="filter-btn" data-filter="ai">AI and ML</button>
+    <button class="filter-btn" data-filter="database">Database</button>
+    <button class="filter-btn" data-filter="tools">Tools and Cloud</button>
+</div>
+
+<div class="resource-grid">
+
+    <article class="resource-card" data-category="programming" style="--accent:#2563EB;--tint:#EFF6FF;">
+        <div class="resource-icon">🐍</div>
+        <h3>Python Programming</h3>
+        <p>Learn Python fundamentals, functions, object-oriented programming and practical coding.</p>
+        <span class="resource-tag">BEGINNER FRIENDLY</span>
+        <a class="start-btn" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <article class="resource-card" data-category="programming" style="--accent:#D97706;--tint:#FFF4E5;">
+        <div class="resource-icon">☕</div>
+        <h3>Java Programming</h3>
+        <p>Explore Java syntax, classes, inheritance, collections and object-oriented concepts.</p>
+        <span class="resource-tag">PROGRAMMING</span>
+        <a class="start-btn" href="https://dev.java/learn/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <article class="resource-card" data-category="programming" style="--accent:#0D9488;--tint:#E0F7F4;">
+        <div class="resource-icon">⚙️</div>
+        <h3>C++ Programming</h3>
+        <p>Understand C++ basics, functions, pointers, classes and problem-solving techniques.</p>
+        <span class="resource-tag">CODING SKILLS</span>
+        <a class="start-btn" href="https://www.learncpp.com/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <article class="resource-card" data-category="web" style="--accent:#E16A35;--tint:#FFF0E8;">
+        <div class="resource-icon">🌐</div>
+        <h3>HTML and CSS</h3>
+        <p>Learn how to create attractive websites using HTML structure and modern CSS styling.</p>
+        <span class="resource-tag">WEB DESIGN</span>
+        <a class="start-btn" href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <article class="resource-card" data-category="web" style="--accent:#C18A12;--tint:#FFF8DC;">
+        <div class="resource-icon">✨</div>
+        <h3>JavaScript</h3>
+        <p>Develop interactive websites and understand variables, functions, events and DOM.</p>
+        <span class="resource-tag">WEB DEVELOPMENT</span>
+        <a class="start-btn" href="https://javascript.info/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <article class="resource-card" data-category="web" style="--accent:#5365C9;--tint:#EEF0FF;">
+        <div class="resource-icon">🧑‍💻</div>
+        <h3>Web Development Practice</h3>
+        <p>Build practical projects and improve your coding skills through interactive exercises.</p>
+        <span class="resource-tag">PRACTICAL LEARNING</span>
+        <a class="start-btn" href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <article class="resource-card" data-category="ai" style="--accent:#8B5CF6;--tint:#F3EFFF;">
+        <div class="resource-icon">🤖</div>
+        <h3>Machine Learning</h3>
+        <p>Explore machine learning concepts, model training and practical AI applications.</p>
+        <span class="resource-tag">AI AND ML</span>
+        <a class="start-btn" href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <article class="resource-card" data-category="ai" style="--accent:#0D9488;--tint:#E0F7F4;">
+        <div class="resource-icon">📊</div>
+        <h3>Data Science</h3>
+        <p>Practice Python, data analysis, data visualization and machine learning fundamentals.</p>
+        <span class="resource-tag">DATA SKILLS</span>
+        <a class="start-btn" href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <article class="resource-card" data-category="database" style="--accent:#2563EB;--tint:#EFF6FF;">
+        <div class="resource-icon">🗄️</div>
+        <h3>SQL and Database</h3>
+        <p>Learn SQL queries, database operations, filtering, joins and data management.</p>
+        <span class="resource-tag">DATABASE</span>
+        <a class="start-btn" href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <article class="resource-card" data-category="tools" style="--accent:#DB6B91;--tint:#FFF0F5;">
+        <div class="resource-icon">🐙</div>
+        <h3>Git and GitHub</h3>
+        <p>Learn version control, manage repositories and showcase your projects professionally.</p>
+        <span class="resource-tag">DEVELOPER TOOLS</span>
+        <a class="start-btn" href="https://skills.github.com/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <article class="resource-card" data-category="tools" style="--accent:#2599C9;--tint:#E5F6FC;">
+        <div class="resource-icon">☁️</div>
+        <h3>Cloud Computing</h3>
+        <p>Discover cloud fundamentals and develop skills in cloud services and infrastructure.</p>
+        <span class="resource-tag">CLOUD TECHNOLOGY</span>
+        <a class="start-btn" href="https://skillbuilder.aws/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+    </article>
+
+    <div class="no-results" id="noResults">
+        <h3>No resources found</h3>
+        <p>Try another keyword or select a different category.</p>
+    </div>
+
+</div>
+
+<section class="learning-tip">
+    <div class="tip-icon">💡</div>
+    <div>
+        <h3>Your Learning Reminder</h3>
+        <p>
+            Learning a new skill takes time and practice. Choose one topic,
+            spend time learning every day, solve practical exercises and
+            build projects. Consistency is the key to becoming a skilled
+            IT professional. Keep growing with HireNova!
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    © 2026 HireNova | Find • Apply • Grow
+</footer>
+
+<script>
+const searchInput = document.getElementById("resourceSearch");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const cards = document.querySelectorAll(".resource-card");
+const noResults = document.getElementById("noResults");
+
+let selectedCategory = "all";
+
+function filterResources() {
+    const searchText = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const category = card.dataset.category;
+        const cardText = card.innerText.toLowerCase();
+
+        const matchesCategory =
+            selectedCategory === "all" || category === selectedCategory;
+
+        const matchesSearch = cardText.includes(searchText);
+
+        if (matchesCategory && matchesSearch) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterResources);
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+        selectedCategory = button.dataset.filter;
+
+        filterResources();
+    });
+});
+</script>
+
+</body>
+</html>

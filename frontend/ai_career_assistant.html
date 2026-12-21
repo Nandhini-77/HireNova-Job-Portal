@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Career Assistant | HireNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #101D3A;
+    --blue: #2563EB;
+    --blue-dark: #1D4ED8;
+    --sky: #38BDF8;
+    --text: #172554;
+    --muted: #64748B;
+    --line: #E2EAF5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background:
+        linear-gradient(rgba(240,247,255,.72), rgba(240,247,255,.72)),
+        url("{{ url_for('static', filename='images/AI background.png') }}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+button, input {
+    font: inherit;
+}
+
+/* HEADER */
+
+.header {
+    height: 76px;
+    padding: 0 clamp(18px, 5vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    background: var(--navy);
+    box-shadow: 0 5px 22px rgba(16,29,58,.14);
+}
+
+.logo img {
+    width: 185px;
+    height: 58px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-caption {
+    color: #CBD5E1;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    background: rgba(255,255,255,.09);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.back-button:hover {
+    background: var(--blue);
+}
+
+/* PAGE */
+
+.page-shell {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 42px 26px 55px;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 30px 32px 30px 40px;
+    margin-bottom: 26px;
+    border: 1px solid rgba(147,197,253,.35);
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 85% 50%, rgba(56,189,248,.35), transparent 32%),
+        linear-gradient(115deg, #101D3A 0%, #173B76 40%, #1D4ED8 75%, #2563EB 100%);
+    box-shadow: 0 18px 45px rgba(16,29,58,.20);
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    flex: 1;
+}
+
+.eyebrow {
+    display: inline-flex;
+    padding: 9px 14px;
+    margin-bottom: 19px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 30px;
+    color: #BAE6FD;
+    background: rgba(255,255,255,.12);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    margin-bottom: 16px;
+    color: white;
+    font-size: clamp(28px, 3.2vw, 39px);
+    line-height: 1.25;
+}
+
+.hero h1 span {
+    display: block;
+    color: #7DD3FC;
+}
+
+.hero p {
+    max-width: 530px;
+    color: #DBEAFE;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.hero-image {
+    position: relative;
+    z-index: 2;
+    width: 430px;
+    height: 360px;
+    min-width: 430px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 15px 22px rgba(0,0,0,.20));
+}
+
+/* CHAT LAYOUT */
+
+.chat-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 265px;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.chat-container {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 14px 40px rgba(15,23,42,.07);
+}
+
+.chat-header {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 23px;
+    color: white;
+    background: linear-gradient(110deg, #101D3A, #173B76 58%, #2563EB);
+}
+
+.bot-profile {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.bot-icon {
+    width: 47px;
+    height: 47px;
+    flex: 0 0 47px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: rgba(255,255,255,.13);
+    font-size: 25px;
+}
+
+.bot-details h2 {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.bot-details p {
+    color: #D8EEFF;
+    font-size: 10px;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 30px;
+    color: #E0F2FE;
+    background: rgba(255,255,255,.10);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ADE80;
+}
+
+/* CHAT MESSAGES */
+
+.chat-body {
+    height: 430px;
+    padding: 24px;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #FBFDFF, #F8FAFE);
+}
+
+.message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.message-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: var(--blue);
+    background: #EAF3FF;
+    font-size: 17px;
+}
+
+.message-content {
+    max-width: min(78%, 650px);
+    padding: 13px 16px;
+    border: 1px solid #E3EAF5;
+    border-radius: 5px 15px 15px 15px;
+    color: #334155;
+    background: white;
+    font-size: 12px;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message.user .message-content {
+    border: 0;
+    border-radius: 15px 5px 15px 15px;
+    color: white;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+}
+
+/* SUGGESTIONS */
+
+.suggestions {
+    padding: 18px 23px 20px;
+    border-top: 1px solid var(--line);
+    background: white;
+}
+
+.suggestions-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.suggestions h3 {
+    color: #334155;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.suggestions-heading span {
+    color: #94A3B8;
+    font-size: 10px;
+}
+
+.suggestion-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.suggestion {
+    padding: 9px 12px;
+    border: 1px solid #D7E6FA;
+    border-radius: 9px;
+    color: #1D4ED8;
+    background: #F4F8FF;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.suggestion:hover {
+    border-color: var(--blue);
+    color: white;
+    background: var(--blue);
+}
+
+/* INPUT */
+
+.chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--line);
+    background: white;
+}
+
+.input-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-input-area input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    outline: none;
+    border: 1px solid #CBD5E1;
+    border-radius: 11px;
+    color: var(--text);
+    background: #FBFDFF;
+    font-size: 12px;
+}
+
+.chat-input-area input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.08);
+}
+
+.send-button {
+    height: 48px;
+    padding: 0 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 11px;
+    color: white;
+    background: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.send-button:hover {
+    background: var(--blue-dark);
+}
+
+.send-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.footer-note {
+    padding: 0 15px 15px;
+    color: #94A3B8;
+    text-align: center;
+    font-size: 9px;
+}
+
+/* RIGHT SIDE */
+
+.side-panel {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 14px;
+    min-height: 100%;
+}
+
+.side-card {
+    padding: 19px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 8px 22px rgba(15,23,42,.035);
+}
+
+.side-card h3 {
+    margin-bottom: 13px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.feature-icon {
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    color: var(--blue);
+    background: #EFF6FF;
+    font-size: 14px;
+}
+
+.feature-item strong {
+    display: block;
+    margin: 1px 0 4px;
+    color: #334155;
+    font-size: 10px;
+}
+
+.feature-item p {
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.55;
+}
+
+/* QUESTION TIP CARD */
+
+.tip-card {
+    color: white;
+    border: 0;
+    background: linear-gradient(145deg, #101D3A, #1D4ED8);
+}
+
+.tip-card h3 {
+    color: #BAE6FD;
+}
+
+.tip-card p {
+    color: #E2E8F0;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.tip-mark {
+    margin-bottom: 10px;
+    font-size: 23px;
+}
+
+/* CAREER GROWTH CHECKLIST */
+
+.career-growth-card {
+    width: 100%;
+    min-height: 350px;
+    height: 100%;
+    padding: 22px 18px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #FFFFFF, #EDF4FF);
+    border: 1px solid #DCE8FA;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    box-shadow: 0 8px 25px rgba(16,29,58,.06);
+}
+
+.growth-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 10px;
+}
+
+.growth-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #DBEAFE;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.growth-heading h3 {
+    color: #101D3A;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.growth-heading p {
+    color: #64748B;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.growth-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 0;
+    border-bottom: 1px solid #DCE6F3;
+}
+
+.growth-number {
+    color: #2563EB;
+    font-size: 12px;
+    font-weight: 800;
+    background: #DBEAFE;
+    padding: 8px 9px;
+    border-radius: 8px;
+}
+
+.growth-item h4 {
+    color: #172554;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.growth-item p {
+    color: #64748B;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.growth-footer {
+    color: #2563EB;
+    font-size: 10px;
+    font-weight: 800;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.growth-footer span {
+    margin-right: 4px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .hero-image {
+        width: 330px;
+        height: 300px;
+        min-width: 330px;
+    }
+}
+
+@media (max-width: 900px) {
+    .chat-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .side-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto;
+        align-items: stretch;
+    }
+
+    .career-growth-card {
+        grid-column: 1 / -1;
+        min-height: 350px;
+    }
+
+    .hero-image {
+        width: 270px;
+        height: 260px;
+        min-width: 270px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        height: 68px;
+        padding: 0 15px;
+    }
+
+    .logo img {
+        width: 145px;
+        height: 48px;
+    }
+
+    .header-caption {
+        display: none;
+    }
+
+    .back-button {
+        padding: 10px 11px;
+        font-size: 10px;
+    }
+
+    .page-shell {
+        padding: 23px 12px 35px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 25px 18px;
+        border-radius: 17px;
+        gap: 5px;
+    }
+
+    .hero-copy {
+        max-width: 65%;
+    }
+
+    .hero-image {
+        width: 145px;
+        height: 165px;
+        min-width: 145px;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+
+    .hero p {
+        font-size: 11px;
+    }
+
+    .chat-header {
+        padding: 15px;
+    }
+
+    .status-pill {
+        font-size: 9px;
+        padding: 7px 8px;
+    }
+
+    .chat-body {
+        height: 390px;
+        padding: 17px 13px;
+    }
+
+    .message-content {
+        max-width: 86%;
+        font-size: 11px;
+    }
+
+    .suggestions {
+        padding: 16px 14px;
+    }
+
+    .chat-input-area {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .chat-input-area input {
+        height: 45px;
+        font-size: 11px;
+    }
+
+    .send-button {
+        height: 45px;
+        padding: 0 13px;
+        font-size: 11px;
+    }
+
+    .side-panel {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+    }
+
+    .career-growth-card {
+        grid-column: auto;
+        min-height: 350px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <a href="/dashboard" class="logo">
+        <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+             alt="HireNova Logo">
+    </a>
+
+    <div class="header-right">
+        <span class="header-caption">CAREER GROWTH HUB</span>
+
+        <a href="/dashboard" class="back-button">
+            ← <span>Back to Dashboard</span>
+        </a>
+    </div>
+
+</header>
+
+<main class="page-shell">
+
+    <section class="hero">
+
+        <div class="hero-copy">
+
+            <div class="eyebrow">
+                ✦ AI POWERED CAREER SUPPORT
+            </div>
+
+            <h1>
+                Your next career move starts
+                <span>with a conversation.</span>
+            </h1>
+
+            <p>
+                Hi {{ full_name|default('there') }}! Get practical guidance
+                for your career, build in-demand skills, prepare for interviews
+                and plan your professional growth with HireNova AI.
+            </p>
+
+        </div>
+
+        <img
+            src="{{ url_for('static', filename='images/AI image.png') }}"
+            alt="HireNova AI Career Assistant"
+            class="hero-image">
+
+    </section>
+
+    <section class="chat-layout">
+
+        <div class="chat-container">
+
+            <div class="chat-header">
+
+                <div class="bot-profile">
+                    <div class="bot-icon">🤖</div>
+
+                    <div class="bot-details">
+                        <h2>HireNova AI Assistant</h2>
+                        <p>Your intelligent career companion</p>
+                    </div>
+                </div>
+
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    Ready to help
+                </div>
+
+            </div>
+
+            <div class="chat-body" id="chatBody">
+
+                <div class="message assistant">
+
+                    <div class="message-icon">🤖</div>
+
+                    <div class="message-content">Hello {{ full_name|default('there') }}! 👋
+
+Welcome to HireNova AI Career Assistant.
+
+I can help you with:
+• Career guidance and suitable IT roles
+• Programming and technical skills
+• Interview preparation
+• Resume improvement
+• Learning roadmaps and internships
+
+What would you like to work on today?</div>
+
+                </div>
+
+            </div>
+
+            <div class="suggestions">
+
+                <div class="suggestions-heading">
+                    <h3>TRY ASKING</h3>
+                    <span>Choose a topic to get started</span>
+                </div>
+
+                <div class="suggestion-list">
+
+                    <button type="button" class="suggestion"
+                        onclick="askQuestion('Which technical skills should I learn for an IT career?')">
+                        💻 Technical Skills
+                    </button>
+
+                    <button type="button" class="suggestion"
+                        onclick="askQuestion('How can I prepare for an IT interview?')">
+                        🎤 Interview Preparation
+                    </button>
+
+                    <button type="button" class="suggestion"
+                        onclick="askQuestion('Suggest a career roadmap for a software developer.')">
+                        🗺️ Career Roadmap
+                    </button>
+
+                    <button type="button" class="suggestion"
+                        onclick="askQuestion('How can I find an internship as a fresher?')">
+                        💼 Internship Guidance
+                    </button>
+
+                    <button type="button" class="suggestion"
+                        onclick="askQuestion('How can I improve my resume as a fresher?')">
+                        📄 Resume Tips
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="chat-input-area">
+
+                <div class="input-wrap">
+                    <input
+                        type="text"
+                        id="userInput"
+                        placeholder="Ask your career-related question..."
+                        autocomplete="off"
+                        maxlength="3000">
+                </div>
+
+                <button type="button"
+                    class="send-button"
+                    id="sendButton"
+                    onclick="sendMessage()">
+                    Send <span>➤</span>
+                </button>
+
+            </div>
+
+            <div class="footer-note">
+                HireNova AI Career Assistant · Your career growth companion
+            </div>
+
+        </div>
+
+        <aside class="side-panel">
+
+            <div class="side-card">
+
+                <h3>HOW I CAN HELP</h3>
+
+                <div class="feature-item">
+                    <div class="feature-icon">✦</div>
+                    <div>
+                        <strong>Career Direction</strong>
+                        <p>Explore roles that match your interests and goals.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">⌘</div>
+                    <div>
+                        <strong>Skill Development</strong>
+                        <p>Discover useful technical and professional skills.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div>
+                        <strong>Interview Practice</strong>
+                        <p>Prepare with questions, tips and clear explanations.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">↗</div>
+                    <div>
+                        <strong>Career Planning</strong>
+                        <p>Build a practical learning and career roadmap.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="side-card tip-card">
+
+                <div class="tip-mark">💡</div>
+
+                <h3>MAKE YOUR QUESTION COUNT</h3>
+
+                <p>
+                    Share your current skills, interests and career goals to
+                    receive more meaningful guidance. Tell me about your
+                    educational background, technical knowledge, strengths
+                    and the career path you want to follow.
+
+                    You can also ask questions about programming, job
+                    opportunities, internships, resume building, interview
+                    preparation and professional development. Be clear and
+                    specific when explaining your doubts.
+
+                    Every small step towards learning a new skill brings you
+                    closer to your dream career. Stay curious, keep improving
+                    and let HireNova AI guide you throughout your career journey.
+                </p>
+
+            </div>
+
+            <!-- CAREER GROWTH CHECKLIST -->
+
+            <div class="career-growth-card">
+
+                <div class="growth-heading">
+                    <span class="growth-icon">🚀</span>
+
+                    <div>
+                        <h3>Your Career Growth Checklist</h3>
+                        <p>Small steps towards your dream career.</p>
+                    </div>
+                </div>
+
+                <div class="growth-item">
+                    <span class="growth-number">01</span>
+
+                    <div>
+                        <h4>Build Your Skills</h4>
+                        <p>Learn technical skills relevant to your career.</p>
+                    </div>
+                </div>
+
+                <div class="growth-item">
+                    <span class="growth-number">02</span>
+
+                    <div>
+                        <h4>Improve Your Resume</h4>
+                        <p>Highlight your projects, skills and achievements.</p>
+                    </div>
+                </div>
+
+                <div class="growth-item">
+                    <span class="growth-number">03</span>
+
+                    <div>
+                        <h4>Prepare for Interviews</h4>
+                        <p>Practice questions and improve your confidence.</p>
+                    </div>
+                </div>
+
+                <div class="growth-footer">
+                    <span>✦</span> Keep learning. Keep growing.
+                </div>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+<script>
+const chatBody = document.getElementById("chatBody");
+const userInput = document.getElementById("userInput");
+const sendButton = document.getElementById("sendButton");
+
+function addMessage(message, sender) {
+
+    const messageDiv = document.createElement("div");
+    messageDiv.className = "message " + sender;
+
+    if (sender !== "user") {
+        const icon = document.createElement("div");
+        icon.className = "message-icon";
+        icon.textContent = "🤖";
+        messageDiv.appendChild(icon);
+    }
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+    content.textContent = message;
+
+    messageDiv.appendChild(content);
+    chatBody.appendChild(messageDiv);
+
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    return messageDiv;
+}
+
+function askQuestion(question) {
+    userInput.value = question;
+    sendMessage();
+}
+
+async function sendMessage() {
+
+    const message = userInput.value.trim();
+
+    if (!message || sendButton.disabled) {
+        return;
+    }
+
+    addMessage(message, "user");
+    userInput.value = "";
+
+    sendButton.disabled = true;
+    sendButton.innerHTML = "Sending...";
+
+    const loadingMessage = addMessage(
+        "Thinking... Please wait.",
+        "assistant"
+    );
+
+    try {
+
+        const response = await fetch("/ai-career-assistant/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.reply ||
+                data.error ||
+                "Unable to process your question."
+            );
+        }
+
+        loadingMessage.querySelector(".message-content").textContent =
+            data.reply || "I couldn't generate a response. Please try again.";
+
+    } catch (error) {
+
+        loadingMessage.querySelector(".message-content").textContent =
+            "Unable to connect to the AI Assistant right now. Please try again.";
+
+        console.error("AI Assistant request failed:", error);
+
+    } finally {
+
+        sendButton.disabled = false;
+        sendButton.innerHTML = 'Send <span>➤</span>';
+        userInput.focus();
+
+    }
+}
+
+userInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        event.preventDefault();
+        sendMessage();
+    }
+
+});
+</script>
+
+</body>
+</html>

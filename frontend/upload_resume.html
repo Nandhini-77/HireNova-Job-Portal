@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Resume | HireNova</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #F0F5FC;
+            color: #101D3A;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #101D3A;
+            min-height: 85px;
+            padding: 12px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 160px;
+            height: 58px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .back-dashboard {
+            display: inline-block;
+            background: #2563EB;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-dashboard:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+
+        .main-container {
+            max-width: 1150px;
+            margin: 25px auto 0;
+            padding: 20px;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(120deg, #101D3A, #1E3A5F);
+            color: white;
+            padding: 32px 40px;
+            border-radius: 16px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #D7E7FA;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        /* CONTENT LAYOUT */
+
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* UPLOAD CARD */
+
+        .upload-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 5px 22px rgba(16,29,58,0.07);
+        }
+
+        .upload-card h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #64748B;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* DROP AREA */
+
+        .drop-area {
+            display: block;
+            border: 2px dashed #93B5F5;
+            background: #F5F8FF;
+            border-radius: 14px;
+            padding: 38px 20px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .drop-area:hover,
+        .drop-area.dragover {
+            border-color: #2563EB;
+            background: #EAF2FF;
+        }
+
+        .upload-icon {
+            width: 70px;
+            height: 70px;
+            background: #E0ECFF;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            font-size: 34px;
+        }
+
+        .drop-area h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .drop-area p {
+            font-size: 13px;
+            color: #64748B;
+            line-height: 1.7;
+        }
+
+        .browse-text {
+            color: #2563EB;
+            font-weight: 700;
+        }
+
+        #resume {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #2563EB;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .file-info {
+            margin-top: 18px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .file-info span {
+            background: #EAF2FF;
+            color: #1D4ED8;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* UPLOAD BUTTON */
+
+        .upload-btn {
+            width: 100%;
+            margin-top: 24px;
+            padding: 15px;
+            background: #2563EB;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+        }
+
+        /* RIGHT SIDE */
+
+        .manage-card {
+            background: white;
+            padding: 26px;
+            border-radius: 16px;
+            box-shadow: 0 5px 22px rgba(16,29,58,0.07);
+        }
+
+        .manage-card h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .manage-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px;
+            background: #F8FAFD;
+            border: 1px solid #E8EEF7;
+            border-radius: 11px;
+            margin-bottom: 13px;
+        }
+
+        .manage-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            background: #EAF2FF;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+        }
+
+        .manage-item h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #263B5C;
+        }
+
+        .manage-item p {
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .manage-link {
+            margin-left: auto;
+            color: #2563EB;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .manage-link:hover {
+            color: #1D4ED8;
+        }
+
+        /* RESUME TIPS */
+
+        .tips-card {
+            margin-top: 18px;
+            padding: 22px;
+            background: #EAF2FF;
+            border: 1px solid #DCE8FA;
+            border-radius: 14px;
+        }
+
+        .tips-card h3 {
+            color: #1D4ED8;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .tips-card ul {
+            padding-left: 20px;
+        }
+
+        .tips-card li {
+            font-size: 13px;
+            color: #52647F;
+            line-height: 2;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #64748B;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+
+            .content-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: row;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media(max-width: 450px) {
+
+            .main-container {
+                padding: 12px;
+            }
+
+            .upload-card {
+                padding: 20px;
+            }
+
+            .hero {
+                padding: 25px 20px;
+            }
+
+            .back-dashboard {
+                font-size: 12px;
+                padding: 10px 13px;
+            }
+
+            .logo img {
+                width: 130px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+                 alt="HireNova Logo">
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-container">
+
+        <section class="hero">
+
+            <h1>Build Your Future. Upload Your Resume.</h1>
+
+            <p>
+                Your resume is your first impression.
+                Upload your latest resume and let employers
+                discover your skills, experience and potential.
+            </p>
+
+        </section>
+
+
+        <div class="content-layout">
+
+
+            <!-- UPLOAD SECTION -->
+
+            <section class="upload-card">
+
+                <h2>Upload Your Resume</h2>
+
+                <p class="subtitle">
+                    Upload your latest resume to improve your
+                    visibility and connect with exciting career opportunities.
+                </p>
+
+
+                <form action="/upload-resume"
+                      method="POST"
+                      enctype="multipart/form-data"
+                      id="uploadForm">
+
+                    <label for="resume" class="drop-area" id="dropArea">
+
+                        <div class="upload-icon">☁️</div>
+
+                        <h3>Drag & Drop Your Resume Here</h3>
+
+                        <p>
+                            or <span class="browse-text">Browse Files</span>
+                            from your computer
+                        </p>
+
+                        <p style="margin-top:12px;">
+                            Accepted format: PDF only
+                        </p>
+
+                        <p class="file-name" id="fileName">
+                            No file selected
+                        </p>
+
+                    </label>
+
+
+                    <input type="file"
+                           name="resume"
+                           id="resume"
+                           accept=".pdf,application/pdf"
+                           required>
+
+
+                    <div class="file-info">
+                        <span>📄 PDF</span>
+                        <span>🔒 Secure Upload</span>
+                        <span>✓ Easy Access</span>
+                    </div>
+
+
+                    <button type="submit" class="upload-btn">
+                        ↑ Upload My Resume
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- MANAGE RESUME -->
+
+            <aside>
+
+                <div class="manage-card">
+
+                    <h2>Manage Your Resume</h2>
+
+
+                    <div class="manage-item">
+
+                        <div class="manage-icon">👁️</div>
+
+                        <div>
+                            <h3>View Resume</h3>
+                            <p>Preview your uploaded resume</p>
+                        </div>
+
+                        <a href="/view-resume" class="manage-link">
+                            View →
+                        </a>
+
+                    </div>
+
+
+                    <div class="manage-item">
+
+                        <div class="manage-icon">⬇️</div>
+
+                        <div>
+                            <h3>Download Resume</h3>
+                            <p>Save your resume to your device</p>
+                        </div>
+
+                        <a href="/download-resume" class="manage-link">
+                            Download →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tips-card">
+
+                    <h3>💡 Resume Tips</h3>
+
+                    <ul>
+                        <li>Keep your resume clear and professional.</li>
+                        <li>Highlight your technical skills.</li>
+                        <li>Include your projects and achievements.</li>
+                        <li>Check spelling and grammar.</li>
+                        <li>Upload your latest resume.</li>
+                    </ul>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+        © 2026 HireNova. All Rights Reserved.
+    </footer>
+
+
+    <!-- FILE UPLOAD SCRIPT -->
+
+    <script>
+
+        const fileInput = document.getElementById("resume");
+        const dropArea = document.getElementById("dropArea");
+        const fileName = document.getElementById("fileName");
+        const uploadForm = document.getElementById("uploadForm");
+
+        function showFile(file) {
+
+            if (!file) {
+                fileName.textContent = "No file selected";
+                return;
+            }
+
+            if (!file.name.toLowerCase().endsWith(".pdf")) {
+                alert("Please select a PDF file only.");
+                fileInput.value = "";
+                fileName.textContent = "No file selected";
+                return;
+            }
+
+            fileName.textContent = "Selected: " + file.name;
+        }
+
+        fileInput.addEventListener("change", function () {
+            showFile(this.files[0]);
+        });
+
+        dropArea.addEventListener("click", function () {
+            fileInput.click();
+        });
+
+        dropArea.addEventListener("dragover", function (event) {
+            event.preventDefault();
+            dropArea.classList.add("dragover");
+        });
+
+        dropArea.addEventListener("dragleave", function () {
+            dropArea.classList.remove("dragover");
+        });
+
+        dropArea.addEventListener("drop", function (event) {
+
+            event.preventDefault();
+            dropArea.classList.remove("dragover");
+
+            const files = event.dataTransfer.files;
+
+            if (files.length > 0) {
+                fileInput.files = files;
+                showFile(files[0]);
+            }
+
+        });
+
+        uploadForm.addEventListener("submit", function (event) {
+
+            if (!fileInput.files.length) {
+                event.preventDefault();
+                alert("Please select your resume before uploading.");
+                return;
+            }
+
+            if (!fileInput.files[0].name.toLowerCase().endsWith(".pdf")) {
+                event.preventDefault();
+                alert("Only PDF files are allowed.");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | HireNova</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F4F8FC;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            color: #26364D;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1150px;
+            min-height: 650px;
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(16, 29, 53, 0.12);
+        }
+
+        /* LEFT SIDE - FULL BACKGROUND IMAGE */
+
+        .left-panel {
+            width: 45%;
+            padding: 15px 30px;
+            display: flex;
+            flex-direction: column;
+
+            background-image: url("/static/images/login%20image.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* HIRENOVA LOGO */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .brand img {
+            width: 145px;
+            height: 100px;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        /* RIGHT SIDE - WHITE BACKGROUND */
+
+        .right-panel {
+            width: 55%;
+            padding: 55px 65px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #FFFFFF;
+        }
+
+        .right-panel h1 {
+            font-size: 34px;
+            color: #101D35;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        /* GOOGLE LOGIN */
+
+        .social-btn {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 13px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            background: white;
+            border: 1px solid #DCE6F2;
+            color: #26364D;
+        }
+
+        .social-btn:hover {
+            background: #F4F8FC;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 18px 0;
+            color: #888;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #DCE6F2;
+        }
+
+        /* LOGIN FORM */
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #DCE6F2;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #3B82F6;
+            box-shadow: 0 0 5px rgba(59, 130, 246, 0.15);
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .remember input {
+            accent-color: #3B82F6;
+        }
+
+        .options a {
+            color: #3B82F6;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #3B82F6, #101D35);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #101D35;
+        }
+
+        .register-text {
+            text-align: center;
+            margin-top: 25px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .register-text a {
+            color: #3B82F6;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width: 850px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .main-container {
+                flex-direction: column;
+            }
+
+            .left-panel,
+            .right-panel {
+                width: 100%;
+            }
+
+            .left-panel {
+                min-height: 300px;
+                padding: 15px 25px;
+            }
+
+            .brand img {
+                width: 125px;
+                height: 85px;
+            }
+
+            .right-panel {
+                padding: 35px 25px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- LEFT PANEL -->
+
+    <div class="left-panel">
+
+        <!-- HIRENOVA LOGO -->
+
+        <div class="brand">
+
+            <img src="/static/images/hirenova_logo.png"
+                 alt="HireNova Logo">
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="right-panel">
+
+        <h1>Welcome Back!</h1>
+
+        <p class="subtitle">
+            Sign in to continue your journey with HireNova.
+        </p>
+
+        <!-- GOOGLE LOGIN BUTTON -->
+
+        <a href="{{ url_for('google_login') }}"
+           class="social-btn"
+           style="display: block; text-align: center; text-decoration: none;">
+
+            🌐 Continue with Google
+
+        </a>
+
+        <div class="divider">
+            or
+        </div>
+
+        <!-- EXISTING FLASK LOGIN FORM -->
+
+        <form action="/login" method="POST">
+
+            <div class="input-group">
+
+                <input type="email"
+                       name="email"
+                       placeholder="Email Address"
+                       required>
+
+            </div>
+
+            <div class="input-group">
+
+                <input type="password"
+                       name="password"
+                       placeholder="Password"
+                       required>
+
+            </div>
+
+            <div class="options">
+
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember Me
+                </label>
+
+                <a href="#">Forgot Password?</a>
+
+            </div>
+
+            <button type="submit" class="login-btn">
+                Sign In →
+            </button>
+
+        </form>
+
+        <p class="register-text">
+            Don't have an account?
+            <a href="/register">Create Account</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

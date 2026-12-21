@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HireNova | Discover Career Opportunities</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --navy: #101D35;
+            --navy-light: #172B49;
+            --blue: #3B82F6;
+            --blue-light: #60A5FA;
+            --white: #FFFFFF;
+            --light: #F4F8FC;
+            --text: #26364D;
+            --muted: #718096;
+            --border: #E5EBF2;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--navy);
+            padding: 14px 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 190px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue-light);
+        }
+
+        .nav-links .get-started {
+            background: var(--blue);
+            padding: 11px 22px;
+            border-radius: 7px;
+        }
+
+        .nav-links .get-started:hover {
+            background: #2563EB;
+            color: white;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background: var(--navy);
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: stretch;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .hero-text {
+            padding: 85px 45px 85px 7%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: #93C5FD;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 43px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--blue-light);
+        }
+
+        .hero-description {
+            color: #CBD5E1;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 9px;
+            border-radius: 9px;
+            display: flex;
+            gap: 8px;
+            max-width: 570px;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: none;
+            outline: none;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .search-box button {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #2563EB;
+        }
+
+        .hero-note {
+            color: #CBD5E1;
+            font-size: 12px;
+            margin-top: 17px;
+        }
+
+        /* HERO IMAGE */
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            min-height: 520px;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 520px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* COMPANY REVIEWS */
+
+        .success-stories {
+            padding: 75px 0;
+            background: linear-gradient(135deg, #EDF5FF, #F5F9FF, #EAF4FF);
+            overflow: hidden;
+        }
+
+        .success-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .success-heading {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 35px;
+        }
+
+        .success-label {
+            display: inline-block;
+            padding: 9px 19px;
+            border-radius: 30px;
+            background: #DBEAFE;
+            color: #1D4ED8;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .success-heading h2 {
+            color: #101D3A;
+            font-size: 34px;
+            line-height: 1.4;
+            margin: 18px 0 13px;
+            font-weight: 800;
+        }
+
+        .success-heading h2 span {
+            color: #2563EB;
+        }
+
+        .success-heading p {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* COMPANY REVIEW IMAGE BANNER */
+
+        .review-banner {
+            min-height: 250px;
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(16, 29, 53, 0.94), rgba(29, 78, 216, 0.65)),
+                url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85") center 45% / cover no-repeat;
+            box-shadow: 0 15px 35px rgba(16, 29, 53, 0.15);
+        }
+
+        .review-banner-content {
+            padding: 35px 45px;
+            max-width: 650px;
+        }
+
+        .review-banner-content span {
+            color: #93C5FD;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .review-banner-content h3 {
+            color: white;
+            font-size: 27px;
+            margin: 12px 0;
+        }
+
+        .review-banner-content p {
+            color: #DBEAFE;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .success-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .success-card {
+            position: relative;
+            padding: 27px;
+            border-radius: 20px;
+            background: white;
+            border: 1px solid #E0EAF7;
+            box-shadow: 0 12px 30px rgba(30, 64, 120, 0.07);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            overflow: hidden;
+        }
+
+        .success-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+
+        .purple-card::before {
+            background: linear-gradient(90deg, #1D4ED8, #60A5FA);
+        }
+
+        .blue-card::before {
+            background: linear-gradient(90deg, #0284C7, #38BDF8);
+        }
+
+        .pink-card::before {
+            background: linear-gradient(90deg, #2563EB, #06B6D4);
+        }
+
+        .success-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 22px 40px rgba(30, 64, 120, 0.15);
+            border-color: #93C5FD;
+        }
+
+        .story-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 8px;
+        }
+
+        .student-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .avatar-purple {
+            background: linear-gradient(135deg, #1D4ED8, #60A5FA);
+        }
+
+        .avatar-blue {
+            background: linear-gradient(135deg, #0284C7, #38BDF8);
+        }
+
+        .avatar-pink {
+            background: linear-gradient(135deg, #2563EB, #06B6D4);
+        }
+
+        .story-badge {
+            font-size: 9px;
+            font-weight: 700;
+            color: #1D4ED8;
+            background: #EFF6FF;
+            padding: 7px 9px;
+            border-radius: 20px;
+        }
+
+        .success-card h3 {
+            color: #101D3A;
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .student-name {
+            color: #64748B;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .review-stars {
+            color: #F59E0B;
+            font-size: 19px;
+            letter-spacing: 2px;
+            margin: 12px 0;
+        }
+
+        .story-text {
+            color: #64748B;
+            font-size: 12px;
+            line-height: 1.9;
+            min-height: 75px;
+            margin-bottom: 20px;
+        }
+
+        .review-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 22px;
+        }
+
+        .review-details span {
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .purple-card .review-details span {
+            background: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .blue-card .review-details span {
+            background: #E0F2FE;
+            color: #0369A1;
+        }
+
+        .pink-card .review-details span {
+            background: #E0F2FE;
+            color: #075985;
+        }
+
+        .story-footer {
+            border-top: 1px solid #EDF0F5;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .story-icon {
+            font-size: 16px;
+            font-weight: 800;
+            color: #2563EB;
+        }
+
+        .success-bottom {
+            margin-top: 38px;
+            padding: 30px 35px;
+            border-radius: 20px;
+            background: linear-gradient(110deg, #101D3A, #1D4ED8, #2563EB);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 15px 35px rgba(30, 41, 90, 0.15);
+        }
+
+        .success-bottom h3 {
+            color: white;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .success-bottom p {
+            color: #DBEAFE;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .success-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 21px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #60A5FA, #38BDF8);
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: 0.3s ease;
+        }
+
+        .success-button:hover {
+            background: linear-gradient(135deg, #2563EB, #0284C7);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(96, 165, 250, 0.35);
+        }
+
+        /* COMMON SECTION */
+
+        .section {
+            padding: 78px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .section-heading span {
+            color: #2563EB;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 32px;
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* CAREER CATEGORIES */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 27px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.12);
+            border-color: var(--blue);
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: #DBEAFE;
+            color: #2563EB;
+            border-radius: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            margin-bottom: 17px;
+        }
+
+        .category-card h3 {
+            color: var(--navy);
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .category-card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .category-card a {
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ABOUT HIRENOVA */
+
+        .about-hirenova {
+            width: 100%;
+            padding: 75px 6%;
+            background: linear-gradient(135deg, #F4F7FC, #EAF2FF);
+            overflow: hidden;
+        }
+
+        .about-container {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .about-label {
+            display: inline-block;
+            background: #E0EAFF;
+            color: #2563EB;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .about-content h2 {
+            font-size: 34px;
+            line-height: 1.4;
+            color: #101D3A;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .about-content h2 span {
+            display: block;
+            color: #2563EB;
+        }
+
+        .about-description {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 27px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: white;
+            border: 1px solid #E5EAF3;
+            border-radius: 13px;
+            transition: 0.3s ease;
+        }
+
+        .highlight-item:hover {
+            transform: translateY(-5px);
+            border-color: #93B4FF;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.10);
+        }
+
+        .highlight-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #EFF6FF;
+            font-size: 21px;
+        }
+
+        .highlight-item h4 {
+            color: #101D3A;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .highlight-item p {
+            color: #64748B;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .about-button {
+            display: inline-block;
+            margin-top: 27px;
+            padding: 13px 23px;
+            background: linear-gradient(120deg, #2563EB, #1D4ED8);
+            color: white;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .about-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 20px rgba(37, 99, 235, 0.25);
+            background: #101D3A;
+        }
+
+        /* ABOUT VISUAL CARD */
+
+        .about-visual {
+            position: relative;
+            padding: 25px;
+        }
+
+        .visual-main-card {
+            min-height: 470px;
+            position: relative;
+            overflow: hidden;
+            padding: 35px 30px;
+            border-radius: 25px;
+            background: linear-gradient(145deg, #101D3A, #1D4ED8, #5365C9);
+            box-shadow: 0 20px 45px rgba(16, 29, 58, 0.20);
+        }
+
+        .visual-logo {
+            background: white;
+            display: inline-flex;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .visual-logo img {
+            width: 145px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .visual-main-card h3 {
+            color: white;
+            font-size: 25px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .visual-main-card > p {
+            color: #DBEAFE;
+            font-size: 12px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .visual-feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            border-radius: 13px;
+            position: relative;
+            z-index: 2;
+            transition: 0.3s;
+        }
+
+        .visual-feature:hover {
+            background: rgba(255, 255, 255, 0.23);
+            transform: translateX(6px);
+        }
+
+        .visual-feature > span {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            font-size: 21px;
+        }
+
+        .visual-feature strong {
+            display: block;
+            color: white;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .visual-feature small {
+            color: #DBEAFE;
+            font-size: 10px;
+        }
+
+        .floating-badge {
+            position: absolute;
+            right: -5px;
+            bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 15px 18px;
+            border-radius: 13px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+            animation: floatBadge 3s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        .floating-badge > span {
+            font-size: 25px;
+        }
+
+        .floating-badge strong {
+            display: block;
+            color: #101D3A;
+            font-size: 11px;
+        }
+
+        .floating-badge small {
+            display: block;
+            color: #64748B;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .visual-decoration {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .decoration-one {
+            width: 180px;
+            height: 180px;
+            top: -65px;
+            right: -55px;
+        }
+
+        .decoration-two {
+            width: 120px;
+            height: 120px;
+            bottom: -50px;
+            left: -40px;
+        }
+
+        /* ABOUT JOURNEY CARDS */
+
+        .about-bottom {
+            max-width: 1250px;
+            margin: 55px auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .bottom-item {
+            background: white;
+            padding: 22px;
+            border: 1px solid #E5EAF3;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .bottom-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.09);
+            border-color: #93B4FF;
+        }
+
+        .bottom-item span {
+            color: #2563EB;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .bottom-item h4 {
+            color: #101D3A;
+            font-size: 14px;
+            margin: 12px 0 7px;
+        }
+
+        .bottom-item p {
+            color: #64748B;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        /* WHY HIRENOVA */
+
+        .features-section {
+            background: #F4F8FC;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(59, 130, 246, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: var(--navy);
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* CTA SECTION */
+
+        .cta-section {
+            background: linear-gradient(120deg, #101D35, #1E40AF);
+            padding: 65px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+            margin-bottom: 13px;
+        }
+
+        .cta-section p {
+            color: #DBEAFE;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1D4ED8;
+            padding: 13px 27px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #DBEAFE;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--navy);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #CBD5E1;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: var(--blue-light);
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 950px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .about-visual {
+                max-width: 550px;
+                width: 100%;
+                margin: auto;
+            }
+
+            .about-bottom {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero-text {
+                padding: 60px 25px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .success-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .success-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .logo img {
+                width: 195px;
+                height: 72px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text {
+                padding: 55px 7%;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-image,
+            .hero-image img {
+                min-height: 300px;
+                height: 300px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .category-grid,
+            .features-grid,
+            .success-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .success-heading h2 {
+                font-size: 27px;
+            }
+
+            .success-stories {
+                padding: 55px 0;
+            }
+
+            .success-bottom {
+                padding: 25px 22px;
+            }
+
+            .review-banner {
+                min-height: 230px;
+            }
+
+            .review-banner-content {
+                padding: 25px;
+            }
+
+            .review-banner-content h3 {
+                font-size: 22px;
+            }
+
+            .cta-section h2 {
+                font-size: 26px;
+            }
+
+            .about-hirenova {
+                padding: 45px 5%;
+            }
+
+            .about-content h2 {
+                font-size: 27px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-main-card {
+                padding: 25px 20px;
+                min-height: 440px;
+            }
+
+            .about-bottom {
+                grid-template-columns: 1fr;
+                margin-top: 35px;
+            }
+
+            .floating-badge {
+                right: -3px;
+                bottom: 15px;
+                padding: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+        <div class="container nav-content">
+
+            <a href="/" class="logo">
+                <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}" alt="HireNova Logo">
+            </a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/jobs">Find Jobs</a>
+                <a href="/login">Login</a>
+                <a href="/register" class="get-started">Get Started</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="hero-text">
+
+                <span class="hero-label">YOUR CAREER JOURNEY STARTS HERE</span>
+
+                <h1>
+                    Find the right job.<br>
+                    <span>Build your future.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover career opportunities, connect with employers,
+                    and take the next step towards your professional goals
+                    with HireNova.
+                </p>
+
+                <form action="/jobs" method="GET" class="search-box">
+
+                    <input type="text" name="search" placeholder="Job title or keyword">
+
+                    <input type="text" name="location" placeholder="Location">
+
+                    <button type="submit">Search Jobs</button>
+
+                </form>
+
+                <p class="hero-note">
+                    Explore opportunities and take the next step in your career.
+                </p>
+
+            </div>
+
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='images/2 image.jpg') }}" alt="Modern digital career illustration">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- COMPANY REVIEWS SECTION -->
+
+    <section class="success-stories" id="company-reviews">
+
+        <div class="success-container">
+
+            <div class="success-heading">
+                <span class="success-label">COMPANY REVIEWS</span>
+
+                <h2>
+                    Discover Companies.
+                    <span>Know Before You Apply.</span>
+                </h2>
+
+                <p>
+                    Explore workplace feedback, interview experiences,
+                    salary information and company culture before choosing
+                    your next career opportunity.
+                </p>
+            </div>
+
+            <div class="review-banner">
+                <div class="review-banner-content">
+                    <span>YOUR CAREER. YOUR CHOICE.</span>
+                    <h3>Find a Workplace Where You Can Grow</h3>
+                    <p>
+                        Learn about company culture, employee experiences
+                        and professional opportunities before taking
+                        your next career step.
+                    </p>
+                </div>
+            </div>
+
+            <div class="success-cards">
+
+                <div class="success-card purple-card">
+
+                    <div class="story-top">
+                        <div class="student-avatar avatar-purple">T</div>
+                        <span class="story-badge">Sample Review</span>
+                    </div>
+
+                    <h3>Technology Company</h3>
+                    <p class="student-name">Software Development</p>
+
+                    <div class="review-stars">★★★★★</div>
+
+                    <p class="story-text">
+                        "A sample review highlighting a collaborative
+                        work environment and opportunities to improve
+                        technical skills."
+                    </p>
+
+                    <div class="review-details">
+                        <span>Good Work Culture</span>
+                        <span>Learning</span>
+                        <span>Team Support</span>
+                    </div>
+
+                    <div class="story-footer">
+                        <span>Work Environment</span>
+                        <span class="story-icon">4.5/5</span>
+                    </div>
+
+                </div>
+
+                <div class="success-card blue-card">
+
+                    <div class="story-top">
+                        <div class="student-avatar avatar-blue">I</div>
+                        <span class="story-badge">Sample Review</span>
+                    </div>
+
+                    <h3>IT Services Company</h3>
+                    <p class="student-name">Information Technology</p>
+
+                    <div class="review-stars">★★★★☆</div>
+
+                    <p class="story-text">
+                        "A sample review describing a professional
+                        workplace with opportunities to develop
+                        communication and technical abilities."
+                    </p>
+
+                    <div class="review-details">
+                        <span>Career Growth</span>
+                        <span>Training</span>
+                        <span>Teamwork</span>
+                    </div>
+
+                    <div class="story-footer">
+                        <span>Career Development</span>
+                        <span class="story-icon">4.0/5</span>
+                    </div>
+
+                </div>
+
+                <div class="success-card pink-card">
+
+                    <div class="story-top">
+                        <div class="student-avatar avatar-pink">W</div>
+                        <span class="story-badge">Sample Review</span>
+                    </div>
+
+                    <h3>Product Company</h3>
+                    <p class="student-name">Digital Products</p>
+
+                    <div class="review-stars">★★★★★</div>
+
+                    <p class="story-text">
+                        "A sample review describing a creative working
+                        environment with project-based learning and
+                        professional development opportunities."
+                    </p>
+
+                    <div class="review-details">
+                        <span>Innovation</span>
+                        <span>Projects</span>
+                        <span>Benefits</span>
+                    </div>
+
+                    <div class="story-footer">
+                        <span>Employee Experience</span>
+                        <span class="story-icon">4.8/5</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="success-bottom">
+
+                <div>
+                    <h3>Share Your Company Experience!</h3>
+                    <p>
+                        Help other job seekers make informed career decisions
+                        by sharing an honest workplace review.
+                    </p>
+                </div>
+
+                <a href="/register" class="success-button">
+                    Write a Review
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CAREER CATEGORIES -->
+
+    <section class="section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>CAREER HUB</span>
+                <h2>Explore Careers</h2>
+                <p>Find opportunities across different professional fields.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <div class="category-card">
+                    <div class="category-icon">💻</div>
+                    <h3>Information Technology</h3>
+                    <p>Explore software and technology careers.</p>
+                    <a href="/jobs?search=Software">Explore Opportunities →</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🤖</div>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Discover opportunities in AI and machine learning.</p>
+                    <a href="/jobs?search=AI">Explore Opportunities →</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">📊</div>
+                    <h3>Data Science</h3>
+                    <p>Build your future with data and analytics.</p>
+                    <a href="/jobs?search=Data">Explore Opportunities →</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🌐</div>
+                    <h3>Web Development</h3>
+                    <p>Create modern websites and applications.</p>
+                    <a href="/jobs?search=Web">Explore Opportunities →</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">📈</div>
+                    <h3>Digital Marketing</h3>
+                    <p>Discover creative marketing opportunities.</p>
+                    <a href="/jobs?search=Marketing">Explore Opportunities →</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">👔</div>
+                    <h3>Management</h3>
+                    <p>Explore leadership and management careers.</p>
+                    <a href="/jobs?search=Management">Explore Opportunities →</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT HIRENOVA SECTION -->
+
+    <section class="about-hirenova">
+
+        <div class="about-container">
+
+            <div class="about-content">
+
+                <span class="about-label">ABOUT HIRENOVA</span>
+
+                <h2>
+                    Empowering Your Career.
+                    <span>One Platform, Endless Possibilities.</span>
+                </h2>
+
+                <p class="about-description">
+                    HireNova is an integrated job portal and career development
+                    platform designed to connect job seekers with exciting
+                    career opportunities while helping them develop the skills
+                    needed to succeed in the modern technology industry.
+                </p>
+
+                <p class="about-description">
+                    Our platform brings together job searching, resume
+                    management, interview preparation, skill development,
+                    career guidance and practical assignments in one place.
+                    Whether you are starting your career or looking to grow
+                    professionally, HireNova supports you at every step.
+                </p>
+
+                <div class="about-highlights">
+
+                    <div class="highlight-item">
+                        <span class="highlight-icon">💼</span>
+                        <div>
+                            <h4>Career Opportunities</h4>
+                            <p>Discover jobs that match your interests.</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-item">
+                        <span class="highlight-icon">📚</span>
+                        <div>
+                            <h4>Continuous Learning</h4>
+                            <p>Improve your technical and professional skills.</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-item">
+                        <span class="highlight-icon">🎯</span>
+                        <div>
+                            <h4>Career Development</h4>
+                            <p>Prepare confidently for your future career.</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-item">
+                        <span class="highlight-icon">🚀</span>
+                        <div>
+                            <h4>Professional Growth</h4>
+                            <p>Turn your knowledge into real opportunities.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <a href="{{ url_for('career_guidance') }}" class="about-button">
+                    Explore Your Career →
+                </a>
+
+            </div>
+
+            <div class="about-visual">
+
+                <div class="visual-main-card">
+
+                    <div class="visual-logo">
+                        <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}" alt="HireNova Logo">
+                    </div>
+
+                    <h3>Your Future Starts Here</h3>
+
+                    <p>Learn. Practise. Improve. Achieve.</p>
+
+                    <div class="visual-feature">
+                        <span>💼</span>
+                        <div>
+                            <strong>Find Opportunities</strong>
+                            <small>Discover your next career move</small>
+                        </div>
+                    </div>
+
+                    <div class="visual-feature">
+                        <span>🧠</span>
+                        <div>
+                            <strong>Build Your Skills</strong>
+                            <small>Become industry ready</small>
+                        </div>
+                    </div>
+
+                    <div class="visual-feature">
+                        <span>🏆</span>
+                        <div>
+                            <strong>Achieve Your Goals</strong>
+                            <small>Move forward with confidence</small>
+                        </div>
+                    </div>
+
+                    <div class="visual-decoration decoration-one"></div>
+                    <div class="visual-decoration decoration-two"></div>
+
+                </div>
+
+                <div class="floating-badge">
+                    <span>✨</span>
+                    <div>
+                        <strong>Grow With HireNova</strong>
+                        <small>Your career partner</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="about-bottom">
+
+            <div class="bottom-item">
+                <span>01</span>
+                <h4>Discover</h4>
+                <p>Explore opportunities and career paths.</p>
+            </div>
+
+            <div class="bottom-item">
+                <span>02</span>
+                <h4>Develop</h4>
+                <p>Build knowledge and practical skills.</p>
+            </div>
+
+            <div class="bottom-item">
+                <span>03</span>
+                <h4>Prepare</h4>
+                <p>Strengthen your interview confidence.</p>
+            </div>
+
+            <div class="bottom-item">
+                <span>04</span>
+                <h4>Achieve</h4>
+                <p>Take the next step in your career.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WHY CHOOSE HIRENOVA -->
+
+    <section class="section features-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>WHY HIRENOVA</span>
+                <h2>Build Your Career With Confidence</h2>
+                <p>A simple platform connecting talented people with opportunities.</p>
+            </div>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Easy Job Search</h3>
+                    <p>
+                        Discover job opportunities based on your interests,
+                        skills, and preferred location.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Connect With Employers</h3>
+                    <p>
+                        Explore opportunities from registered employers
+                        and connect with potential companies.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Manage Applications</h3>
+                    <p>
+                        Apply for jobs and conveniently track your application status.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta-section">
+        <div class="container">
+
+            <h2>Your Next Opportunity Is Waiting</h2>
+
+            <p>
+                Create your account and take the first step towards
+                your professional future.
+            </p>
+
+            <a href="/register" class="cta-button">
+                Create Your Account →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+            <p>
+                © 2026 <span>HireNova</span>.
+                All Rights Reserved. | Connecting Talent With Opportunity.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | HireNova</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at 8% 8%, rgba(96, 165, 250, 0.16), transparent 26%),
+                radial-gradient(circle at 92% 18%, rgba(6, 182, 212, 0.12), transparent 25%),
+                linear-gradient(135deg, #F2F7FF, #F5FAFF 48%, #EFFBFC);
+            color: #1E3150;
+        }
+
+        .navbar {
+            height: 76px;
+            background: rgba(255, 255, 255, 0.96);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 6%;
+            box-shadow: 0 8px 28px rgba(16, 29, 58, 0.08);
+            border-bottom: 1px solid #DCE8F8;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area img {
+            width: 145px;
+            max-height: 52px;
+            object-fit: contain;
+        }
+
+        .dashboard-btn {
+            background: linear-gradient(135deg, #101D3A, #1D4ED8 70%, #0891B2);
+            color: white;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 7px 16px rgba(37, 99, 235, 0.2);
+        }
+
+        .dashboard-btn:hover {
+            background: linear-gradient(135deg, #1D4ED8, #0891B2);
+            transform: translateY(-2px);
+        }
+
+        .page-container {
+            max-width: 1350px;
+            margin: 38px auto 55px;
+            padding: 0 25px;
+        }
+
+        .page-heading {
+            padding: 24px 28px;
+            margin-bottom: 25px;
+            border-radius: 18px;
+            background: linear-gradient(115deg, #101D3A, #174A91 58%, #0891B2);
+            box-shadow: 0 14px 30px rgba(16, 54, 110, 0.17);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-heading::after {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border: 28px solid rgba(255,255,255,0.09);
+            border-radius: 50%;
+            right: 6%;
+            top: -105px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            color: white;
+            margin-bottom: 7px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-heading p {
+            color: #DCEBFF;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .profile-sidebar,
+        .info-card {
+            border: 1px solid #DCE8F8;
+            box-shadow: 0 10px 28px rgba(30, 64, 120, 0.075);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .profile-sidebar:hover,
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 34px rgba(30, 64, 120, 0.12);
+        }
+
+        .profile-sidebar {
+            background: linear-gradient(180deg, #FFFFFF, #F5FAFF);
+            border-radius: 20px;
+            padding: 31px 23px;
+            text-align: center;
+            position: sticky;
+            top: 25px;
+        }
+
+        .photo-wrapper {
+            width: 136px;
+            height: 136px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            padding: 5px;
+            background: conic-gradient(from 40deg, #06B6D4, #2563EB, #6366F1, #38BDF8, #06B6D4);
+            box-shadow: 0 9px 24px rgba(37, 99, 235, 0.22);
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            background: #EAF4FF;
+        }
+
+        .profile-sidebar h2 {
+            color: #101D3A;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .job-title {
+            color: #087EAA;
+            background: #E2F6FC;
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .profile-summary {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .account-badge {
+            display: inline-block;
+            background: linear-gradient(110deg, #DBEAFE, #CFFAFE);
+            color: #1D4ED8;
+            padding: 7px 15px;
+            border: 1px solid #BFDBFE;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: capitalize;
+            margin-bottom: 25px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #CFE0F5, transparent);
+            margin: 18px 0;
+        }
+
+        .section-label {
+            text-align: left;
+            font-size: 14px;
+            font-weight: 700;
+            color: #173B70;
+            margin-bottom: 13px;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-start;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #EAF2FF, #E5F9FF);
+            color: #1D5DBB;
+            border: 1px solid #CFE3FF;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            color: white;
+            background: linear-gradient(135deg, #2563EB, #06B6D4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(37, 99, 235, 0.18);
+        }
+
+        .no-skills {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .completion-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .completion-header span:first-child {
+            color: #425675;
+        }
+
+        .completion-header span:last-child {
+            color: #087EAA;
+            font-weight: 800;
+        }
+
+        .progress-background {
+            height: 11px;
+            background: #DFEAF7;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563EB, #0EA5E9, #14B8A6);
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(14, 165, 233, 0.28);
+        }
+
+        .right-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 18px;
+            padding: 27px 29px;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 22px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #E7EFF9;
+        }
+
+        .heading-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #2563EB, #0EA5E9);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            box-shadow: 0 6px 13px rgba(37, 99, 235, 0.18);
+        }
+
+        .right-content .info-card:nth-of-type(2) .heading-icon {
+            background: linear-gradient(135deg, #0F9D8A, #2DD4BF);
+        }
+
+        .right-content .info-card:nth-of-type(3) .heading-icon {
+            background: linear-gradient(135deg, #F59E0B, #F97316);
+        }
+
+        .right-content .info-card:nth-of-type(4) .heading-icon {
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
+        }
+
+        .right-content .info-card:nth-of-type(5) .heading-icon {
+            background: linear-gradient(135deg, #0891B2, #06B6D4);
+        }
+
+        .card-heading h3 {
+            color: #142D52;
+            font-size: 18px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px 20px;
+        }
+
+        .info-item {
+            padding: 15px 16px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #F7FAFF, #F0F8FF);
+            border: 1px solid #E6EFFB;
+            transition: 0.2s ease;
+        }
+
+        .info-item:hover {
+            background: linear-gradient(135deg, #EAF2FF, #E6FAFF);
+            border-color: #BBD8FA;
+            transform: translateY(-2px);
+        }
+
+        .info-item label {
+            display: block;
+            color: #527094;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item p {
+            color: #1E3558;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .summary-text {
+            padding: 17px 19px;
+            border-left: 4px solid #0EA5E9;
+            border-radius: 0 12px 12px 0;
+            background: linear-gradient(100deg, #EFF7FF, #F0FCFF);
+            color: #526780;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .resume-box {
+            background: linear-gradient(110deg, #EFF6FF, #ECFEFF);
+            border: 1px dashed #83B9E9;
+            padding: 18px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .resume-box p {
+            font-size: 14px;
+            color: #263653;
+            font-weight: 600;
+        }
+
+        .resume-link {
+            background: linear-gradient(135deg, #2563EB, #0891B2);
+            color: white;
+            padding: 10px 17px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 5px 12px rgba(37, 99, 235, 0.16);
+            transition: 0.2s ease;
+        }
+
+        .resume-link:hover {
+            background: linear-gradient(135deg, #1D4ED8, #0E7490);
+            transform: translateY(-2px);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #345477;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D6E3F3;
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: #263653;
+            background: #FBFDFF;
+            transition: 0.2s ease;
+        }
+
+        .form-group input:hover,
+        .form-group textarea:hover {
+            border-color: #9CC5EF;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #0EA5E9;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.12);
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .save-btn {
+            margin-top: 20px;
+            background: linear-gradient(110deg, #1D4ED8, #0EA5E9 65%, #0D9488);
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 17px rgba(37, 99, 235, 0.2);
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(110deg, #1E40AF, #0284C7, #0F766E);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+        }
+
+        .success-message {
+            border: 1px solid #A7F3D0;
+            background: linear-gradient(100deg, #ECFDF5, #F0FDFA);
+            color: #047857;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 850px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 0 18px;
+            }
+
+            .logo-area img {
+                width: 115px;
+            }
+
+            .page-container {
+                padding: 0 15px;
+                margin-top: 25px;
+            }
+
+            .page-heading {
+                padding: 21px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .info-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-card {
+                padding: 20px;
+            }
+
+            .resume-box {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo-area">
+            <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+                 alt="HireNova Company Logo">
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="dashboard-btn">
+            ← Dashboard
+        </a>
+    </nav>
+
+    <main class="page-container">
+
+        <div class="page-heading">
+            <h1>My Profile</h1>
+            <p>Manage your professional information and career details.</p>
+        </div>
+
+        <div class="profile-layout">
+
+            <aside class="profile-sidebar">
+
+                <div class="photo-wrapper">
+                    {% if user.profile_photo %}
+                        <img src="{{ url_for('static', filename='profile_photos/' + user.profile_photo) }}"
+                             alt="Profile Photo">
+                    {% else %}
+                        <img src="https://via.placeholder.com/150"
+                             alt="Default Profile Photo">
+                    {% endif %}
+                </div>
+
+                <h2>{{ user.full_name }}</h2>
+
+                <p class="job-title">
+                    {{ user.job_title or 'Add your professional title' }}
+                </p>
+
+                <p class="profile-summary">
+                    {{ user.professional_summary or 'Add a short professional introduction to tell employers about yourself.' }}
+                </p>
+
+                <span class="account-badge">{{ user.user_type }}</span>
+
+                <div class="divider"></div>
+
+                <h4 class="section-label">My Skills</h4>
+
+                <div class="skills-list">
+                    {% if user.skills %}
+                        {% for skill in user.skills.split(',') %}
+                            {% if skill.strip() %}
+                                <span class="skill-tag">{{ skill.strip() }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <p class="no-skills">No skills added yet.</p>
+                    {% endif %}
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="completion-header">
+                    <span>Profile Completion</span>
+                    <span>{{ profile_completion }}%</span>
+                </div>
+
+                <div class="progress-background">
+                    <div class="progress-fill"
+                         style="width: {{ profile_completion }}%;">
+                    </div>
+                </div>
+
+            </aside>
+
+            <section class="right-content">
+
+                {% if profile_saved %}
+                    <div class="success-message">
+                        ✓ Your profile has been updated successfully!
+                    </div>
+                {% endif %}
+
+                <div class="info-card">
+
+                    <div class="card-heading">
+                        <div class="heading-icon">👤</div>
+                        <h3>Basic Information</h3>
+                    </div>
+
+                    <div class="info-grid">
+
+                        <div class="info-item">
+                            <label>Full Name</label>
+                            <p>{{ user.full_name }}</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Email Address</label>
+                            <p>{{ user.email }}</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Phone Number</label>
+                            <p>{{ user.phone or 'Not provided' }}</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Account Type</label>
+                            <p>{{ user.user_type }}</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Current Location</label>
+                            <p>{{ user.location or 'Not provided' }}</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Preferred Location</label>
+                            <p>{{ user.preferred_location or 'Not provided' }}</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="info-card">
+
+                    <div class="card-heading">
+                        <div class="heading-icon">💼</div>
+                        <h3>Professional Experience</h3>
+                    </div>
+
+                    <div class="info-grid">
+
+                        <div class="info-item">
+                            <label>Professional Title</label>
+                            <p>{{ user.job_title or 'Not provided' }}</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Experience</label>
+                            <p>{{ user.experience_years or 'Not provided' }}</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <div class="card-heading">
+                        <div class="heading-icon">📝</div>
+                        <h3>About Me</h3>
+                    </div>
+
+                    <p class="summary-text">
+                        {{ user.professional_summary or 'Your professional summary will appear here after you update your profile.' }}
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <div class="card-heading">
+                        <div class="heading-icon">📄</div>
+                        <h3>My Resume</h3>
+                    </div>
+
+                    <div class="resume-box">
+
+                        {% if user.resume_filename %}
+                            <p>📎 {{ user.resume_filename }}</p>
+                            <a href="{{ url_for('download_resume', filename=user.resume_filename) }}"
+                               class="resume-link">
+                                Download Resume
+                            </a>
+                        {% else %}
+                            <p>No resume uploaded yet.</p>
+                            <a href="{{ url_for('upload_resume') }}"
+                               class="resume-link">
+                                Upload Resume
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <div class="card-heading">
+                        <div class="heading-icon">✏️</div>
+                        <h3>Edit Profile</h3>
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('my_profile') }}"
+                          enctype="multipart/form-data">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Professional Title</label>
+                                <input type="text"
+                                       name="job_title"
+                                       value="{{ user.job_title or '' }}"
+                                       placeholder="Example: Python Developer">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Current Location</label>
+                                <input type="text"
+                                       name="location"
+                                       value="{{ user.location or '' }}"
+                                       placeholder="Your current location">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Years of Experience</label>
+                                <input type="text"
+                                       name="experience_years"
+                                       value="{{ user.experience_years or '' }}"
+                                       placeholder="Example: Fresher / 1 Year">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Preferred Job Location</label>
+                                <input type="text"
+                                       name="preferred_location"
+                                       value="{{ user.preferred_location or '' }}"
+                                       placeholder="Preferred work location">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Professional Summary</label>
+                                <textarea name="professional_summary"
+                                          placeholder="Write a short introduction about yourself...">{{ user.professional_summary or '' }}</textarea>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Skills</label>
+                                <input type="text"
+                                       name="skills"
+                                       value="{{ user.skills or '' }}"
+                                       placeholder="Python, Java, HTML, CSS">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Update Profile Photo</label>
+                                <input type="file"
+                                       name="profile_photo"
+                                       accept=".png,.jpg,.jpeg,.webp">
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="save-btn">
+                            Save Profile Changes
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

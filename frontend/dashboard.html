@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HireNova | Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #F0F5FC;
+    color: #172554;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #101D3A;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.logo {
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #38BDF8;
+}
+
+.logo-sub {
+    color: #94A3B8;
+    font-size: 11px;
+    padding-left: 14px;
+    margin-bottom: 40px;
+}
+
+.menu-title {
+    color: #7185A8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 13px;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    color: #B9C7DD;
+    padding: 14px;
+    border-radius: 11px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: linear-gradient(110deg, #2563EB, #38BDF8);
+    color: white;
+    box-shadow: 0 5px 15px rgba(37,99,235,0.25);
+}
+
+.sidebar a .icon {
+    font-size: 19px;
+}
+
+.sidebar .logout {
+    margin-top: auto;
+    background: rgba(239,68,68,0.12);
+    color: #FCA5A5;
+}
+
+.sidebar .logout:hover {
+    background: #EF4444;
+    color: white;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 255px;
+    padding: 28px 35px;
+}
+
+/* TOPBAR */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.search-box {
+    background: white;
+    width: 350px;
+    padding: 13px 18px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #E2EAF5;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.notification {
+    position: relative;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+.notification span {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: #EF4444;
+    color: white;
+    font-size: 10px;
+    border-radius: 50%;
+    padding: 3px 6px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #172554;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* UPDATED PROFILE PHOTO */
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #DBEAFE;
+    display: block;
+}
+
+.profile-placeholder {
+    width: 42px;
+    height: 42px;
+    background: #DBEAFE;
+    color: #2563EB;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* WELCOME BANNER */
+
+.welcome {
+    background: linear-gradient(110deg, #172554, #1D4ED8, #38BDF8);
+    border-radius: 19px;
+    padding: 38px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
+    min-height: 205px;
+}
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    right: 60px;
+    top: -120px;
+}
+
+.welcome::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+    right: -40px;
+    bottom: -100px;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+}
+
+.welcome small {
+    color: #BAE6FD;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.welcome h1 {
+    font-size: 29px;
+    margin: 14px 0 10px;
+    font-weight: 800;
+}
+
+.welcome p {
+    color: #DBEAFE;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 550px;
+}
+
+.welcome button {
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: white;
+    border: none;
+    border-radius: 8px;
+    color: #1D4ED8;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.welcome button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    color: #172554;
+}
+
+.section-heading p {
+    color: #64748B;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* STATISTICS */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #E3EAF5;
+    border-radius: 15px;
+    padding: 22px;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(37,99,235,0.09);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.blue { background: #DBEAFE; }
+.green { background: #D1FAE5; }
+.purple { background: #EDE9FE; }
+.orange { background: #FEF3C7; }
+
+.stat-card h2 {
+    font-size: 29px;
+    margin-top: 18px;
+    color: #172554;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 7px;
+}
+
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #E3EAF5;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(15,23,42,0.025);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.panel-header h2 {
+    font-size: 17px;
+}
+
+.panel-header a {
+    color: #2563EB;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ANALYTICS */
+
+.chart-area {
+    height: 250px;
+    position: relative;
+}
+
+.chart-note {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.chart-note span {
+    font-size: 11px;
+    color: #64748B;
+}
+
+/* MOTIVATION CARD */
+
+.motivation {
+    background: linear-gradient(145deg, #172554, #2563EB);
+    border-radius: 16px;
+    padding: 28px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+.motivation::after {
+    content: "✦";
+    position: absolute;
+    font-size: 150px;
+    right: 12px;
+    bottom: -45px;
+    color: rgba(255,255,255,0.08);
+}
+
+.motivation .sparkle {
+    font-size: 33px;
+    margin-bottom: 18px;
+}
+
+.motivation h2 {
+    font-size: 22px;
+    margin-bottom: 13px;
+    line-height: 1.4;
+}
+
+.motivation p {
+    color: #DBEAFE;
+    font-size: 13px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 2;
+}
+
+.motivation strong {
+    color: #7DD3FC;
+}
+
+/* QUICK ACCESS */
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.action-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid #E3EAF5;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+    color: #172554;
+    display: block;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    border-color: #93C5FD;
+    box-shadow: 0 8px 20px rgba(37,99,235,0.09);
+}
+
+.action-icon {
+    width: 45px;
+    height: 45px;
+    background: #EFF6FF;
+    color: #2563EB;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.action-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.action-card p {
+    font-size: 11px;
+    color: #64748B;
+    line-height: 1.6;
+}
+
+/* AI CAREER ASSISTANT */
+
+.ai-assistant {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    align-items: center;
+    gap: 25px;
+    padding: 35px;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #101D3A 0%, #173B76 55%, #2563EB 100%);
+    box-shadow: 0 12px 30px rgba(23,59,118,0.16);
+    color: white;
+}
+
+.ai-assistant::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 50%;
+    right: 12%;
+    top: -210px;
+}
+
+.ai-assistant::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 50%;
+    right: -55px;
+    bottom: -160px;
+}
+
+.ai-content {
+    position: relative;
+    z-index: 2;
+}
+
+.ai-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border: 1px solid rgba(125,211,252,0.35);
+    background: rgba(125,211,252,0.12);
+    color: #BAE6FD;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.ai-content h2 {
+    font-size: 27px;
+    line-height: 1.35;
+    margin-bottom: 13px;
+}
+
+.ai-content h2 span {
+    color: #7DD3FC;
+}
+
+.ai-content p {
+    color: #D6E6FF;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 520px;
+}
+
+.ai-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.ai-feature {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    color: #E0F2FE;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.ai-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 13px 21px;
+    border-radius: 9px;
+    background: white;
+    color: #1D4ED8;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.ai-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+.ai-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+}
+
+.ai-orbit {
+    width: 205px;
+    height: 205px;
+    border-radius: 50%;
+    border: 1px solid rgba(186,230,253,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: radial-gradient(circle, rgba(56,189,248,0.20), rgba(255,255,255,0.02) 68%);
+}
+
+.ai-orbit::before,
+.ai-orbit::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(186,230,253,0.22);
+    border-radius: 50%;
+}
+
+.ai-orbit::before {
+    width: 155px;
+    height: 155px;
+}
+
+.ai-orbit::after {
+    width: 110px;
+    height: 110px;
+}
+
+.ai-core {
+    width: 82px;
+    height: 82px;
+    border-radius: 23px;
+    background: linear-gradient(145deg, #38BDF8, #2563EB);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 39px;
+    box-shadow: 0 0 35px rgba(56,189,248,0.45);
+    z-index: 2;
+}
+
+.ai-floating {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 18px;
+    backdrop-filter: blur(8px);
+}
+
+.ai-floating.one {
+    top: 5px;
+    right: 27px;
+}
+
+.ai-floating.two {
+    bottom: 17px;
+    left: 0;
+}
+
+.ai-floating.three {
+    bottom: 5px;
+    right: 25px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #94A3B8;
+    font-size: 11px;
+    padding: 30px 0 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar .logo-sub {
+        margin-bottom: 20px;
+    }
+
+    .sidebar a {
+        display: inline-flex;
+        margin: 3px;
+        padding: 10px;
+    }
+
+    .sidebar .logout {
+        margin-top: 10px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .actions-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .ai-assistant {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .ai-visual {
+        min-height: 190px;
+    }
+}
+
+@media(max-width: 450px) {
+    .stats-container,
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top-right {
+        gap: 12px;
+    }
+
+    .ai-content h2 {
+        font-size: 23px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<a href="/" class="logo">Hire<span>Nova.</span></a>
+
+<div class="logo-sub">FIND • APPLY • GROW</div>
+
+<div class="menu-title">WORKSPACE</div>
+
+<a href="/">
+    <span class="icon">⌂</span> Home
+</a>
+
+{% if user_type == "job_seeker" %}
+
+<a href="/dashboard" class="active">
+    <span class="icon">▦</span> Dashboard
+</a>
+
+<a href="/jobs">
+    <span class="icon">⌕</span> Find Jobs
+</a>
+
+<a href="/my-applications">
+    <span class="icon">▤</span> My Applications
+</a>
+
+<a href="{{ url_for('my_interviews') }}">
+    <span class="icon">📅</span> My Interviews
+</a>
+
+<a href="/view-assignments">
+    <span class="icon">▣</span> Company Assignments
+</a>
+
+<a href="/my-assignment-results">
+    <span class="icon">◈</span> Assignment Results
+</a>
+
+<a href="/my-profile">
+    <span class="icon">♙</span> My Profile
+</a>
+
+<a href="/upload-resume">
+    <span class="icon">⇧</span> Upload Resume
+</a>
+
+<a href="/view-resume">
+    <span class="icon">▧</span> View Resume
+</a>
+
+<a href="/download-resume">
+    <span class="icon">↓</span> Download Resume
+</a>
+
+<a href="{{ url_for('notifications') }}">
+    <span class="icon">♧</span> Notifications
+
+    {% if unread_notifications > 0 %}
+        <span style="background:#EF4444;color:white;padding:3px 7px;border-radius:20px;font-size:10px;">
+            {{ unread_notifications }}
+        </span>
+    {% endif %}
+</a>
+
+{% elif user_type == "employer" %}
+
+<a href="/dashboard" class="active">
+    <span class="icon">▦</span> Dashboard
+</a>
+
+<a href="/post-job">
+    <span class="icon">＋</span> Post Jobs
+</a>
+
+<a href="/manage-jobs">
+    <span class="icon">▤</span> Manage Jobs
+</a>
+
+<a href="/employer-applications">
+    <span class="icon">▣</span> Applications
+</a>
+
+<a href="{{ url_for('interview_management') }}">
+    <span class="icon">📅</span> Interview Management
+</a>
+
+<a href="/create-assignment">
+    <span class="icon">✎</span> Create Assignment
+</a>
+
+<a href="{{ url_for('assignment_submissions') }}">
+    <span class="icon">▧</span> Assignment Submissions
+</a>
+
+{% endif %}
+
+<a href="/logout" class="logout">
+    <span class="icon">↪</span> Logout
+</a>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+    <div class="search-box">
+        <span>⌕</span>
+        <input
+            type="text"
+            placeholder="Search opportunities..."
+            onkeydown="if(event.key==='Enter'){window.location.href='/jobs?search='+encodeURIComponent(this.value)}"
+        >
+    </div>
+
+    <div class="top-right">
+
+        <a href="{{ url_for('notifications') }}" class="notification">
+            🔔
+
+            {% if unread_notifications > 0 %}
+                <span>{{ unread_notifications }}</span>
+            {% endif %}
+        </a>
+
+        <!-- UPDATED PROFILE PHOTO -->
+
+        <div class="profile">
+
+            {% if profile_photo %}
+
+                <img
+                    src="{{ url_for('static', filename='profile_photos/' ~ profile_photo) }}"
+                    alt="Profile Photo"
+                    class="profile-icon"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+
+                <div class="profile-placeholder" style="display:none;">
+                    {{ full_name[0]|upper }}
+                </div>
+
+            {% else %}
+
+                <div class="profile-placeholder">
+                    {{ full_name[0]|upper }}
+                </div>
+
+            {% endif %}
+
+            {{ full_name }}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- WELCOME BANNER -->
+
+<div class="welcome">
+
+    <div class="welcome-content">
+
+        <small>YOUR CAREER JOURNEY STARTS HERE</small>
+
+        <h1>Welcome Back, {{ full_name }}! 👋</h1>
+
+        <p>
+            Discover new opportunities, track your applications
+            and take the next step towards your dream career.
+            Your future begins with the right opportunity.
+        </p>
+
+        <a href="/jobs" style="text-decoration:none;">
+            <button>Explore Opportunities →</button>
+        </a>
+
+    </div>
+
+</div>
+
+{% if user_type == "job_seeker" %}
+
+<!-- STATISTICS -->
+
+<div class="section-heading">
+    <div>
+        <h2>Your Overview</h2>
+        <p>Track your career activities at a glance.</p>
+    </div>
+</div>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon blue">💼</div>
+            <span style="color:#2563EB;">↗</span>
+        </div>
+        <h2>{{ stats.total }}</h2>
+        <p>Available Jobs</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon green">📄</div>
+            <span style="color:#10B981;">↗</span>
+        </div>
+        <h2>{{ stats.applications }}</h2>
+        <p>Applications Submitted</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon purple">🏆</div>
+            <span style="color:#8B5CF6;">↗</span>
+        </div>
+        <h2>{{ stats.accepted }}</h2>
+        <p>Accepted Applications</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon orange">⏳</div>
+            <span style="color:#F59E0B;">↗</span>
+        </div>
+        <h2>{{ stats.pending }}</h2>
+        <p>Pending Applications</p>
+    </div>
+
+</div>
+
+<!-- ANALYTICS -->
+
+<div class="content-grid">
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Application Analytics</h2>
+                <p style="font-size:11px;color:#64748B;margin-top:5px;">
+                    Your application status overview
+                </p>
+            </div>
+
+            <a href="/my-applications">View Details →</a>
+        </div>
+
+        <div class="chart-area">
+            <canvas id="applicationChart"></canvas>
+        </div>
+
+        <div class="chart-note">
+            <span>🟢 Accepted</span>
+            <span>🟠 Pending</span>
+            <span>🔴 Rejected</span>
+        </div>
+
+    </div>
+
+    <div class="motivation">
+
+        <div class="sparkle">✦ ✨</div>
+
+        <h2>Your Next Big Opportunity Is Waiting!</h2>
+
+        <p>
+            Every application brings you one step closer
+            to success. Keep learning, keep growing and
+            never stop believing in yourself.
+            <br><br>
+            <strong>Your future is worth working for.</strong>
+        </p>
+
+    </div>
+
+</div>
+    <!-- QUICK ACCESS -->
+
+<div class="section-heading">
+    <div>
+        <h2>Quick Access</h2>
+        <p>Explore tools and resources to accelerate your career growth.</p>
+    </div>
+
+    <span style="font-size:12px;color:#2563EB;font-weight:700;">
+        CAREER TOOLKIT ✦
+    </span>
+</div>
+
+<div class="actions-grid">
+
+    <a href="{{ url_for('interview_preparation') }}" class="action-card">
+
+        <div class="action-icon" style="background:#EDE9FE;color:#7C3AED;">
+            🎤
+        </div>
+
+        <h3>Interview Preparation</h3>
+
+        <p>Prepare for technical and HR interviews with confidence.</p>
+
+        <div style="margin-top:15px;color:#7C3AED;font-size:11px;font-weight:700;">
+            PRACTICE & PREPARE →
+        </div>
+
+    </a>
+
+    <a href="{{ url_for('skill_development') }}" class="action-card">
+
+        <div class="action-icon" style="background:#DBEAFE;color:#2563EB;">
+            🧠
+        </div>
+
+        <h3>Skill Development</h3>
+
+        <p>Discover essential IT skills and improve your technical knowledge.</p>
+
+        <div style="margin-top:15px;color:#2563EB;font-size:11px;font-weight:700;">
+            IMPROVE YOUR SKILLS →
+        </div>
+
+    </a>
+
+    <a href="{{ url_for('career_roadmap') }}" class="action-card">
+
+        <div class="action-icon" style="background:#D1FAE5;color:#059669;">
+            🗺️
+        </div>
+
+        <h3>Career Roadmap</h3>
+
+        <p>Discover learning paths and plan your professional future.</p>
+
+        <div style="margin-top:15px;color:#059669;font-size:11px;font-weight:700;">
+            PLAN YOUR FUTURE →
+        </div>
+
+    </a>
+
+    <a href="{{ url_for('my_assignment_results') }}" class="action-card">
+
+        <div class="action-icon" style="background:#FEF3C7;color:#D97706;">
+            🏆
+        </div>
+
+        <h3>My Achievements</h3>
+
+        <p>Celebrate your learning progress, milestones and accomplishments.</p>
+
+        <div style="margin-top:15px;color:#D97706;font-size:11px;font-weight:700;">
+            VIEW MILESTONES →
+        </div>
+
+    </a>
+
+    <a href="{{ url_for('career_guidance') }}" class="action-card">
+
+        <div class="action-icon" style="background:#FCE7F3;color:#DB2777;">
+            💡
+        </div>
+
+        <h3>Career Guidance</h3>
+
+        <p>Get helpful advice for building a successful professional career.</p>
+
+        <div style="margin-top:15px;color:#DB2777;font-size:11px;font-weight:700;">
+            EXPLORE TIPS →
+        </div>
+
+    </a>
+
+    <a href="{{ url_for('learning_resources') }}" class="action-card">
+
+        <div class="action-icon" style="background:#CFFAFE;color:#0891B2;">
+            🌐
+        </div>
+
+        <h3>Learning Resources</h3>
+
+        <p>Explore programming, technology and professional learning resources.</p>
+
+        <div style="margin-top:15px;color:#0891B2;font-size:11px;font-weight:700;">
+            START LEARNING →
+        </div>
+
+    </a>
+
+</div>
+
+<!-- AI CAREER ASSISTANT -->
+
+<div class="section-heading" style="margin-top:30px;">
+    <div>
+        <h2>AI Career Assistant</h2>
+        <p>Your intelligent companion for career planning and professional growth.</p>
+    </div>
+
+    <span style="font-size:12px;color:#2563EB;font-weight:700;">
+        SMART CAREER SUPPORT ✦
+    </span>
+</div>
+
+<div class="ai-assistant">
+
+    <div class="ai-content">
+
+        <div class="ai-label">
+            ✨ AI POWERED CAREER SUPPORT
+        </div>
+
+        <h2>
+            Shape Your Future With<br>
+            Your Personal <span>AI Career Assistant.</span>
+        </h2>
+
+        <p>
+            Get intelligent career guidance, explore suitable job roles,
+            discover in-demand skills and create a clearer path towards
+            your professional goals. Make your next career move with confidence.
+        </p>
+
+        <div class="ai-features">
+
+            <div class="ai-feature">
+                <span>✦</span> Career Suggestions
+            </div>
+
+            <div class="ai-feature">
+                <span>✓</span> Skill Recommendations
+            </div>
+
+            <div class="ai-feature">
+                <span>↗</span> Career Planning
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('ai_career_assistant') }}" class="ai-button">
+            Explore AI Assistant <span>→</span>
+        </a>
+
+    </div>
+
+    <div class="ai-visual">
+
+        <div class="ai-orbit">
+
+            <div class="ai-core">🤖</div>
+
+            <div class="ai-floating one">✦</div>
+            <div class="ai-floating two">💡</div>
+            <div class="ai-floating three">🚀</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% elif user_type == "employer" %}
+
+<!-- EMPLOYER STATISTICS -->
+
+<div class="section-heading">
+    <div>
+        <h2>Employer Overview</h2>
+        <p>Manage your recruitment activities.</p>
+    </div>
+</div>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <div class="stat-icon blue">💼</div>
+        <h2>{{ stats.total }}</h2>
+        <p>Jobs Posted</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">📄</div>
+        <h2>{{ stats.applications }}</h2>
+        <p>Applications Received</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">✅</div>
+        <h2>{{ stats.accepted }}</h2>
+        <p>Accepted Applications</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">⏳</div>
+        <h2>{{ stats.pending }}</h2>
+        <p>Pending Applications</p>
+    </div>
+
+</div>
+
+<div class="section-heading">
+    <div>
+        <h2>Recruitment Management</h2>
+        <p>Manage your hiring activities from one place.</p>
+    </div>
+</div>
+
+<div class="actions-grid">
+
+    <a href="/post-job" class="action-card">
+        <div class="action-icon">➕</div>
+        <h3>Post New Job</h3>
+        <p>Publish new opportunities for candidates.</p>
+    </a>
+
+    <a href="/manage-jobs" class="action-card">
+        <div class="action-icon">📋</div>
+        <h3>Manage Jobs</h3>
+        <p>Edit and manage your posted jobs.</p>
+    </a>
+
+    <a href="/employer-applications" class="action-card">
+        <div class="action-icon">📨</div>
+        <h3>Applications</h3>
+        <p>Review candidate applications.</p>
+    </a>
+
+    <a href="{{ url_for('interview_management') }}" class="action-card">
+
+        <div class="action-icon" style="background:#EDE9FE;color:#7C3AED;">
+            📅
+        </div>
+
+        <h3>Interview Management</h3>
+
+        <p>Schedule interviews, manage interview details and update interview status.</p>
+
+        <div style="margin-top:15px;color:#7C3AED;font-size:11px;font-weight:700;">
+            MANAGE INTERVIEWS →
+        </div>
+
+    </a>
+
+    <a href="/create-assignment" class="action-card">
+        <div class="action-icon">📝</div>
+        <h3>Create Assignment</h3>
+        <p>Prepare technical assessments.</p>
+    </a>
+
+    <a href="{{ url_for('assignment_submissions') }}" class="action-card">
+        <div class="action-icon">📊</div>
+        <h3>Assignment Submissions</h3>
+        <p>Evaluate candidate submissions.</p>
+    </a>
+
+</div>
+
+{% endif %}
+
+<!-- FOOTER -->
+
+<div class="footer">
+    © 2026 HireNova. All Rights Reserved. | Find • Apply • Grow
+</div>
+
+</div>
+
+<!-- APPLICATION CHART -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chartElement = document.getElementById("applicationChart");
+
+    if (chartElement && typeof Chart !== "undefined") {
+
+        const accepted = Number({{ stats.accepted | default(0) | tojson }});
+        const pending = Number({{ stats.pending | default(0) | tojson }});
+        const rejected = Number({{ stats.rejected | default(0) | tojson }});
+
+        new Chart(chartElement, {
+
+            type: "doughnut",
+
+            data: {
+                labels: ["Accepted", "Pending", "Rejected"],
+
+                datasets: [{
+                    data: [accepted, pending, rejected],
+
+                    backgroundColor: [
+                        "#10B981",
+                        "#F59E0B",
+                        "#EF4444"
+                    ],
+
+                    borderWidth: 4,
+                    borderColor: "#FFFFFF",
+                    hoverOffset: 10
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: "72%",
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+
+        });
+    }
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Assignment Submissions | HireNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    color: #172554;
+    background: url("{{ url_for('static', filename='images/background.jpg') }}") center/cover fixed no-repeat;
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 80px;
+    background: #101D3A;
+    padding: 10px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.logo img {
+    width: 165px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+}
+
+.back-dashboard {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: #2563EB;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-dashboard:hover {
+    background: #38BDF8;
+    color: #101D3A;
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg,
+        #101D3A,
+        #1E3A5F);
+    padding: 35px 38px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 30px;
+    overflow: hidden;
+    min-height: 250px;
+}
+
+.hero-content h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.hero-content p {
+    color: #DBEAFE;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 680px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 190px;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: white;
+    font-size: 22px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.count-badge {
+    background: #DBEAFE;
+    color: #1D4ED8;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* SUBMISSION CARD */
+
+.submission-card {
+    background: rgba(255,255,255,0.98);
+    border-radius: 16px;
+    padding: 27px;
+    margin-bottom: 23px;
+    border: 1px solid #DBEAFE;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.13);
+    transition: 0.3s;
+}
+
+.submission-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(37,99,235,0.2);
+    border-color: #38BDF8;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 19px;
+    margin-bottom: 20px;
+}
+
+.assignment-info {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.assignment-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#DBEAFE,#CFFAFE);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.assignment-info h3 {
+    font-size: 19px;
+    color: #101D3A;
+    margin-bottom: 5px;
+}
+
+.assignment-info p {
+    color: #64748B;
+    font-size: 12px;
+}
+
+/* STATUS */
+
+.status {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status-pending {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.status-approved {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.status-rejected {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.status-other {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+/* CANDIDATE DETAILS */
+
+.candidate-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.info-box {
+    background: #F1F5F9;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 3px solid #2563EB;
+    overflow-wrap: anywhere;
+}
+
+.info-box span {
+    display: block;
+    color: #64748B;
+    font-size: 11px;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.info-box strong {
+    color: #172554;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ANSWER */
+
+.answer-section {
+    margin-top: 20px;
+}
+
+.answer-section h4 {
+    color: #101D3A;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.answer {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 18px;
+    border-radius: 11px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+/* EVALUATION DETAILS */
+
+.evaluation-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.evaluation-item {
+    background: #EFF6FF;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.evaluation-item span {
+    display: block;
+    font-size: 11px;
+    color: #64748B;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.evaluation-item strong {
+    color: #1D4ED8;
+    font-size: 14px;
+}
+
+/* ACTION */
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.submitted-time {
+    color: #64748B;
+    font-size: 12px;
+}
+
+.evaluate-btn {
+    display: inline-block;
+    background: linear-gradient(135deg,#2563EB,#0891B2);
+    color: white;
+    padding: 12px 21px;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.evaluate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(37,99,235,0.3);
+    background: linear-gradient(135deg,#1D4ED8,#0E7490);
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    background: white;
+    padding: 65px 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.13);
+}
+
+.empty-state .icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.empty-state h2 {
+    color: #101D3A;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 22px;
+    background: #2563EB;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #38BDF8;
+    color: #101D3A;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 23px;
+    color: #DBEAFE;
+    background: #101D3A;
+    font-size: 12px;
+    margin-top: 45px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 28px;
+    }
+
+    .hero-image {
+        height: 200px;
+    }
+
+    .candidate-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .navbar {
+        padding: 12px 4%;
+    }
+}
+
+@media(max-width:500px) {
+
+    .container {
+        padding: 12px;
+        margin: 20px auto;
+    }
+
+    .hero {
+        padding: 27px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 23px;
+    }
+
+    .hero-image {
+        height: 165px;
+    }
+
+    .candidate-grid,
+    .evaluation-box {
+        grid-template-columns: 1fr;
+    }
+
+    .submission-card {
+        padding: 19px;
+    }
+
+    .card-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .evaluate-btn {
+        text-align: center;
+    }
+
+    .logo img {
+        width: 135px;
+    }
+
+    .back-dashboard {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="/" class="logo">
+        <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+             alt="HireNova Logo">
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-dashboard">
+        ← Back to Dashboard
+    </a>
+
+</nav>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Assignment Submission Center</h1>
+
+            <p>
+                Review candidate assignments, evaluate technical skills,
+                provide meaningful feedback and identify talented candidates
+                for your recruitment process.
+            </p>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="{{ url_for('static', filename='images/Submission.jpg') }}"
+                alt="HireNova Assignment Submissions">
+
+        </div>
+
+    </section>
+
+    <!-- SECTION HEADING -->
+
+    <div class="section-heading">
+
+        <h2>Candidate Submissions</h2>
+
+        <span class="count-badge">
+            📥 {{ submissions|length }} Submissions
+        </span>
+
+    </div>
+
+    <!-- SUBMISSIONS -->
+
+    {% for submission in submissions %}
+
+    <div class="submission-card">
+
+        <!-- HEADER -->
+
+        <div class="card-header">
+
+            <div class="assignment-info">
+
+                <div class="assignment-icon">📑</div>
+
+                <div>
+                    <h3>{{ submission.assignment_title }}</h3>
+                    <p>Company Assignment Submission</p>
+                </div>
+
+            </div>
+
+            {% set current_status = submission.status|string|lower %}
+
+            <span class="status
+                {% if current_status in ['pending', 'under review'] %}status-pending
+                {% elif current_status in ['approved', 'accepted', 'completed'] %}status-approved
+                {% elif current_status in ['rejected'] %}status-rejected
+                {% else %}status-other{% endif %}">
+
+                {{ submission.status }}
+
+            </span>
+
+        </div>
+
+        <!-- CANDIDATE INFORMATION -->
+
+        <div class="candidate-grid">
+
+            <div class="info-box">
+                <span>👤 CANDIDATE NAME</span>
+                <strong>{{ submission.full_name }}</strong>
+            </div>
+
+            <div class="info-box">
+                <span>✉️ EMAIL ADDRESS</span>
+                <strong>{{ submission.email }}</strong>
+            </div>
+
+            <div class="info-box">
+                <span>📅 SUBMITTED DATE</span>
+                <strong>{{ submission.submitted_at }}</strong>
+            </div>
+
+        </div>
+
+        <!-- ANSWER -->
+
+        <div class="answer-section">
+
+            <h4>📝 Candidate's Assignment Answer</h4>
+
+            <div class="answer">{{ submission.answer }}</div>
+
+        </div>
+
+        <!-- EVALUATION DETAILS -->
+
+        <div class="evaluation-box">
+
+            <div class="evaluation-item">
+
+                <span>🏆 EVALUATION MARKS</span>
+
+                <strong>
+                    {{ submission.marks if submission.marks is not none else "Not evaluated yet" }}
+                </strong>
+
+            </div>
+
+            <div class="evaluation-item">
+
+                <span>💬 EMPLOYER FEEDBACK</span>
+
+                <strong>
+                    {{ submission.feedback if submission.feedback else "Feedback not available" }}
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="card-footer">
+
+            <span class="submitted-time">
+                📌 Submission ID: #{{ submission.submission_id }}
+            </span>
+
+            <a class="evaluate-btn"
+               href="{{ url_for('evaluate_assignment', submission_id=submission.submission_id) }}">
+
+                {% if current_status in ['approved', 'accepted', 'completed', 'rejected'] %}
+                    View Evaluation →
+                {% else %}
+                    Review & Evaluate →
+                {% endif %}
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty-state">
+
+        <div class="icon">📂</div>
+
+        <h2>No Assignment Submissions Yet</h2>
+
+        <p>
+            Candidate submissions will appear here once job seekers
+            complete and submit their company assignments.
+            Check again later for new submissions.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    © 2026 HireNova | FIND • APPLY • GROW
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Candidate Comparison | HireNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --navy: #101D3A;
+    --navy-light: #1E3155;
+    --blue: #2563EB;
+    --sky: #38BDF8;
+    --bg: #F0F5FC;
+    --text: #172554;
+    --muted: #64748B;
+    --border: #E3EAF5;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 75px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    color: white;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--sky);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.nav-links a {
+    color: #DCE8F8;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--sky);
+}
+
+.logout {
+    background: #263E68;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 310px;
+    margin: 25px 5% 0;
+    border-radius: 22px;
+    padding: 50px 6%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(90deg,
+        rgba(8, 24, 53, 0.96),
+        rgba(16, 43, 83, 0.78),
+        rgba(16, 43, 83, 0.35)),
+        url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=90");
+
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 15px 35px rgba(16,29,58,0.16);
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-label {
+    display: inline-block;
+    background: rgba(56,189,248,0.2);
+    color: #BAE6FD;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.hero h1 span {
+    color: var(--sky);
+}
+
+.hero p {
+    color: #DCE8F8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.hero-icon {
+    font-size: 100px;
+    color: rgba(255,255,255,0.22);
+    margin-right: 35px;
+}
+
+/* MAIN */
+
+.main {
+    padding: 30px 5% 55px;
+}
+
+.heading {
+    margin: 15px 0 22px;
+}
+
+.heading h2 {
+    color: var(--navy);
+    font-size: 22px;
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* INFO BANNER */
+
+.info-banner {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    padding: 15px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: #1E40AF;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.info-banner i {
+    font-size: 19px;
+}
+
+/* SELECT CANDIDATES */
+
+.selection-panel {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 20px rgba(16,29,58,0.04);
+    margin-bottom: 30px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.panel-heading h3 {
+    font-size: 17px;
+    color: var(--navy);
+}
+
+.selection-count {
+    background: #DBEAFE;
+    color: #1D4ED8;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.applicant-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.applicant-option {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.applicant-option:hover {
+    border-color: var(--blue);
+    background: #F8FBFF;
+}
+
+.applicant-option.selected {
+    border-color: var(--blue);
+    background: #EFF6FF;
+}
+
+.applicant-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.applicant-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #2563EB, #38BDF8);
+    color: white;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.applicant-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.applicant-info h4 {
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.applicant-info p {
+    font-size: 10px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.compare-button {
+    width: 100%;
+    border: none;
+    background: var(--blue);
+    color: white;
+    border-radius: 9px;
+    padding: 14px;
+    margin-top: 19px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.compare-button:hover {
+    background: #1D4ED8;
+}
+
+.compare-button:disabled {
+    background: #94A3B8;
+    cursor: not-allowed;
+}
+
+/* COMPARISON */
+
+.comparison-heading {
+    margin: 35px 0 18px;
+}
+
+.comparison-heading h2 {
+    color: var(--navy);
+    font-size: 21px;
+}
+
+.comparison-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.comparison-wrapper {
+    overflow-x: auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(16,29,58,0.05);
+}
+
+.comparison-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 18px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    font-size: 12px;
+}
+
+.comparison-table thead th {
+    background: #F8FAFF;
+    color: var(--navy);
+}
+
+.comparison-table thead th:first-child {
+    width: 180px;
+}
+
+.comparison-table tbody th {
+    color: var(--muted);
+    font-weight: 700;
+    background: #FBFCFF;
+}
+
+.comparison-table td {
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.profile-heading {
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #2563EB, #38BDF8);
+    color: white;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.profile-heading h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.profile-heading p {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.skill-tag {
+    display: inline-block;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    margin: 3px;
+    font-weight: 600;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status.pending {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.status.accepted {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.status.rejected {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.status.other {
+    background: #E0E7FF;
+    color: #3730A3;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    background: white;
+    border-radius: 16px;
+    padding: 55px 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.empty-state i {
+    font-size: 43px;
+    color: #93C5FD;
+    margin-bottom: 16px;
+}
+
+.empty-state h3 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .hero {
+        margin: 15px 3% 0;
+        padding: 35px 25px;
+        min-height: 270px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero-icon {
+        display: none;
+    }
+
+    .main {
+        padding: 25px 4%;
+    }
+
+    .applicant-list {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="logo">Hire<span>Nova</span></div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+
+        <a href="{{ url_for('talent_pool') }}">
+            <i class="fa-solid fa-users"></i> Talent Pool
+        </a>
+
+        <a href="{{ url_for('employer_applications') }}">
+            <i class="fa-solid fa-file-lines"></i> Applications
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            <i class="fa-solid fa-scale-balanced"></i>
+            SMART HIRING DECISIONS
+        </span>
+
+        <h1>
+            Compare Talent.<br>
+            Choose with <span>Confidence.</span>
+        </h1>
+
+        <p>
+            Evaluate candidate profiles side by side. Compare their
+            experience, skills, professional summaries and application
+            status to make informed recruitment decisions.
+        </p>
+
+    </div>
+
+    <i class="fa-solid fa-users-viewfinder hero-icon"></i>
+
+</section>
+
+<main class="main">
+
+    <div class="heading">
+        <h2>Candidate Comparison Workspace</h2>
+        <p>Select applicants below to compare their professional profiles.</p>
+    </div>
+
+    <div class="info-banner">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>
+            Select between 2 and 4 candidates to compare them.
+            You can compare only applicants for jobs posted by your employer account.
+        </span>
+    </div>
+
+    <!-- SELECT CANDIDATES -->
+    <section class="selection-panel">
+
+        <div class="panel-heading">
+            <h3><i class="fa-solid fa-user-check"></i> Select Candidates</h3>
+
+            <span class="selection-count">
+                <span id="selectedCount">0</span> / 4 Selected
+            </span>
+        </div>
+
+        {% if applicants %}
+
+        <form method="POST" id="compareForm">
+
+            <div class="applicant-list">
+
+                {% for applicant in applicants %}
+
+                <label class="applicant-option">
+
+                    <input type="checkbox"
+                           name="application_ids"
+                           value="{{ applicant.application_id }}"
+                           class="candidate-checkbox">
+
+                    <div class="applicant-avatar">
+                        {{ (applicant.full_name or 'C')[0]|upper }}
+                    </div>
+
+                    <div class="applicant-info">
+                        <h4>{{ applicant.full_name or 'Candidate' }}</h4>
+                        <p>{{ applicant.job_title or 'Job Applicant' }}</p>
+                        <p>{{ applicant.email or 'Email not provided' }}</p>
+                    </div>
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+            <button type="submit" class="compare-button" id="compareButton" disabled>
+                <i class="fa-solid fa-scale-balanced"></i>
+                Compare Selected Candidates
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="empty-state">
+            <i class="fa-solid fa-user-group"></i>
+            <h3>No Applicants Available</h3>
+            <p>When candidates apply for your jobs, they will appear here.</p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- COMPARISON RESULTS -->
+    {% if compared_candidates %}
+
+    <div class="comparison-heading">
+        <h2><i class="fa-solid fa-chart-column"></i> Comparison Results</h2>
+        <p>Review the selected candidate profiles side by side.</p>
+    </div>
+
+    <div class="comparison-wrapper">
+
+        <table class="comparison-table">
+
+            <thead>
+                <tr>
+                    <th>Comparison Details</th>
+
+                    {% for candidate in compared_candidates %}
+                    <th>
+                        <div class="profile-heading">
+
+                            <div class="profile-avatar">
+                                {{ (candidate.full_name or 'C')[0]|upper }}
+                            </div>
+
+                            <h3>{{ candidate.full_name or 'Candidate' }}</h3>
+                            <p>{{ candidate.job_title or 'Job Seeker' }}</p>
+
+                        </div>
+                    </th>
+                    {% endfor %}
+
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <th><i class="fa-solid fa-envelope"></i> Email</th>
+                    {% for candidate in compared_candidates %}
+                    <td>{{ candidate.email or 'Not provided' }}</td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th><i class="fa-solid fa-location-dot"></i> Location</th>
+                    {% for candidate in compared_candidates %}
+                    <td>{{ candidate.location or 'Not provided' }}</td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th><i class="fa-solid fa-briefcase"></i> Experience</th>
+                    {% for candidate in compared_candidates %}
+                    <td>{{ candidate.experience_years or 0 }} years</td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th><i class="fa-solid fa-code"></i> Skills</th>
+                    {% for candidate in compared_candidates %}
+                    <td>
+                        {% if candidate.skills %}
+                            {% for skill in candidate.skills.split(',') %}
+                                <span class="skill-tag">{{ skill.strip() }}</span>
+                            {% endfor %}
+                        {% else %}
+                            Not provided
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th><i class="fa-solid fa-file-lines"></i> Professional Summary</th>
+                    {% for candidate in compared_candidates %}
+                    <td>
+                        {{ candidate.professional_summary or 'No summary provided.' }}
+                    </td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th><i class="fa-solid fa-briefcase"></i> Applied Job</th>
+                    {% for candidate in compared_candidates %}
+                    <td>{{ candidate.job_title or 'Not provided' }}</td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th><i class="fa-solid fa-calendar-check"></i> Application Date</th>
+                    {% for candidate in compared_candidates %}
+                    <td>{{ candidate.applied_at or 'Not available' }}</td>
+                    {% endfor %}
+                </tr>
+
+                <tr>
+                    <th><i class="fa-solid fa-circle-check"></i> Application Status</th>
+
+                    {% for candidate in compared_candidates %}
+                    <td>
+                        {% set status = (candidate.status or 'Pending')|lower %}
+
+                        {% if status == 'accepted' %}
+                            <span class="status accepted">Accepted</span>
+                        {% elif status == 'rejected' %}
+                            <span class="status rejected">Rejected</span>
+                        {% elif status == 'pending' %}
+                            <span class="status pending">Pending</span>
+                        {% else %}
+                            <span class="status other">{{ candidate.status }}</span>
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <h3>Ready to Compare Candidates?</h3>
+        <p>Select at least two candidates above and click Compare.</p>
+    </div>
+
+    {% endif %}
+
+</main>
+
+<footer class="footer">
+    © 2026 HireNova. Find • Hire • Grow.
+</footer>
+
+<script>
+
+const checkboxes = document.querySelectorAll(".candidate-checkbox");
+const selectedCount = document.getElementById("selectedCount");
+const compareButton = document.getElementById("compareButton");
+const applicantOptions = document.querySelectorAll(".applicant-option");
+
+function updateSelection() {
+
+    const selected = Array.from(checkboxes).filter(box => box.checked);
+
+    selectedCount.textContent = selected.length;
+
+    compareButton.disabled =
+        selected.length < 2 || selected.length > 4;
+
+    checkboxes.forEach(box => {
+        const label = box.closest(".applicant-option");
+        label.classList.toggle("selected", box.checked);
+    });
+}
+
+checkboxes.forEach(box => {
+
+    box.addEventListener("change", function() {
+
+        const selected = Array.from(checkboxes).filter(item => item.checked);
+
+        if (selected.length > 4) {
+            this.checked = false;
+            alert("You can compare a maximum of 4 candidates.");
+        }
+
+        updateSelection();
+
+    });
+
+});
+
+document.getElementById("compareForm")?.addEventListener("submit", function(event) {
+
+    const selected = Array.from(checkboxes).filter(box => box.checked);
+
+    if (selected.length < 2 || selected.length > 4) {
+        event.preventDefault();
+        alert("Please select between 2 and 4 candidates.");
+    }
+
+});
+
+updateSelection();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Job | HireNova</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F0F5FC;
+            color: #172554;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        nav {
+            background: #101D3A;
+            color: white;
+            padding: 14px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(16, 29, 58, 0.15);
+        }
+
+        .brand img {
+            width: 175px;
+            height: 58px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .dashboard-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #2563EB;
+            color: white;
+            padding: 12px 19px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .dashboard-btn:hover {
+            background: #38BDF8;
+            color: #101D3A;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN */
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #101D3A;
+            transform: translateX(-4px);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(120deg, #101D3A, #1E3A70);
+            padding: 32px 38px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "✎";
+            position: absolute;
+            right: 45px;
+            top: 0;
+            font-size: 115px;
+            color: rgba(255,255,255,0.08);
+            transform: rotate(-15deg);
+        }
+
+        .hero h1 {
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #DCEBFF;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(56,189,248,0.16);
+            color: #7DD3FC;
+            border: 1px solid rgba(125,211,252,0.3);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* FORM CARD */
+        .container {
+            background: white;
+            padding: 38px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(16,29,58,0.07);
+            border: 1px solid #E3EAF5;
+        }
+
+        .form-heading {
+            border-bottom: 1px solid #E8EEF7;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-heading h2 {
+            color: #101D3A;
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .form-heading p {
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 4px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #263858;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #DCE5F1;
+            border-radius: 9px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: #172554;
+            background: #FAFCFF;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2563EB;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+        }
+
+        textarea {
+            height: 145px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #94A3B8;
+        }
+
+        /* BUTTONS */
+        .button-group {
+            display: flex;
+            gap: 13px;
+            margin-top: 28px;
+        }
+
+        .save-btn {
+            flex: 1;
+            padding: 15px;
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 14px rgba(37,99,235,0.2);
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+        }
+
+        .cancel-btn {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: #EEF3FA;
+            color: #263858;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .cancel-btn:hover {
+            background: #DCE7F5;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #64748B;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: #2563EB;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 650px) {
+            nav {
+                padding: 12px 18px;
+            }
+
+            .brand img {
+                width: 130px;
+                height: 48px;
+            }
+
+            .dashboard-btn {
+                padding: 10px 12px;
+                font-size: 11px;
+            }
+
+            .page-wrapper {
+                margin: 25px auto;
+            }
+
+            .hero {
+                padding: 27px 23px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .hero::after {
+                right: 10px;
+                font-size: 75px;
+            }
+
+            .container {
+                padding: 24px 19px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<nav>
+
+    <!-- LEFT: COMPANY LOGO -->
+    <div class="brand">
+        <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+             alt="HireNova Logo">
+    </div>
+
+    <!-- RIGHT: BACK TO DASHBOARD -->
+    <a href="{{ url_for('dashboard') }}" class="dashboard-btn">
+        ← Back to Dashboard
+    </a>
+
+</nav>
+
+<div class="page-wrapper">
+
+    <a href="/manage-jobs" class="back-link">
+        ← Back to Manage Jobs
+    </a>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-badge">✦ JOB MANAGEMENT CENTER</div>
+
+        <h1>Edit Your Job Posting</h1>
+
+        <p>
+            Update your job information, refine the job description,
+            and keep your recruitment opportunities accurate and up to date.
+        </p>
+    </div>
+
+    <!-- EDIT FORM -->
+    <div class="container">
+
+        <div class="form-heading">
+            <h2>✎ Job Information</h2>
+            <p>Make the necessary changes to your existing job posting.</p>
+        </div>
+
+        <form action="/edit-job/{{ job.job_id }}" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Job Title *</label>
+                    <input type="text"
+                           name="job_title"
+                           value="{{ job.job_title }}"
+                           placeholder="e.g. Python Developer"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text"
+                           name="company_name"
+                           value="{{ job.company_name }}"
+                           placeholder="Enter company name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Location *</label>
+                    <input type="text"
+                           name="location"
+                           value="{{ job.location }}"
+                           placeholder="e.g. Coimbatore"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Salary *</label>
+                    <input type="text"
+                           name="salary"
+                           value="{{ job.salary }}"
+                           placeholder="e.g. ₹25,000 per month"
+                           required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Job Description *</label>
+
+                    <textarea name="job_description"
+                              placeholder="Describe the job responsibilities, requirements and qualifications..."
+                              required>{{ job.job_description }}</textarea>
+                </div>
+
+            </div>
+
+            <div class="button-group">
+
+                <button type="submit" class="save-btn">
+                    ✓ Save Changes
+                </button>
+
+                <a href="/manage-jobs" class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 <span>HireNova</span> | FIND • APPLY • GROW
+</footer>
+
+</body>
+</html>

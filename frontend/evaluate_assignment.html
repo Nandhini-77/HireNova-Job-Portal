@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Evaluate Assignment | HireNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: #101D3A;
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 80px;
+    background: #101D3A;
+    padding: 10px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.logo img {
+    width: 165px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #38BDF8;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg,
+        rgba(16,29,58,0.98),
+        rgba(29,78,140,0.94),
+        rgba(8,145,178,0.85));
+    padding: 35px;
+    border-radius: 17px;
+    color: white;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.hero h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #DBEAFE;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.hero-icon {
+    position: absolute;
+    right: 45px;
+    top: 15px;
+    font-size: 85px;
+    opacity: 0.2;
+}
+
+/* CONTENT CARD */
+
+.content-card {
+    background: rgba(255,255,255,0.98);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.14);
+}
+
+.section-title {
+    color: #101D3A;
+    font-size: 18px;
+    margin-bottom: 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+/* CANDIDATE INFORMATION */
+
+.candidate-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+}
+
+.info-box {
+    background: #F1F5F9;
+    padding: 17px;
+    border-radius: 10px;
+    border-left: 4px solid #2563EB;
+    overflow-wrap: anywhere;
+}
+
+.info-box span {
+    display: block;
+    font-size: 11px;
+    color: #64748B;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.info-box strong {
+    color: #172554;
+    font-size: 14px;
+}
+
+/* ANSWER */
+
+.answer-box {
+    background: #F8FAFC;
+    border: 1px solid #DBEAFE;
+    padding: 22px;
+    border-radius: 11px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+/* EVALUATION FORM */
+
+label {
+    display: block;
+    margin: 20px 0 9px;
+    color: #172554;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    background: #F8FAFC;
+    transition: 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #2563EB;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
+}
+
+input {
+    max-width: 100%;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.mark-info {
+    color: #64748B;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* SCORE PREVIEW */
+
+.score-preview {
+    margin-top: 16px;
+    padding: 15px;
+    background: #EFF6FF;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.score-preview span {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.score-preview strong {
+    color: #1D4ED8;
+    font-size: 19px;
+}
+
+/* BUTTONS */
+
+.submit-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#2563EB,#0891B2);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+}
+
+.back-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.back-links a {
+    text-decoration: none;
+    background: rgba(255,255,255,0.96);
+    color: #1D4ED8;
+    padding: 12px 19px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.back-links a:hover {
+    background: #2563EB;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 22px;
+    background: rgba(16,29,58,0.88);
+    color: #DBEAFE;
+    font-size: 12px;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .candidate-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-icon {
+        display: none;
+    }
+
+    .hero {
+        padding: 27px 22px;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+
+    .content-card {
+        padding: 21px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="/" class="logo">
+        <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+             alt="HireNova Logo">
+    </a>
+
+    <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    </div>
+
+</nav>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>Assignment Review & Evaluation</h1>
+
+        <p>
+            Review candidate work, assess technical knowledge,
+            award marks and provide professional feedback
+            to support your recruitment decisions.
+        </p>
+
+        <div class="hero-icon">🏆</div>
+
+    </section>
+
+    <!-- CANDIDATE INFORMATION -->
+
+    <section class="content-card">
+
+        <h3 class="section-title">
+            👤 Candidate & Assignment Information
+        </h3>
+
+        <div class="candidate-grid">
+
+            <div class="info-box">
+                <span>ASSIGNMENT TITLE</span>
+                <strong>{{ submission.assignment_title }}</strong>
+            </div>
+
+            <div class="info-box">
+                <span>CANDIDATE NAME</span>
+                <strong>{{ submission.full_name }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CANDIDATE ANSWER -->
+
+    <section class="content-card">
+
+        <h3 class="section-title">
+            📝 Candidate's Submitted Answer
+        </h3>
+
+        <div class="answer-box">{{ submission.answer }}</div>
+
+    </section>
+
+    <!-- EVALUATION -->
+
+    <section class="content-card">
+
+        <h3 class="section-title">
+            ⭐ Assignment Evaluation
+        </h3>
+
+        <form method="POST" id="evaluationForm">
+
+            <label for="marks">
+                Evaluation Marks (Out of 100)
+            </label>
+
+            <input
+                type="number"
+                id="marks"
+                name="marks"
+                min="0"
+                max="100"
+                step="1"
+                value="{{ submission.marks if submission.marks is not none else '' }}"
+                placeholder="Enter marks between 0 and 100"
+                required
+            >
+
+            <p class="mark-info">
+                Enter a score based on the candidate's assignment quality,
+                technical knowledge and accuracy.
+            </p>
+
+            <div class="score-preview">
+                <span>Candidate Score</span>
+                <strong id="scorePreview">
+                    {{ submission.marks if submission.marks is not none else '--' }}/100
+                </strong>
+            </div>
+
+            <label for="feedback">
+                Employer Feedback
+            </label>
+
+            <textarea
+                id="feedback"
+                name="feedback"
+                placeholder="Write detailed feedback about the candidate's performance..."
+            >{{ submission.feedback if submission.feedback else '' }}</textarea>
+
+            <button type="submit" class="submit-btn">
+                ✓ Save Evaluation
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- NAVIGATION -->
+
+    <div class="back-links">
+
+        <a href="{{ url_for('assignment_submissions') }}">
+            ← Back to Submissions
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+            ⌂ Employer Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    © 2026 HireNova | FIND • APPLY • GROW
+</footer>
+
+<script>
+
+const marksInput = document.getElementById("marks");
+const scorePreview = document.getElementById("scorePreview");
+const form = document.getElementById("evaluationForm");
+
+marksInput.addEventListener("input", function() {
+
+    const marks = marksInput.value;
+
+    if (marks === "") {
+        scorePreview.textContent = "--/100";
+        return;
+    }
+
+    scorePreview.textContent = marks + "/100";
+
+});
+
+form.addEventListener("submit", function(event) {
+
+    const marks = marksInput.value.trim();
+
+    if (marks === "" || Number(marks) < 0 || Number(marks) > 100) {
+
+        event.preventDefault();
+
+        alert("Please enter valid marks between 0 and 100.");
+
+        marksInput.focus();
+
+        return;
+    }
+
+    const confirmation = confirm(
+        "Are you sure you want to save this assignment evaluation?"
+    );
+
+    if (!confirmation) {
+        event.preventDefault();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

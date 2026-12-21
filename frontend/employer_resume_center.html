@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resume Center | HireNova</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #101D3A;
+    --navy-light: #1E3155;
+    --blue: #2563EB;
+    --blue-dark: #1D4ED8;
+    --sky: #38BDF8;
+    --bg: #F0F5FC;
+    --white: #FFFFFF;
+    --text: #172554;
+    --muted: #64748B;
+    --border: #E3EAF5;
+    --green: #16A34A;
+    --orange: #F59E0B;
+    --red: #DC2626;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(8, 22, 48, 0.35),
+            rgba(8, 22, 48, 0.45)
+        ),
+        url("{{ url_for('static', filename='images/background.jpg') }}")
+        center/cover fixed no-repeat;
+
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* TOP NAVBAR */
+
+.navbar {
+    width: 100%;
+    height: 82px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand-logo img {
+    width: 210px;
+    height: 62px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+}
+
+.back-button {
+    background: var(--blue);
+    border: 1px solid var(--blue);
+    color: white;
+    text-decoration: none;
+    padding: 12px 19px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.back-button:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+
+.main {
+    width: 90%;
+    max-width: 1450px;
+    margin: 35px auto;
+    min-height: calc(100vh - 120px);
+}
+
+/* PAGE HEADING */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.heading h2 {
+    font-size: 25px;
+    font-weight: 800;
+    color: white;
+}
+
+.heading p {
+    color: #CBD5E1;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(115deg, #101D3A, #1E3155);
+    padding: 30px;
+    border-radius: 17px;
+    color: white;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #DBEAFE;
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+/* RESUME IMAGE */
+
+.hero-image {
+    flex: 0 0 43%;
+    height: 245px;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 27px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: 0.25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(15,23,42,0.15);
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.blue-bg {
+    background: #DBEAFE;
+}
+
+.green-bg {
+    background: #DCFCE7;
+}
+
+.orange-bg {
+    background: #FEF3C7;
+}
+
+.stat-card h2 {
+    color: var(--navy);
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* SEARCH */
+
+.search-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    margin-bottom: 25px;
+}
+
+.search-panel h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr auto;
+    gap: 12px;
+}
+
+.search-form input,
+.search-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text);
+    background: white;
+}
+
+.search-form input:focus,
+.search-form select:focus {
+    border-color: var(--blue);
+}
+
+.search-btn {
+    border: none;
+    background: var(--blue);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background: var(--blue-dark);
+}
+
+.clear-link {
+    display: inline-block;
+    margin-top: 13px;
+    color: var(--blue);
+    font-size: 11px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* CANDIDATES */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.section-heading h3 {
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.section-heading span {
+    color: #CBD5E1;
+    font-size: 11px;
+}
+
+.candidate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.candidate-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 21px;
+    transition: 0.25s;
+}
+
+.candidate-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(15,23,42,0.15);
+    border-color: #BFDBFE;
+}
+
+.candidate-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 17px;
+}
+
+.avatar {
+    width: 49px;
+    height: 49px;
+    border-radius: 13px;
+    background: #DBEAFE;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.candidate-info h4 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.candidate-info p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.candidate-details {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 11px;
+}
+
+.detail-row span:first-child {
+    color: var(--muted);
+}
+
+.detail-row strong {
+    color: var(--text);
+    text-align: right;
+    font-weight: 600;
+}
+
+.skills {
+    margin-top: 13px;
+}
+
+.skills h5 {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.skills p {
+    color: var(--text);
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.pending {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.accepted {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.rejected {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.other {
+    background: #DBEAFE;
+    color: #1E40AF;
+}
+
+.resume-available {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.resume-missing {
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* BUTTONS */
+
+.action-buttons {
+    display: flex;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.action-buttons a {
+    flex: 1;
+    text-align: center;
+    padding: 11px 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.view-btn {
+    background: #DBEAFE;
+    color: var(--blue);
+}
+
+.view-btn:hover {
+    background: #BFDBFE;
+}
+
+.download-btn {
+    background: var(--blue);
+    color: white;
+}
+
+.download-btn:hover {
+    background: var(--blue-dark);
+}
+
+.disabled-btn {
+    background: #F1F5F9;
+    color: #94A3B8;
+    cursor: not-allowed;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 55px 20px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.empty-state div {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 30px 0 5px;
+    font-size: 10px;
+    color: #CBD5E1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .candidate-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 850px) {
+    .main {
+        width: 94%;
+        padding: 0;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-image {
+        width: 100%;
+        flex: auto;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        height: 72px;
+        padding: 0 4%;
+    }
+
+    .brand-logo img {
+        width: 145px;
+        height: 48px;
+    }
+
+    .back-button {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .main {
+        margin: 25px auto;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 20px;
+    }
+
+    .hero-image {
+        height: 190px;
+    }
+
+    .topbar {
+        gap: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .candidate-card {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP NAVBAR -->
+
+<header class="navbar">
+
+    <a href="{{ url_for('dashboard') }}" class="brand-logo">
+        <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+             alt="HireNova Logo">
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-button">
+        ← Back to Dashboard
+    </a>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <!-- PAGE HEADING -->
+
+    <div class="topbar">
+
+        <div class="heading">
+            <h2>Candidate Resume Center</h2>
+            <p>Explore and manage resumes submitted by your applicants.</p>
+        </div>
+
+    </div>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <h1>Your Candidate Talent Library 📁</h1>
+
+            <p>
+                Access candidate profiles, review professional skills,
+                explore experience, and view or download resumes
+                submitted for your job openings.
+            </p>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="{{ url_for('static', filename='images/resume.jpg') }}"
+                alt="HireNova Resume Management">
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon blue-bg">👥</div>
+            <h2>{{ total_candidates or 0 }}</h2>
+            <p>Total Applicants</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green-bg">📄</div>
+            <h2>{{ resumes_available or 0 }}</h2>
+            <p>Resumes Available</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange-bg">⏳</div>
+            <h2>{{ resumes_missing or 0 }}</h2>
+            <p>Resumes Not Uploaded</p>
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <section class="search-panel">
+
+        <h3>🔎 Find Candidates</h3>
+
+        <form method="GET"
+              action="{{ url_for('employer_resume_center') }}"
+              class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by candidate name or email..."
+                value="{{ search or '' }}"
+            >
+
+            <select name="job_id">
+
+                <option value="">All Job Positions</option>
+
+                {% for job in jobs %}
+
+                    <option value="{{ job.job_id }}"
+                        {% if selected_job|string == job.job_id|string %}
+                            selected
+                        {% endif %}>
+
+                        {{ job.job_title }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="search-btn">
+                Search Candidates
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('employer_resume_center') }}"
+           class="clear-link">
+            Clear Search & Filters ↺
+        </a>
+
+    </section>
+
+
+    <!-- CANDIDATE LIST -->
+
+    <div class="section-heading">
+
+        <h3>Candidate Profiles</h3>
+
+        <span>
+            {{ total_candidates or 0 }} applicants found
+        </span>
+
+    </div>
+
+
+    <section class="candidate-grid">
+
+        {% for candidate in candidates %}
+
+            <div class="candidate-card">
+
+                <!-- CANDIDATE HEADER -->
+
+                <div class="candidate-top">
+
+                    <div class="avatar">
+
+                        {% if candidate.full_name %}
+                            {{ candidate.full_name[0]|upper }}
+                        {% else %}
+                            ?
+                        {% endif %}
+
+                    </div>
+
+                    <div class="candidate-info">
+
+                        <h4>{{ candidate.full_name or 'Unknown Candidate' }}</h4>
+
+                        <p>{{ candidate.email or 'Email not available' }}</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CANDIDATE DETAILS -->
+
+                <div class="candidate-details">
+
+                    <div class="detail-row">
+                        <span>Applied Position</span>
+                        <strong>{{ candidate.applied_job_title or 'N/A' }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Phone Number</span>
+                        <strong>{{ candidate.phone or 'Not provided' }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Experience</span>
+
+                        <strong>
+                            {% if candidate.experience_years is not none %}
+                                {{ candidate.experience_years }} years
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Location</span>
+                        <strong>{{ candidate.location or 'Not specified' }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Application Status</span>
+
+                        <strong>
+
+                            {% if candidate.status == 'Pending' %}
+
+                                <span class="status pending">Pending</span>
+
+                            {% elif candidate.status == 'Accepted' %}
+
+                                <span class="status accepted">Accepted</span>
+
+                            {% elif candidate.status == 'Rejected' %}
+
+                                <span class="status rejected">Rejected</span>
+
+                            {% else %}
+
+                                <span class="status other">
+                                    {{ candidate.status or 'Unknown' }}
+                                </span>
+
+                            {% endif %}
+
+                        </strong>
+                    </div>
+
+
+                    <!-- SKILLS -->
+
+                    <div class="skills">
+
+                        <h5>Professional Skills</h5>
+
+                        <p>
+                            {{ candidate.skills or 'Skills not added by candidate.' }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- RESUME STATUS -->
+
+                    <div class="status-row">
+
+                        <span>Resume Status</span>
+
+                        {% if candidate.resume_filename %}
+
+                            <span class="resume-available">
+                                ● Resume Uploaded
+                            </span>
+
+                        {% else %}
+
+                            <span class="resume-missing">
+                                ● Not Uploaded
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- RESUME ACTIONS -->
+
+                    <div class="action-buttons">
+
+                        {% if candidate.resume_filename %}
+
+                            <a href="{{ url_for(
+                                'view_candidate_resume',
+                                application_id=candidate.application_id
+                            ) }}"
+                               target="_blank"
+                               class="view-btn">
+
+                                👁 View Resume
+
+                            </a>
+
+                            <a href="{{ url_for(
+                                'download_candidate_resume',
+                                application_id=candidate.application_id
+                            ) }}"
+                               class="download-btn">
+
+                                ⬇ Download
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="disabled-btn"
+                                  style="flex:1;text-align:center;padding:11px 8px;border-radius:8px;font-size:11px;">
+
+                                Resume Not Available
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <div>📂</div>
+
+                <h3>No Candidates Found</h3>
+
+                <p>
+                    No applications are available for your job openings yet.
+                    <br>
+                    Once candidates apply, their profiles and uploaded resumes
+                    will appear here.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        © 2026 HireNova. Find • Connect • Hire.
+    </footer>
+
+</main>
+
+</body>
+</html>

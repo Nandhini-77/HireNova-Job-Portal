@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Assignment | HireNova</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url("{{ url_for('static', filename='images/background.jpg') }}")
+                        center/cover fixed no-repeat;
+            color: #101D3A;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            min-height: 85px;
+            background: #101D3A;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 6%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+        }
+
+        .logo img {
+            width: 160px;
+            height: 58px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #2563EB;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #38BDF8;
+            color: #101D3A;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+
+        .main-container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background: linear-gradient(120deg, #162B50, #1E3A5F);
+            color: white;
+            padding: 35px 40px;
+            border-radius: 18px;
+            margin-bottom: 35px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 30px;
+            overflow: hidden;
+            min-height: 270px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+        }
+
+        .hero-content h1 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            color: #D7E7FA;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 210px;
+            overflow: hidden;
+            border-radius: 14px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 14px;
+        }
+
+        /* CONTENT LAYOUT */
+
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* FORM CARD */
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 22px rgba(16, 29, 58, 0.15);
+        }
+
+        .form-card h2 {
+            font-size: 23px;
+            color: #101D3A;
+            margin-bottom: 10px;
+        }
+
+        .form-description {
+            color: #64748B;
+            font-size: 14px;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 9px;
+            font-weight: 600;
+            color: #263B5C;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #D7E0EF;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #263B5C;
+            background: #FAFCFF;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #2563EB;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        textarea {
+            height: 155px;
+            resize: vertical;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94A3B8;
+        }
+
+        /* BUTTON */
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 28px;
+            padding: 15px;
+            background: #2563EB;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.22);
+        }
+
+        .back {
+            display: block;
+            margin-top: 22px;
+            text-align: center;
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            color: #1D4ED8;
+        }
+
+        /* RIGHT INFORMATION CARD */
+
+        .info-card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 5px 22px rgba(16, 29, 58, 0.15);
+        }
+
+        .info-card h3 {
+            font-size: 19px;
+            margin-bottom: 22px;
+            color: #101D3A;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 23px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            background: #EAF2FF;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .info-item h4 {
+            font-size: 14px;
+            color: #263B5C;
+            margin-bottom: 6px;
+        }
+
+        .info-item p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #64748B;
+        }
+
+        /* TIP CARD */
+
+        .tip-card {
+            margin-top: 22px;
+            padding: 22px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #EAF2FF, #F4F8FF);
+            border: 1px solid #DCE8FA;
+        }
+
+        .tip-card h4 {
+            color: #1D4ED8;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .tip-card p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #52647F;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #CBD5E1;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .content-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 30px 25px;
+            }
+
+            .hero-image {
+                height: 200px;
+            }
+
+            .hero-content h1 {
+                font-size: 25px;
+            }
+
+            .navbar {
+                padding: 12px 4%;
+            }
+
+            .form-card {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .logo img {
+                width: 135px;
+            }
+
+            .back-button {
+                padding: 10px 13px;
+                font-size: 12px;
+            }
+
+            .main-container {
+                padding: 12px;
+            }
+
+            .hero-image {
+                height: 160px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+                 alt="HireNova Logo">
+        </a>
+
+        <a href="/dashboard" class="back-button">
+            ← Back to Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h1>Create Company Assignment</h1>
+
+                <p>
+                    Share real-world tasks with talented candidates.
+                    Create meaningful assignments to evaluate skills,
+                    creativity and problem-solving abilities.
+                </p>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/assignment.jpg') }}"
+                    alt="HireNova Assignment Management">
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTENT -->
+
+        <div class="content-layout">
+
+
+            <!-- ASSIGNMENT FORM -->
+
+            <div class="form-card">
+
+                <h2>Assignment Details</h2>
+
+                <p class="form-description">
+                    Fill in the information below to create a new company assignment.
+                </p>
+
+
+                <form action="/create-assignment" method="POST">
+
+                    <label>Assignment Title</label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Enter assignment title"
+                        required
+                    >
+
+
+                    <label>Assignment Description</label>
+
+                    <textarea
+                        name="description"
+                        placeholder="Describe the assignment and provide clear instructions..."
+                        required
+                    ></textarea>
+
+
+                    <label>Submission Deadline</label>
+
+                    <input
+                        type="date"
+                        name="due_date"
+                    >
+
+
+                    <button type="submit" class="submit-btn">
+                        + Create Assignment
+                    </button>
+
+                </form>
+
+
+                <a href="/dashboard" class="back">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+
+            <!-- INFORMATION SECTION -->
+
+            <div>
+
+                <div class="info-card">
+
+                    <h3>Assignment Guidelines</h3>
+
+
+                    <div class="info-item">
+
+                        <div class="info-icon">📝</div>
+
+                        <div>
+                            <h4>Clear Instructions</h4>
+
+                            <p>
+                                Write simple and detailed instructions
+                                so candidates understand the task.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-icon">🎯</div>
+
+                        <div>
+                            <h4>Define Your Objective</h4>
+
+                            <p>
+                                Explain what skills and knowledge
+                                candidates should demonstrate.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-icon">📅</div>
+
+                        <div>
+                            <h4>Set a Deadline</h4>
+
+                            <p>
+                                Give candidates enough time to
+                                complete the assignment.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-icon">⭐</div>
+
+                        <div>
+                            <h4>Evaluate Fairly</h4>
+
+                            <p>
+                                Use clear evaluation criteria
+                                to assess every submission.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TIP -->
+
+                <div class="tip-card">
+
+                    <h4>💡 Professional Tip</h4>
+
+                    <p>
+                        A well-designed assignment helps you
+                        identify talented candidates. Keep your
+                        tasks relevant to real industry challenges.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        © 2026 HireNova. All Rights Reserved.
+
+    </footer>
+
+</body>
+</html>

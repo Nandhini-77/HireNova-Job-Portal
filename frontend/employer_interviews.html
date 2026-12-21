@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Management | HireNova</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: white;
+            background:
+                linear-gradient(rgba(9, 22, 48, 0.91), rgba(9, 22, 48, 0.94)),
+                url("/static/images/job%20image.jpg") center/cover fixed no-repeat;
+        }
+
+        .navbar {
+            padding: 18px 5%;
+            background: #101D3A;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38BDF8;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 10px 15px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #2563EB;
+        }
+
+        .back-button {
+            background: #2563EB;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #CBD5E1;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .panel {
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(12px);
+        }
+
+        .panel h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #E2E8F0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 7px;
+            background: white;
+            color: #172554;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #2563EB;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #1D4ED8;
+        }
+
+        .success-message {
+            background: rgba(34,197,94,0.18);
+            border: 1px solid #4ADE80;
+            color: #BBF7D0;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .interview-card {
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 11px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .interview-card h3 {
+            color: #7DD3FC;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .interview-card p {
+            color: #E2E8F0;
+            font-size: 14px;
+            margin: 8px 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .interview-card a {
+            color: #7DD3FC;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(56,189,248,0.18);
+            color: #7DD3FC;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .cancel-button {
+            margin-top: 12px;
+            padding: 8px 13px;
+            border: 1px solid #F87171;
+            border-radius: 6px;
+            color: #FCA5A5;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .cancel-button:hover {
+            background: #DC2626;
+            color: white;
+        }
+
+        .empty-message {
+            color: #CBD5E1;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #CBD5E1;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Hire<span>Nova</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('employer_applications') }}" class="back-button">Back to Applications</a>
+            <a href="{{ url_for('talent_pool') }}">Talent Pool</a>
+            <a href="{{ url_for('candidate_comparison') }}">Compare Candidates</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <div class="page-heading">
+            <h1>Interview Management</h1>
+            <p>Schedule interviews and manage your candidate meetings in one place.</p>
+        </div>
+
+        <div class="content-grid">
+
+            <section class="panel">
+
+                <h2>Schedule an Interview</h2>
+
+                {% if success %}
+                    <div class="success-message">{{ success }}</div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('employer_interviews') }}">
+
+                    <div class="form-group">
+                        <label for="application_id">Select Candidate</label>
+
+                        <select name="application_id" id="application_id" required>
+                            <option value="">Choose a candidate</option>
+
+                            {% for applicant in applicants %}
+                                <option value="{{ applicant.application_id }}">
+                                    {{ applicant.full_name }} - {{ applicant.job_title }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interview_date">Interview Date and Time</label>
+                        <input type="datetime-local" name="interview_date" id="interview_date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interview_mode">Interview Mode</label>
+
+                        <select name="interview_mode" id="interview_mode" required>
+                            <option value="">Select interview mode</option>
+                            <option value="Online">Online</option>
+                            <option value="Phone">Phone</option>
+                            <option value="In-person">In-person</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="meeting_link">Meeting Link</label>
+                        <input type="url" name="meeting_link" id="meeting_link" placeholder="Enter meeting link">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interview_location">Interview Location</label>
+                        <input type="text" name="interview_location" id="interview_location" placeholder="Enter location">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea name="notes" id="notes" placeholder="Enter interview instructions"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        Schedule Interview
+                    </button>
+
+                </form>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Scheduled Interviews</h2>
+
+                {% if interviews %}
+
+                    {% for interview in interviews %}
+
+                        <div class="interview-card">
+
+                            <h3>{{ interview.full_name }}</h3>
+
+                            <p><strong>Position:</strong> {{ interview.job_title }}</p>
+
+                            <p><strong>Date and Time:</strong> {{ interview.interview_date }}</p>
+
+                            <p><strong>Mode:</strong> {{ interview.interview_mode }}</p>
+
+                            {% if interview.meeting_link %}
+                                <p>
+                                    <strong>Meeting Link:</strong>
+                                    <a href="{{ interview.meeting_link }}" target="_blank" rel="noopener noreferrer">
+                                        Join Meeting
+                                    </a>
+                                </p>
+                            {% endif %}
+
+                            {% if interview.interview_location %}
+                                <p><strong>Location:</strong> {{ interview.interview_location }}</p>
+                            {% endif %}
+
+                            {% if interview.notes %}
+                                <p><strong>Notes:</strong> {{ interview.notes }}</p>
+                            {% endif %}
+
+                            <span class="status">{{ interview.status }}</span>
+
+                            <form method="POST"
+                                  action="{{ url_for('cancel_interview', interview_id=interview.interview_id) }}"
+                                  onsubmit="return confirm('Are you sure you want to cancel this interview?');">
+
+                                <button type="submit" class="cancel-button">
+                                    Cancel Interview
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-message">
+                        <h3>No Interviews Scheduled</h3>
+                        <p>Your scheduled interviews will appear here.</p>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        HireNova - Find. Apply. Grow.
+    </footer>
+
+</body>
+</html>

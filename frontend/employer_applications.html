@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Employer Applications | HireNova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#101D3A;
+    --navy-light:#1E3155;
+    --blue:#2563EB;
+    --sky:#38BDF8;
+    --text:#172554;
+    --muted:#64748B;
+    --line:#E3EAF5;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:Inter,sans-serif;
+    color:var(--text);
+    min-height:100vh;
+    background:#FFFFFF;
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height:85px;
+    padding:10px 7%;
+    background:rgba(16,29,58,.98);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,.15);
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.company-logo {
+    display:flex;
+    align-items:center;
+    text-decoration:none;
+}
+
+.company-logo img {
+    width:210px;
+    height:65px;
+    object-fit:contain;
+    object-position:left center;
+}
+
+.back-dashboard {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 22px;
+    background:var(--blue);
+    color:white;
+    border-radius:9px;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.back-dashboard:hover {
+    background:var(--sky);
+    color:var(--navy);
+    transform:translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+    min-height:330px;
+    padding:40px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    color:white;
+    background:linear-gradient(120deg,#101D3A,#1E3155);
+}
+
+.hero-content {
+    flex:1;
+    max-width:600px;
+}
+
+.hero-label {
+    display:inline-block;
+    padding:9px 16px;
+    border:1px solid rgba(56,189,248,.4);
+    background:rgba(56,189,248,.15);
+    color:#BAE6FD;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:800;
+    margin-bottom:19px;
+}
+
+.hero h1 {
+    font-size:clamp(30px,5vw,45px);
+    line-height:1.2;
+    margin-bottom:14px;
+}
+
+.hero h1 span {
+    color:var(--sky);
+}
+
+.hero p {
+    color:#DCE8FA;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.hero-image {
+    flex:0 0 43%;
+    height:260px;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+
+.hero-image img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width:1250px;
+    margin:45px auto;
+    padding:0 25px;
+}
+
+.page-heading {
+    margin-bottom:25px;
+}
+
+.page-heading h2 {
+    font-size:26px;
+    margin-bottom:8px;
+    color:var(--navy);
+}
+
+.page-heading p {
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* ACTION CENTER */
+
+.action-center {
+    background:rgba(255,255,255,.97);
+    border:1px solid white;
+    border-radius:18px;
+    padding:27px;
+    box-shadow:0 10px 35px rgba(0,0,0,.15);
+    margin-bottom:30px;
+}
+
+.action-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+
+.action-heading h3 {
+    font-size:20px;
+}
+
+.action-heading span {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.feature-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:17px;
+}
+
+.feature-card {
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:22px 17px;
+    background:#F9FBFF;
+    cursor:pointer;
+    text-align:left;
+    transition:.3s;
+    font-family:inherit;
+    min-height:165px;
+}
+
+.feature-card:hover {
+    transform:translateY(-6px);
+    box-shadow:0 12px 25px rgba(37,99,235,.13);
+    border-color:#93C5FD;
+}
+
+.feature-icon {
+    width:48px;
+    height:48px;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    font-size:23px;
+    margin-bottom:16px;
+}
+
+.feature-card h4 {
+    font-size:14px;
+    margin-bottom:8px;
+    color:var(--text);
+}
+
+.feature-card p {
+    font-size:11px;
+    line-height:1.7;
+    color:var(--muted);
+}
+
+.open-text {
+    display:block;
+    margin-top:13px;
+    font-size:11px;
+    color:var(--blue);
+    font-weight:800;
+}
+
+.icon-blue {background:#DBEAFE;}
+.icon-purple {background:#EDE9FE;}
+.icon-orange {background:#FFEDD5;}
+.icon-green {background:#DCFCE7;}
+
+/* SEARCH */
+
+.toolbar {
+    background:rgba(255,255,255,.97);
+    border-radius:15px;
+    padding:20px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    box-shadow:0 7px 25px rgba(0,0,0,.12);
+}
+
+.search-box {
+    flex:1;
+    min-width:220px;
+}
+
+.search-box input {
+    width:100%;
+    padding:13px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    outline:none;
+    font-family:inherit;
+}
+
+.search-box input:focus {
+    border-color:var(--blue);
+}
+
+.sort-select {
+    padding:13px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:white;
+    font-family:inherit;
+}
+
+/* FILTERS */
+
+.filter-row {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-bottom:23px;
+}
+
+.filter-btn {
+    padding:10px 17px;
+    border:1px solid #DCE7F8;
+    background:white;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:700;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background:var(--navy);
+    color:white;
+}
+
+/* APPLICATION CARDS */
+
+.application-list {
+    display:grid;
+    gap:18px;
+}
+
+.application-card {
+    background:rgba(255,255,255,.97);
+    border:1px solid white;
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 7px 25px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+.application-card:hover {
+    transform:translateY(-3px);
+}
+
+.card-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.candidate-info {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.avatar {
+    width:54px;
+    height:54px;
+    border-radius:15px;
+    background:linear-gradient(135deg,#2563EB,#38BDF8);
+    display:grid;
+    place-items:center;
+    color:white;
+    font-size:19px;
+    font-weight:800;
+    flex-shrink:0;
+}
+
+.candidate-info h3 {
+    font-size:17px;
+    margin-bottom:6px;
+}
+
+.candidate-info p {
+    font-size:12px;
+    color:var(--muted);
+    overflow-wrap:anywhere;
+}
+
+.status {
+    padding:8px 13px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.status.pending {
+    background:#FEF3C7;
+    color:#A16207;
+}
+
+.status.shortlisted {
+    background:#EDE9FE;
+    color:#7C3AED;
+}
+
+.status.accepted {
+    background:#DCFCE7;
+    color:#15803D;
+}
+
+.status.rejected {
+    background:#FEE2E2;
+    color:#B91C1C;
+}
+
+.details-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+}
+
+.detail-item span {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-bottom:7px;
+    font-weight:700;
+}
+
+.detail-item strong {
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+
+.card-footer {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:19px;
+}
+
+.applied-date {
+    font-size:11px;
+    color:var(--muted);
+}
+
+.action-buttons {
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+.action-buttons form {
+    display:inline-block;
+}
+
+.action-btn {
+    border:none;
+    padding:11px 16px;
+    border-radius:8px;
+    font-family:inherit;
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+}
+
+.manage-btn {
+    background:#EAF2FF;
+    color:var(--blue);
+}
+
+.accept-btn {
+    background:#DCFCE7;
+    color:#15803D;
+}
+
+.reject-btn {
+    background:#FEE2E2;
+    color:#B91C1C;
+}
+
+.shortlist-btn {
+    background:#EDE9FE;
+    color:#7C3AED;
+}
+
+.contact-btn {
+    background:#E0F2FE;
+    color:#0369A1;
+}
+
+.manage-btn:hover {
+    background:var(--blue);
+    color:white;
+}
+
+.accept-btn:hover {
+    background:#16A34A;
+    color:white;
+}
+
+.reject-btn:hover {
+    background:#DC2626;
+    color:white;
+}
+
+.shortlist-btn:hover {
+    background:#7C3AED;
+    color:white;
+}
+
+.contact-btn:hover {
+    background:#0284C7;
+    color:white;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    display:none;
+    background:white;
+    padding:50px 20px;
+    text-align:center;
+    border-radius:16px;
+}
+
+.empty-state h3 {
+    margin-bottom:9px;
+}
+
+.empty-state p {
+    font-size:12px;
+    color:var(--muted);
+}
+
+/* MODALS */
+
+.modal-overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(8,20,43,.75);
+    backdrop-filter:blur(5px);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:9999;
+}
+
+.modal-overlay.active {
+    display:flex;
+}
+
+.management-modal {
+    width:100%;
+    max-width:560px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:19px;
+    box-shadow:0 25px 80px rgba(0,0,0,.25);
+    animation:appear .25s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.modal-header {
+    padding:24px;
+    background:linear-gradient(120deg,#101D3A,#1E3155);
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.modal-header h2 {
+    font-size:18px;
+}
+
+.modal-header p {
+    font-size:11px;
+    color:#CBD5E1;
+    margin-top:6px;
+}
+
+.close-modal {
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:9px;
+    background:rgba(255,255,255,.15);
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.modal-body {
+    padding:25px;
+}
+
+.modal-profile {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding-bottom:22px;
+    border-bottom:1px solid var(--line);
+}
+
+.modal-avatar {
+    width:65px;
+    height:65px;
+    border-radius:17px;
+    background:linear-gradient(135deg,#2563EB,#38BDF8);
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:25px;
+    font-weight:800;
+}
+
+.modal-profile h3 {
+    font-size:18px;
+    margin-bottom:6px;
+}
+
+.modal-profile p {
+    font-size:12px;
+    color:var(--muted);
+    overflow-wrap:anywhere;
+}
+
+.modal-details {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:23px;
+}
+
+.modal-detail-box {
+    background:#F3F7FD;
+    border-radius:11px;
+    padding:16px;
+    min-width:0;
+}
+
+.modal-detail-box span {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.modal-detail-box strong {
+    font-size:13px;
+    overflow-wrap:anywhere;
+}
+
+.modal-status {
+    margin-top:22px;
+    padding:16px;
+    border-radius:11px;
+    background:#EFF6FF;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.modal-status span {
+    font-size:12px;
+    font-weight:700;
+}
+
+.modal-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:25px;
+}
+
+.modal-actions form,
+.modal-actions a {
+    flex:1;
+    min-width:120px;
+}
+
+.modal-actions button,
+.modal-actions a {
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:9px;
+    font-family:inherit;
+    font-size:11px;
+    font-weight:700;
+    text-align:center;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.modal-shortlist {
+    background:#EDE9FE;
+    color:#7C3AED;
+}
+
+.modal-accept {
+    background:#DCFCE7;
+    color:#15803D;
+}
+
+.modal-reject {
+    background:#FEE2E2;
+    color:#B91C1C;
+}
+
+.modal-compare {
+    background:#EAF2FF;
+    color:#2563EB;
+}
+
+.modal-footer {
+    border-top:1px solid var(--line);
+    padding:18px 25px;
+    text-align:right;
+}
+
+.modal-close-bottom {
+    border:none;
+    background:var(--navy);
+    color:white;
+    padding:11px 23px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+/* FEATURE POPUP */
+
+.feature-modal-body {
+    padding:30px;
+    text-align:center;
+}
+
+.feature-modal-icon {
+    width:75px;
+    height:75px;
+    margin:0 auto 18px;
+    border-radius:20px;
+    display:grid;
+    place-items:center;
+    font-size:34px;
+    background:#DBEAFE;
+}
+
+.feature-modal-body h3 {
+    font-size:21px;
+    margin-bottom:10px;
+}
+
+.feature-modal-body p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    margin-bottom:22px;
+    white-space:pre-line;
+}
+
+.feature-modal-action {
+    display:inline-block;
+    background:var(--blue);
+    color:white;
+    padding:13px 25px;
+    border-radius:9px;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:700;
+}
+
+/* NEW FEATURE: SMART HIRING TIPS */
+
+.smart-tips-section {
+    margin-top:45px;
+    padding:32px;
+    border:1px solid #DCE7F8;
+    border-radius:20px;
+    background:linear-gradient(135deg,#F8FAFF,#EEF5FF);
+    box-shadow:0 8px 25px rgba(16,29,58,.08);
+}
+
+.tips-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.tips-heading h2 {
+    color:var(--navy);
+    font-size:23px;
+    margin-bottom:7px;
+}
+
+.tips-heading p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+.tips-badge {
+    background:var(--navy);
+    color:#BAE6FD;
+    padding:10px 17px;
+    border-radius:25px;
+    font-size:11px;
+    font-weight:800;
+}
+
+.tips-grid {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+}
+
+.tip-card {
+    background:white;
+    border:1px solid #DFE8F5;
+    border-radius:15px;
+    padding:21px 17px;
+    min-height:190px;
+    transition:.3s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.tip-card::before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:linear-gradient(90deg,#101D3A,#2563EB,#38BDF8);
+}
+
+.tip-card:hover {
+    transform:translateY(-7px);
+    border-color:#93C5FD;
+    box-shadow:0 13px 28px rgba(37,99,235,.13);
+}
+
+.tip-icon {
+    width:46px;
+    height:46px;
+    display:grid;
+    place-items:center;
+    background:#EAF2FF;
+    border-radius:13px;
+    font-size:22px;
+    margin-bottom:17px;
+}
+
+.tip-card h3 {
+    color:var(--navy);
+    font-size:13px;
+    line-height:1.5;
+    margin-bottom:9px;
+}
+
+.tip-card p {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.8;
+}
+
+.tips-bottom-note {
+    margin-top:22px;
+    padding:16px 20px;
+    background:var(--navy);
+    color:#E2EEFF;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.tips-bottom-note span {
+    font-size:22px;
+    flex-shrink:0;
+}
+
+/* FOOTER */
+
+footer {
+    background:rgba(16,29,58,.97);
+    color:#B9C9E2;
+    padding:25px;
+    text-align:center;
+    margin-top:65px;
+    font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    .tips-grid {
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:850px) {
+    .feature-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .hero {
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .hero-image {
+        width:100%;
+        flex:auto;
+    }
+
+    .tips-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .navbar {
+        padding:10px 15px;
+        min-height:70px;
+        flex-direction:row;
+        align-items:center;
+    }
+
+    .company-logo img {
+        width:145px;
+        height:50px;
+    }
+
+    .back-dashboard {
+        padding:10px 12px;
+        font-size:11px;
+    }
+
+    .hero {
+        padding:35px 7%;
+    }
+
+    .hero-image {
+        height:210px;
+    }
+
+    .container {
+        padding:0 15px;
+    }
+
+    .feature-grid {
+        grid-template-columns:1fr;
+    }
+
+    .details-grid {
+        grid-template-columns:1fr;
+    }
+
+    .modal-details {
+        grid-template-columns:1fr;
+    }
+
+    .modal-actions {
+        flex-direction:column;
+    }
+
+    .card-footer {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .smart-tips-section {
+        padding:22px 16px;
+    }
+
+    .tips-heading h2 {
+        font-size:20px;
+    }
+
+    .tips-grid {
+        grid-template-columns:1fr;
+    }
+
+    .tip-card {
+        min-height:auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="{{ url_for('dashboard') }}" class="company-logo">
+        <img
+            src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+            alt="HireNova Company Logo">
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-dashboard">
+        ← Back to Dashboard
+    </a>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            ✦ HIRENOVA RECRUITMENT WORKSPACE
+        </div>
+
+        <h1>
+            Discover Talent.<br>
+            <span>Build Your Dream Team.</span>
+        </h1>
+
+        <p>
+            Manage applications, discover promising candidates and make
+            smarter hiring decisions. Your next great team member starts here.
+        </p>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="{{ url_for('static', filename='images/applicaion image.jpg') }}"
+            alt="HireNova Employer Applications">
+
+    </div>
+
+</section>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h2>Applicant Management Center</h2>
+        <p>Everything you need to manage your recruitment process in one place.</p>
+    </div>
+
+    <!-- RECRUITMENT ACTION CENTER -->
+
+    <section class="action-center">
+
+        <div class="action-heading">
+            <h3>🚀 Recruitment Action Center</h3>
+            <span>Click a feature to explore</span>
+        </div>
+
+        <div class="feature-grid">
+
+            <button type="button" class="feature-card"
+                    onclick="openFeature('statistics')">
+
+                <div class="feature-icon icon-blue">📊</div>
+                <h4>Application Statistics</h4>
+                <p>Track total applications, pending, shortlisted and rejected candidates.</p>
+                <span class="open-text">View Statistics →</span>
+
+            </button>
+
+            <button type="button" class="feature-card"
+                    onclick="openFeature('performance')">
+
+                <div class="feature-icon icon-purple">📈</div>
+                <h4>Hiring Performance</h4>
+                <p>Monitor recruitment progress, successful selections and hiring rates.</p>
+                <span class="open-text">View Performance →</span>
+
+            </button>
+
+            <button type="button" class="feature-card"
+                    onclick="openFeature('upcoming')">
+
+                <div class="feature-icon icon-green">📅</div>
+                <h4>Upcoming Interviews</h4>
+                <p>Continue to your interview planning workspace and manage interviews.</p>
+                <span class="open-text">View Interviews →</span>
+
+            </button>
+
+            <button type="button" class="feature-card"
+                    onclick="openFeature('communication')">
+
+                <div class="feature-icon icon-orange">📩</div>
+                <h4>Candidate Communication</h4>
+                <p>Contact applicants directly and send recruitment updates through email.</p>
+                <span class="open-text">Contact Candidates →</span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <div class="toolbar">
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search candidate name, email or job title...">
+        </div>
+
+        <select class="sort-select" id="sortSelect">
+            <option value="newest">Newest Applications</option>
+            <option value="oldest">Oldest Applications</option>
+            <option value="name">Candidate Name (A-Z)</option>
+        </select>
+
+    </div>
+
+    <!-- FILTERS -->
+
+    <div class="filter-row">
+
+        <button class="filter-btn active" data-filter="all">All Applications</button>
+        <button class="filter-btn" data-filter="pending">⏳ Pending</button>
+        <button class="filter-btn" data-filter="shortlisted">⭐ Shortlisted</button>
+        <button class="filter-btn" data-filter="accepted">✓ Accepted</button>
+        <button class="filter-btn" data-filter="rejected">✕ Rejected</button>
+
+    </div>
+
+    <h3 style="margin-bottom:18px;color:var(--navy);">Received Applications</h3>
+
+    <!-- APPLICATION LIST -->
+
+    <div class="application-list" id="applicationList">
+
+        {% if applications %}
+
+            {% for application in applications %}
+
+                {% set current_status = application.status|default('Pending')|lower %}
+
+                <article
+                    class="application-card"
+                    data-status="{{ current_status }}"
+                    data-name="{{ application.full_name|default('')|lower }}"
+                    data-email="{{ application.email|default('')|lower }}"
+                    data-job="{{ application.job_title|default('')|lower }}"
+                    data-sort-date="{{ application.applied_at.strftime('%Y%m%d%H%M%S') if application.applied_at and application.applied_at.strftime is defined else '' }}"
+                >
+
+                    <div class="card-top">
+
+                        <div class="candidate-info">
+
+                            <div class="avatar">
+                                {{ application.full_name[0]|upper if application.full_name else '?' }}
+                            </div>
+
+                            <div>
+                                <h3>{{ application.full_name }}</h3>
+                                <p>{{ application.email }}</p>
+                            </div>
+
+                        </div>
+
+                        <span class="status {{ current_status }}">
+                            {{ application.status }}
+                        </span>
+
+                    </div>
+
+                    <div class="details-grid">
+
+                        <div class="detail-item">
+                            <span>💼 APPLIED POSITION</span>
+                            <strong>{{ application.job_title }}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>🏢 COMPANY</span>
+                            <strong>{{ application.company_name }}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>📅 APPLICATION DATE</span>
+                            <strong>{{ application.applied_at }}</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <div class="applied-date">
+                            Application ID: #{{ application.application_id }}
+                        </div>
+
+                        <div class="action-buttons">
+
+                            <button
+                                type="button"
+                                class="action-btn manage-btn"
+                                onclick="openApplicationModal(this)"
+                                data-id="{{ application.application_id }}"
+                                data-name="{{ application.full_name|e }}"
+                                data-email="{{ application.email|e }}"
+                                data-job="{{ application.job_title|e }}"
+                                data-company="{{ application.company_name|e }}"
+                                data-date="{{ application.applied_at }}"
+                                data-status="{{ application.status|e }}">
+                                ⚙ Manage Application
+                            </button>
+
+                            <a
+                                href="mailto:{{ application.email|urlencode }}?subject={{ ('HireNova Recruitment Update - ' ~ application.job_title)|urlencode }}"
+                                class="action-btn contact-btn">
+                                ✉ Contact Candidate
+                            </a>
+
+                            {% if current_status == 'pending' %}
+
+                                <form
+                                    action="{{ url_for('update_application', application_id=application.application_id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Shortlist this candidate?');">
+
+                                    <button type="submit" name="status"
+                                            value="Shortlisted"
+                                            class="action-btn shortlist-btn">
+                                        ⭐ Shortlist
+                                    </button>
+
+                                </form>
+
+                                <form
+                                    action="{{ url_for('update_application', application_id=application.application_id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Accept this candidate?');">
+
+                                    <button type="submit" name="status"
+                                            value="Accepted"
+                                            class="action-btn accept-btn">
+                                        ✓ Accept
+                                    </button>
+
+                                </form>
+
+                                <form
+                                    action="{{ url_for('update_application', application_id=application.application_id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Reject this candidate?');">
+
+                                    <button type="submit" name="status"
+                                            value="Rejected"
+                                            class="action-btn reject-btn">
+                                        ✕ Reject
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        {% endif %}
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+
+        <div style="font-size:40px;margin-bottom:15px;">🔍</div>
+        <h3>No Applications Found</h3>
+        <p>Try another search or change your status filter.</p>
+
+    </div>
+
+    {% if not applications %}
+
+        <div class="empty-state" style="display:block;">
+            <div style="font-size:40px;margin-bottom:15px;">📭</div>
+            <h3>No Applications Received Yet</h3>
+            <p>Your candidate applications will appear here.</p>
+        </div>
+
+    {% endif %}
+
+    <!-- NEW FEATURE 5: SMART HIRING TIPS -->
+
+    <section class="smart-tips-section">
+
+        <div class="tips-heading">
+
+            <div>
+                <h2>💡 Smart Hiring Tips</h2>
+                <p>
+                    Practical recruitment insights to help you identify
+                    the right talent and make better hiring decisions.
+                </p>
+            </div>
+
+            <div class="tips-badge">
+                ✦ HIRENOVA CAREER INSIGHTS
+            </div>
+
+        </div>
+
+        <div class="tips-grid">
+
+            <div class="tip-card">
+
+                <div class="tip-icon">🎯</div>
+
+                <h3>1. Focus on Relevant Skills</h3>
+
+                <p>
+                    Evaluate candidates based on the skills required
+                    for the job rather than qualifications alone.
+                </p>
+
+            </div>
+
+            <div class="tip-card">
+
+                <div class="tip-icon">📄</div>
+
+                <h3>2. Review Resumes Carefully</h3>
+
+                <p>
+                    Check experience, projects and achievements to
+                    understand each candidate's capabilities.
+                </p>
+
+            </div>
+
+            <div class="tip-card">
+
+                <div class="tip-icon">⚖️</div>
+
+                <h3>3. Maintain Fair Selection</h3>
+
+                <p>
+                    Use consistent evaluation criteria and give every
+                    applicant an equal opportunity.
+                </p>
+
+            </div>
+
+            <div class="tip-card">
+
+                <div class="tip-icon">⏱️</div>
+
+                <h3>4. Respond Without Delay</h3>
+
+                <p>
+                    Provide timely updates to candidates and keep
+                    your recruitment process moving smoothly.
+                </p>
+
+            </div>
+
+            <div class="tip-card">
+
+                <div class="tip-icon">🤝</div>
+
+                <h3>5. Build Candidate Relationships</h3>
+
+                <p>
+                    Communicate professionally and provide clear
+                    feedback to create a positive candidate experience.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="tips-bottom-note">
+            <span>🚀</span>
+            <p>
+                <strong>HireNova Hiring Insight:</strong>
+                Great recruitment is not just about filling a vacancy.
+                It is about finding the right talent for long-term success.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- APPLICATION MANAGEMENT POPUP -->
+
+<div class="modal-overlay" id="applicationModal">
+
+    <div class="management-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Application Management Center</h2>
+                <p>Review and manage your candidate application</p>
+            </div>
+
+            <button class="close-modal" onclick="closeApplicationModal()">×</button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div class="modal-profile">
+
+                <div class="modal-avatar" id="modalAvatar">C</div>
+
+                <div>
+                    <h3 id="modalName">Candidate Name</h3>
+                    <p id="modalEmail">candidate@email.com</p>
+                </div>
+
+            </div>
+
+            <div class="modal-details">
+
+                <div class="modal-detail-box">
+                    <span>💼 APPLIED POSITION</span>
+                    <strong id="modalJob"></strong>
+                </div>
+
+                <div class="modal-detail-box">
+                    <span>🏢 COMPANY</span>
+                    <strong id="modalCompany"></strong>
+                </div>
+
+                <div class="modal-detail-box">
+                    <span>📅 APPLIED DATE</span>
+                    <strong id="modalDate"></strong>
+                </div>
+
+                <div class="modal-detail-box">
+                    <span>🆔 APPLICATION ID</span>
+                    <strong id="modalId"></strong>
+                </div>
+
+            </div>
+
+            <div class="modal-status">
+                <span>Current Application Status</span>
+                <strong id="modalStatus"></strong>
+            </div>
+
+            <div class="modal-actions">
+
+                <form id="modalShortlistForm" method="POST"
+                      onsubmit="return confirm('Shortlist this candidate?');">
+
+                    <button type="submit" name="status"
+                            value="Shortlisted" class="modal-shortlist">
+                        ⭐ Shortlist Candidate
+                    </button>
+
+                </form>
+
+                <form id="modalAcceptForm" method="POST"
+                      onsubmit="return confirm('Accept this candidate?');">
+
+                    <button type="submit" name="status"
+                            value="Accepted" class="modal-accept">
+                        ✓ Accept Candidate
+                    </button>
+
+                </form>
+
+                <form id="modalRejectForm" method="POST"
+                      onsubmit="return confirm('Reject this candidate?');">
+
+                    <button type="submit" name="status"
+                            value="Rejected" class="modal-reject">
+                        ✕ Reject Candidate
+                    </button>
+
+                </form>
+
+                <a href="{{ url_for('candidate_comparison') }}"
+                   class="modal-compare">
+                    ⇄ Compare Candidates
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+            <button class="modal-close-bottom"
+                    onclick="closeApplicationModal()">
+                Close Window
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- RECRUITMENT FEATURE POPUP -->
+
+<div class="modal-overlay" id="featureModal">
+
+    <div class="management-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="featureModalTitle">Recruitment Feature</h2>
+                <p>HireNova Recruitment Workspace</p>
+            </div>
+
+            <button class="close-modal" onclick="closeFeature()">×</button>
+
+        </div>
+
+        <div class="feature-modal-body">
+
+            <div class="feature-modal-icon" id="featureIcon">📊</div>
+
+            <h3 id="featureHeading">Feature Name</h3>
+
+            <p id="featureDescription"></p>
+
+            <a href="#" class="feature-modal-action" id="featureLink">
+                Open Workspace →
+            </a>
+
+        </div>
+
+        <div class="modal-footer">
+            <button class="modal-close-bottom" onclick="closeFeature()">
+                Close
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 HireNova | FIND • APPLY • GROW
+</footer>
+
+<script>
+
+/* APPLICATION SEARCH AND FILTER */
+
+const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortSelect");
+const applicationList = document.getElementById("applicationList");
+const emptyState = document.getElementById("emptyState");
+
+let currentFilter = "all";
+
+function filterApplications() {
+
+    const searchText = searchInput.value.toLowerCase().trim();
+
+    const cards = Array.from(
+        applicationList.querySelectorAll(".application-card")
+    );
+
+    let visibleCards = [];
+
+    cards.forEach(card => {
+
+        const matchesSearch =
+            (card.dataset.name || "").includes(searchText) ||
+            (card.dataset.email || "").includes(searchText) ||
+            (card.dataset.job || "").includes(searchText);
+
+        const matchesFilter =
+            currentFilter === "all" ||
+            card.dataset.status === currentFilter;
+
+        if (matchesSearch && matchesFilter) {
+            card.style.display = "block";
+            visibleCards.push(card);
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    visibleCards.sort((a,b) => {
+
+        if (sortSelect.value === "name") {
+            return a.dataset.name.localeCompare(b.dataset.name);
+        }
+
+        const dateA = a.dataset.sortDate || "";
+        const dateB = b.dataset.sortDate || "";
+
+        return sortSelect.value === "oldest"
+            ? dateA.localeCompare(dateB)
+            : dateB.localeCompare(dateA);
+
+    });
+
+    visibleCards.forEach(card => applicationList.appendChild(card));
+
+    emptyState.style.display =
+        visibleCards.length === 0 && cards.length > 0
+        ? "block" : "none";
+
+}
+
+searchInput.addEventListener("input", filterApplications);
+sortSelect.addEventListener("change", filterApplications);
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        this.classList.add("active");
+        currentFilter = this.dataset.filter;
+
+        filterApplications();
+
+    });
+
+});
+
+
+/* APPLICATION MANAGEMENT POPUP */
+
+function openApplicationModal(button) {
+
+    const id = button.dataset.id;
+    const name = button.dataset.name;
+    const email = button.dataset.email;
+    const job = button.dataset.job;
+    const company = button.dataset.company;
+    const date = button.dataset.date;
+    const status = button.dataset.status;
+
+    document.getElementById("modalName").textContent = name;
+    document.getElementById("modalEmail").textContent = email;
+    document.getElementById("modalJob").textContent = job;
+    document.getElementById("modalCompany").textContent = company;
+    document.getElementById("modalDate").textContent = date;
+    document.getElementById("modalId").textContent = "#" + id;
+
+    document.getElementById("modalAvatar").textContent =
+        name ? name.charAt(0).toUpperCase() : "C";
+
+    const normalizedStatus = (status || "").toLowerCase();
+
+    const statusElement = document.getElementById("modalStatus");
+
+    statusElement.textContent = status;
+
+    statusElement.style.color =
+        normalizedStatus === "accepted" ? "#15803D" :
+        normalizedStatus === "rejected" ? "#B91C1C" :
+        normalizedStatus === "shortlisted" ? "#7C3AED" :
+        "#A16207";
+
+    const updateURL = "/update-application/" + id;
+
+    document.getElementById("modalShortlistForm").action = updateURL;
+    document.getElementById("modalAcceptForm").action = updateURL;
+    document.getElementById("modalRejectForm").action = updateURL;
+
+    const isPending = normalizedStatus === "pending";
+
+    document.getElementById("modalShortlistForm").style.display =
+        isPending ? "block" : "none";
+
+    document.getElementById("modalAcceptForm").style.display =
+        isPending ? "block" : "none";
+
+    document.getElementById("modalRejectForm").style.display =
+        isPending ? "block" : "none";
+
+    document.getElementById("applicationModal").classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+function closeApplicationModal() {
+
+    document.getElementById("applicationModal").classList.remove("active");
+
+    document.body.style.overflow = "auto";
+
+}
+
+
+/* RECRUITMENT ACTION CENTER */
+
+const featureData = {
+
+    statistics: {
+        icon:"📊",
+        title:"Application Statistics",
+        description:"",
+        button:"View Applications →",
+        link:"#applicationList",
+        action:"scroll"
+    },
+
+    performance: {
+        icon:"📈",
+        title:"Hiring Performance",
+        description:"",
+        button:"View Recruitment Progress →",
+        link:"#applicationList",
+        action:"performance"
+    },
+
+    upcoming: {
+        icon:"📅",
+        title:"Upcoming Interviews",
+        description:
+            "Open your interview planning workspace to schedule and manage candidate interviews.",
+        button:"Open Interview Workspace →",
+        link:"{{ url_for('employer_interviews') }}",
+        action:"navigate"
+    },
+
+    communication: {
+        icon:"📩",
+        title:"Candidate Communication",
+        description:
+            "Contact applicants directly through email. Each application card includes a Contact Candidate button with the candidate's email address and a recruitment-related subject.",
+        button:"Contact Candidates →",
+        link:"#applicationList",
+        action:"communication"
+    }
+
+};
+
+
+function openFeature(feature) {
+
+    const data = featureData[feature];
+
+    document.getElementById("featureIcon").textContent = data.icon;
+    document.getElementById("featureModalTitle").textContent = data.title;
+    document.getElementById("featureHeading").textContent = data.title;
+
+    let description = data.description;
+
+    const cards = Array.from(
+        document.querySelectorAll(".application-card")
+    );
+
+    const total = cards.length;
+
+    const pending = cards.filter(card =>
+        card.dataset.status === "pending"
+    ).length;
+
+    const shortlisted = cards.filter(card =>
+        card.dataset.status === "shortlisted"
+    ).length;
+
+    const accepted = cards.filter(card =>
+        card.dataset.status === "accepted"
+    ).length;
+
+    const rejected = cards.filter(card =>
+        card.dataset.status === "rejected"
+    ).length;
+
+    if (feature === "statistics") {
+
+        description =
+            "APPLICATION OVERVIEW\n\n" +
+            "Total Applications: " + total +
+            "\nPending: " + pending +
+            "\nShortlisted: " + shortlisted +
+            "\nAccepted: " + accepted +
+            "\nRejected: " + rejected;
+
+    }
+
+    if (feature === "performance") {
+
+        const acceptanceRate = total > 0
+            ? ((accepted / total) * 100).toFixed(1)
+            : 0;
+
+        const shortlistRate = total > 0
+            ? ((shortlisted / total) * 100).toFixed(1)
+            : 0;
+
+        const pendingRate = total > 0
+            ? ((pending / total) * 100).toFixed(1)
+            : 0;
+
+        const rejectionRate = total > 0
+            ? ((rejected / total) * 100).toFixed(1)
+            : 0;
+
+        description =
+            "YOUR RECRUITMENT PERFORMANCE\n\n" +
+            "Total Candidates: " + total +
+            "\n\nSuccessful Hires: " + accepted +
+            "\nAcceptance Rate: " + acceptanceRate + "%" +
+            "\n\nShortlisted Candidates: " + shortlisted +
+            "\nShortlist Rate: " + shortlistRate + "%" +
+            "\n\nPending Applications: " + pending +
+            "\nPending Rate: " + pendingRate + "%" +
+            "\n\nRejected Applications: " + rejected +
+            "\nRejection Rate: " + rejectionRate + "%" +
+            "\n\nKeep tracking your recruitment progress with HireNova!";
+
+    }
+
+    document.getElementById("featureDescription").textContent = description;
+
+    const link = document.getElementById("featureLink");
+
+    link.textContent = data.button;
+    link.href = data.link;
+
+    link.onclick = function(event) {
+
+        if (
+            data.action === "scroll" ||
+            data.action === "performance" ||
+            data.action === "communication"
+        ) {
+
+            event.preventDefault();
+
+            closeFeature();
+
+            document.getElementById("applicationList").scrollIntoView({
+                behavior:"smooth"
+            });
+
+            if (data.action === "communication") {
+
+                const firstContactButton =
+                    document.querySelector(".application-card .contact-btn");
+
+                if (firstContactButton) {
+                    firstContactButton.focus();
+                }
+
+            }
+
+        }
+
+    };
+
+    document.getElementById("featureModal").classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+function closeFeature() {
+
+    document.getElementById("featureModal").classList.remove("active");
+
+    document.body.style.overflow = "auto";
+
+}
+
+
+/* CLOSE POPUPS BY CLICKING OUTSIDE */
+
+document.querySelectorAll(".modal-overlay").forEach(modal => {
+
+    modal.addEventListener("click", function(event) {
+
+        if (event.target === this) {
+
+            this.classList.remove("active");
+
+            document.body.style.overflow = "auto";
+
+        }
+
+    });
+
+});
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeApplicationModal();
+        closeFeature();
+    }
+
+});
+
+
+filterApplications();
+
+</script>
+
+</body>
+</html>

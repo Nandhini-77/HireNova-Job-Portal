@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Assignments | HireNova</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #101D3A;
+            min-height: 100vh;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(9, 24, 55, 0.91),
+                    rgba(21, 64, 115, 0.84),
+                    rgba(8, 105, 130, 0.78)
+                ),
+                url("{{ url_for('static', filename='images/background.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            min-height: 85px;
+            background: #101D3A;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 6%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .logo img {
+            width: 160px;
+            height: 58px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .back-dashboard {
+            display: inline-block;
+            background: #2563EB;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-dashboard:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(16, 29, 58, 0.97),
+                    rgba(29, 78, 140, 0.91),
+                    rgba(6, 148, 180, 0.82)
+                );
+            color: white;
+            padding: 45px;
+            border-radius: 18px;
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+        }
+
+        .hero h1 {
+            font-size: 31px;
+            margin-bottom: 13px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: #D7E7FA;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .hero-icon {
+            position: absolute;
+            right: 65px;
+            top: 25px;
+            font-size: 100px;
+            opacity: 0.22;
+        }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-heading h2 {
+            font-size: 23px;
+            color: #FFFFFF;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .assignment-count {
+            background: #E0ECFF;
+            color: #1D4ED8;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        /* ASSIGNMENT GRID */
+
+        .assignment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        /* ASSIGNMENT CARD */
+
+        .assignment-card {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 27px;
+            border-radius: 16px;
+            border: 1px solid rgba(219, 234, 254, 0.9);
+            box-shadow: 0 8px 25px rgba(16, 29, 58, 0.13);
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .assignment-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 16px 35px rgba(37, 99, 235, 0.22);
+            border-color: #38BDF8;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .assignment-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #DBEAFE, #CFFAFE);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            transition: 0.3s;
+        }
+
+        .assignment-card:hover .assignment-icon {
+            transform: rotate(-5deg) scale(1.1);
+            background: linear-gradient(135deg, #BFDBFE, #A5F3FC);
+        }
+
+        .assignment-label {
+            background: #EAF2FF;
+            color: #2563EB;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .assignment-card h2 {
+            color: #101D3A;
+            font-size: 20px;
+            margin-bottom: 13px;
+            line-height: 1.4;
+        }
+
+        .description {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+            white-space: pre-line;
+        }
+
+        /* DEADLINE */
+
+        .deadline-box {
+            background: #FFF5F5;
+            border: 1px solid #FEE2E2;
+            border-radius: 9px;
+            padding: 12px 14px;
+            margin-top: auto;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .assignment-card:hover .deadline-box {
+            background: #EFF6FF;
+            border-color: #BFDBFE;
+        }
+
+        .deadline-icon {
+            font-size: 20px;
+        }
+
+        .deadline-text {
+            font-size: 13px;
+            color: #64748B;
+        }
+
+        .deadline-text strong {
+            color: #DC2626;
+            display: block;
+            margin-top: 3px;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(135deg, #2563EB, #0891B2);
+            color: white;
+            padding: 13px;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #1D4ED8, #0E7490);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 65px 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(16, 29, 58, 0.13);
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 18px;
+        }
+
+        .empty-state h2 {
+            color: #101D3A;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: #101D3A;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #E0F2FE;
+            font-size: 13px;
+            margin-top: 40px;
+            background: rgba(16, 29, 58, 0.75);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+
+            .assignment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: row;
+                gap: 15px;
+            }
+
+            .hero-icon {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .hero {
+                padding: 30px 25px;
+            }
+        }
+
+        @media(max-width: 450px) {
+
+            .container {
+                padding: 12px;
+            }
+
+            .assignment-card {
+                padding: 21px;
+            }
+
+            .back-dashboard {
+                font-size: 12px;
+                padding: 10px 13px;
+            }
+
+            .logo img {
+                width: 130px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+                 alt="HireNova Logo">
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <h1>Company Assignments</h1>
+
+            <p>
+                Explore real-world assignments shared by companies.
+                Test your skills, gain practical experience and
+                showcase your abilities to potential employers.
+            </p>
+
+            <div class="hero-icon">📋</div>
+
+        </section>
+
+        <!-- SECTION HEADING -->
+
+        <div class="section-heading">
+
+            <h2>Explore Available Assignments</h2>
+
+            <span class="assignment-count">
+                📝 Company Tasks
+            </span>
+
+        </div>
+
+        <!-- ASSIGNMENTS -->
+
+        {% if assignments %}
+
+        <div class="assignment-grid">
+
+            {% for assignment in assignments %}
+
+            <div class="assignment-card">
+
+                <div class="card-top">
+
+                    <div class="assignment-icon">
+                        📑
+                    </div>
+
+                    <span class="assignment-label">
+                        COMPANY ASSIGNMENT
+                    </span>
+
+                </div>
+
+                <h2>{{ assignment[1] }}</h2>
+
+                <p class="description">
+                    {{ assignment[2] }}
+                </p>
+
+                <div class="deadline-box">
+
+                    <span class="deadline-icon">📅</span>
+
+                    <div class="deadline-text">
+
+                        Submission Deadline
+
+                        <strong>
+                            {{ assignment[3] if assignment[3] else "Not specified" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <a href="{{ url_for('submit_assignment', assignment_id=assignment[0]) }}"
+                   class="submit-btn">
+
+                    Submit Assignment →
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty-state">
+
+            <div class="empty-icon">📂</div>
+
+            <h2>No Assignments Available</h2>
+
+            <p>
+                There are no company assignments available right now.
+                Please check again later for new opportunities.
+            </p>
+
+            <a href="/dashboard" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        © 2026 HireNova. All Rights Reserved.
+
+    </footer>
+
+</body>
+
+</html>

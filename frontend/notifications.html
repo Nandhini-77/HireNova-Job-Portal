@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | HireNova</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #F0F5FC;
+            color: #172554;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            height: 85px;
+            background: #101D3A;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .logo img {
+            width: 175px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .back-dashboard {
+            background: #2563EB;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-dashboard:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .heading-section h1 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #101D3A;
+            margin-bottom: 8px;
+        }
+
+        .heading-section p {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .notification-count {
+            background: #DBEAFE;
+            color: #1D4ED8;
+            padding: 10px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* NOTIFICATION CARDS */
+
+        .notification {
+            background: white;
+            padding: 23px;
+            margin-bottom: 17px;
+            border-radius: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 15px rgba(16, 29, 58, 0.04);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .notification:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(16, 29, 58, 0.09);
+        }
+
+        .notification.unread {
+            background: #F8FAFF;
+            border-left: 5px solid #2563EB;
+        }
+
+        .notification.read {
+            border-left: 5px solid #CBD5E1;
+        }
+
+        /* ICON */
+
+        .notification-icon {
+            min-width: 48px;
+            height: 48px;
+            background: #DBEAFE;
+            color: #1D4ED8;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .notification-top h3 {
+            font-size: 15px;
+            color: #101D3A;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .new-badge {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        .read-badge {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+
+        .message {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #475569;
+            overflow-wrap: anywhere;
+        }
+
+        .date {
+            color: #94A3B8;
+            font-size: 12px;
+            margin-top: 13px;
+        }
+
+        /* MARK AS READ BUTTON */
+
+        .read-btn {
+            background: #101D3A;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .read-btn:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+        }
+
+        .read-label {
+            display: inline-block;
+            color: #15803D;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            background: white;
+            padding: 65px 25px;
+            text-align: center;
+            border-radius: 16px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 5px 20px rgba(16, 29, 58, 0.05);
+        }
+
+        .empty-icon {
+            width: 85px;
+            height: 85px;
+            background: #DBEAFE;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 20px;
+        }
+
+        .empty h3 {
+            color: #101D3A;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            color: #94A3B8;
+            font-size: 12px;
+            padding: 25px;
+            margin-top: 35px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 600px) {
+
+            .navbar {
+                padding: 0 18px;
+                height: 75px;
+            }
+
+            .logo img {
+                width: 135px;
+            }
+
+            .back-dashboard {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .container {
+                margin: 30px auto;
+                padding: 0 15px;
+            }
+
+            .heading-section h1 {
+                font-size: 24px;
+            }
+
+            .notification {
+                padding: 17px;
+                gap: 12px;
+            }
+
+            .notification-icon {
+                min-width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .notification-top h3 {
+                font-size: 14px;
+            }
+
+            .message {
+                font-size: 13px;
+            }
+
+            .empty {
+                padding: 45px 18px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="/" class="logo">
+        <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+             alt="HireNova Logo">
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-dashboard">
+        ← Back to Dashboard
+    </a>
+
+</nav>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <div class="heading-section">
+            <h1>🔔 My Notifications</h1>
+            <p>Stay updated with your latest application activities.</p>
+        </div>
+
+        {% if notifications %}
+
+            <div class="notification-count">
+                {{ notifications|length }} Notifications
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- NOTIFICATION LIST -->
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+            <div class="notification {% if not notification.is_read %}unread{% else %}read{% endif %}">
+
+                <div class="notification-icon">
+                    🔔
+                </div>
+
+                <div class="notification-content">
+
+                    <div class="notification-top">
+
+                        <h3>Application Update</h3>
+
+                        {% if not notification.is_read %}
+
+                            <span class="status-badge new-badge">
+                                ● NEW
+                            </span>
+
+                        {% else %}
+
+                            <span class="status-badge read-badge">
+                                ✓ READ
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <p class="message">
+                        {{ notification.message }}
+                    </p>
+
+
+                    <p class="date">
+                        🕒 {{ notification.created_at }}
+                    </p>
+
+
+                    {% if not notification.is_read %}
+
+                        <form method="POST"
+                              action="{{ url_for('mark_notification_read', notification_id=notification.notification_id) }}">
+
+                            <button type="submit" class="read-btn">
+                                ✓ Mark as Read
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <span class="read-label">
+                            ✓ You have read this notification
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+
+        <!-- EMPTY NOTIFICATIONS -->
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                🔔
+            </div>
+
+            <h3>No Notifications Yet!</h3>
+
+            <p>
+                You're all caught up! Your employer updates and
+                application notifications will appear here.
+            </p>
+
+        </div>
+
+
+    {% endif %}
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+    © 2026 HireNova. All Rights Reserved.
+</div>
+
+
+</body>
+</html>

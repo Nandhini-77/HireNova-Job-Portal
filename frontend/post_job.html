@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Post a Job | HireNova</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #172554;
+    min-height: 100vh;
+
+    /* FULL PAGE BACKGROUND IMAGE */
+    background:
+        linear-gradient(
+            rgba(10, 25, 55, 0.55),
+            rgba(10, 25, 55, 0.55)
+        ),
+        url("{{ url_for('static', filename='images/background.jpg') }}");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 78px;
+    padding: 0 6%;
+    background: #101D3A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.brand-logo img {
+    width: 210px;
+    height: 62px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: white;
+    background: #2563EB;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #38BDF8;
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1450px;
+    margin: 35px auto 60px;
+}
+
+/* LARGE HEADING SECTION */
+
+.page-heading {
+    min-height: 340px;
+    padding: 38px 42px;
+    border-radius: 22px;
+
+    background: linear-gradient(
+        120deg,
+        #10254A,
+        #174B83,
+        #087EAA
+    );
+
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 35px;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    margin-bottom: 35px;
+    overflow: hidden;
+}
+
+.heading-content {
+    color: white;
+}
+
+.heading-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #BAE6FD;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+.heading-content h1 {
+    font-size: 39px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 17px;
+}
+
+.heading-content h1 span {
+    color: #38BDF8;
+}
+
+.heading-content p {
+    color: #DBEAFE;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 550px;
+}
+
+.heading-note {
+    margin-top: 23px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #BAE6FD;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* LARGE RIGHT IMAGE */
+
+.heading-image {
+    width: 100%;
+    height: 280px;
+    border-radius: 17px;
+    overflow: hidden;
+    border: 5px solid rgba(255,255,255,0.18);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.heading-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 0.85fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.card {
+    background: rgba(255,255,255,0.97);
+    border-radius: 17px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.card-heading {
+    margin-bottom: 25px;
+}
+
+.card-heading h2 {
+    font-size: 21px;
+    color: #101D3A;
+    margin-bottom: 8px;
+}
+
+.card-heading p {
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1E3155;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #172554;
+    background: #F8FAFC;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #2563EB;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+.form-group textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* DESCRIPTION TEMPLATES */
+
+.template-section {
+    margin: 8px 0 22px;
+}
+
+.template-title {
+    font-size: 12px;
+    color: #475569;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.template-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.template-btn {
+    border: 1px solid #BFDBFE;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border-radius: 7px;
+    padding: 9px 13px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.template-btn:hover {
+    background: #2563EB;
+    color: white;
+}
+
+/* CHARACTER COUNT */
+
+.character-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 7px;
+    font-size: 11px;
+    color: #64748B;
+}
+
+/* BUTTONS */
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 27px;
+}
+
+.publish-btn,
+.reset-btn {
+    padding: 14px 23px;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.publish-btn {
+    background: #2563EB;
+    color: white;
+    flex: 1;
+}
+
+.publish-btn:hover {
+    background: #1D4ED8;
+    transform: translateY(-2px);
+}
+
+.reset-btn {
+    background: #E2E8F0;
+    color: #334155;
+}
+
+.reset-btn:hover {
+    background: #CBD5E1;
+}
+
+/* RIGHT SIDE */
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* LIVE PREVIEW */
+
+.preview-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.preview-label {
+    color: #2563EB;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin-bottom: 17px;
+}
+
+.preview-card h3 {
+    font-size: 19px;
+    color: #101D3A;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.preview-company {
+    font-size: 13px;
+    color: #2563EB;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.preview-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.preview-details span {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.preview-description {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #64748B;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* JOB STRENGTH */
+
+.strength-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.strength-card h3,
+.tips-card h3 {
+    color: #101D3A;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.strength-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 11px;
+}
+
+.strength-header span {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+}
+
+#strengthScore {
+    color: #2563EB;
+    font-weight: 800;
+}
+
+.progress-track {
+    height: 9px;
+    background: #E2E8F0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#2563EB,#38BDF8);
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+.strength-message {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #64748B;
+    line-height: 1.6;
+}
+
+/* TIPS */
+
+.tips-card {
+    background: linear-gradient(135deg,#10254A,#174B83);
+    padding: 25px;
+    border-radius: 16px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.tips-card h3 {
+    color: white;
+}
+
+.tip-item {
+    display: flex;
+    gap: 11px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #DBEAFE;
+}
+
+.tip-icon {
+    color: #38BDF8;
+    font-weight: 800;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading {
+        grid-template-columns: 1fr;
+    }
+
+    .heading-image {
+        height: 300px;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .brand-logo img {
+        width: 150px;
+    }
+
+    .container {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .page-heading {
+        padding: 25px;
+    }
+
+    .heading-content h1 {
+        font-size: 29px;
+    }
+
+    .heading-image {
+        height: 210px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="{{ url_for('dashboard') }}" class="brand-logo">
+        <img
+            src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+            alt="HireNova Logo">
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</nav>
+
+
+<div class="container">
+
+    <!-- LARGE PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <div class="heading-content">
+
+            <div class="heading-label">
+                HIRENOVA EMPLOYER PORTAL
+            </div>
+
+            <h1>
+                Post a New <span>Job</span>
+            </h1>
+
+            <p>
+                Find the right talent for your organization.
+                Create an attractive job listing, reach qualified
+                candidates, and build your dream team with HireNova.
+            </p>
+
+            <div class="heading-note">
+                ✦ Connect with talented professionals and grow your team.
+            </div>
+
+        </div>
+
+
+        <div class="heading-image">
+
+            <img
+                src="{{ url_for('static', filename='images/post job.jpg') }}"
+                alt="HireNova Job Recruitment">
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="content-grid">
+
+        <!-- JOB FORM -->
+
+        <div class="card">
+
+            <div class="card-heading">
+                <h2>Job Information</h2>
+                <p>Enter the details below to publish your job opportunity.</p>
+            </div>
+
+
+            <form method="POST" action="{{ url_for('post_job') }}" id="jobForm">
+
+                <div class="form-group">
+
+                    <label for="job_title">Job Title *</label>
+
+                    <input
+                        type="text"
+                        id="job_title"
+                        name="job_title"
+                        placeholder="Example: Python Developer"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="company_name">Company Name *</label>
+
+                    <input
+                        type="text"
+                        id="company_name"
+                        name="company_name"
+                        placeholder="Enter your company name"
+                        required>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="location">Job Location *</label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="Example: Coimbatore"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="salary">Salary *</label>
+
+                        <input
+                            type="text"
+                            id="salary"
+                            name="salary"
+                            placeholder="Example: 25000"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESCRIPTION TEMPLATES -->
+
+                <div class="template-section">
+
+                    <div class="template-title">
+                        QUICK DESCRIPTION TEMPLATES
+                    </div>
+
+                    <div class="template-buttons">
+
+                        <button
+                            type="button"
+                            class="template-btn"
+                            onclick="useTemplate('developer')">
+                            Developer
+                        </button>
+
+                        <button
+                            type="button"
+                            class="template-btn"
+                            onclick="useTemplate('designer')">
+                            Designer
+                        </button>
+
+                        <button
+                            type="button"
+                            class="template-btn"
+                            onclick="useTemplate('internship')">
+                            Internship
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- JOB DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label for="job_description">Job Description *</label>
+
+                    <textarea
+                        id="job_description"
+                        name="job_description"
+                        placeholder="Describe the job role, responsibilities, qualifications, skills and benefits..."
+                        maxlength="3000"
+                        required></textarea>
+
+                    <div class="character-info">
+                        <span>Write a clear and attractive description.</span>
+                        <span id="charCount">0 / 3000</span>
+                    </div>
+
+                </div>
+
+
+                <!-- FORM BUTTONS -->
+
+                <div class="form-actions">
+
+                    <button type="reset" class="reset-btn">
+                        Reset Form
+                    </button>
+
+                    <button type="submit" class="publish-btn">
+                        Publish Job →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right-column">
+
+            <!-- LIVE PREVIEW -->
+
+            <div class="preview-card">
+
+                <div class="preview-label">
+                    LIVE JOB PREVIEW
+                </div>
+
+                <h3 id="previewTitle">
+                    Your Job Title
+                </h3>
+
+                <div class="preview-company" id="previewCompany">
+                    Your Company Name
+                </div>
+
+                <div class="preview-details">
+
+                    <span id="previewLocation">
+                        📍 Location
+                    </span>
+
+                    <span id="previewSalary">
+                        💰 Salary
+                    </span>
+
+                </div>
+
+                <p class="preview-description" id="previewDescription">
+                    Your job description will appear here as you type.
+                </p>
+
+            </div>
+
+
+            <!-- JOB STRENGTH -->
+
+            <div class="strength-card">
+
+                <h3>Job Post Strength</h3>
+
+                <div class="strength-header">
+
+                    <span>Profile Quality</span>
+
+                    <span id="strengthScore">0%</span>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill" id="strengthBar"></div>
+
+                </div>
+
+                <p class="strength-message" id="strengthMessage">
+                    Start filling in the job details to improve your job post strength.
+                </p>
+
+            </div>
+
+
+            <!-- HIRING TIPS -->
+
+            <div class="tips-card">
+
+                <h3>Tips for Better Hiring</h3>
+
+                <div class="tip-item">
+                    <span class="tip-icon">✓</span>
+                    <span>Use a clear and specific job title.</span>
+                </div>
+
+                <div class="tip-item">
+                    <span class="tip-icon">✓</span>
+                    <span>Mention the important skills and qualifications required.</span>
+                </div>
+
+                <div class="tip-item">
+                    <span class="tip-icon">✓</span>
+                    <span>Clearly explain the responsibilities of the position.</span>
+                </div>
+
+                <div class="tip-item">
+                    <span class="tip-icon">✓</span>
+                    <span>Provide accurate salary and location information.</span>
+                </div>
+
+                <div class="tip-item">
+                    <span class="tip-icon">✓</span>
+                    <span>Keep your job description professional and easy to understand.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* GET FORM ELEMENTS */
+
+const jobTitle = document.getElementById("job_title");
+const companyName = document.getElementById("company_name");
+const locationInput = document.getElementById("location");
+const salaryInput = document.getElementById("salary");
+const jobDescription = document.getElementById("job_description");
+
+
+/* LIVE PREVIEW */
+
+function updatePreview() {
+
+    document.getElementById("previewTitle").textContent =
+        jobTitle.value.trim() || "Your Job Title";
+
+    document.getElementById("previewCompany").textContent =
+        companyName.value.trim() || "Your Company Name";
+
+    document.getElementById("previewLocation").textContent =
+        "📍 " + (locationInput.value.trim() || "Location");
+
+    document.getElementById("previewSalary").textContent =
+        "💰 " + (salaryInput.value.trim() || "Salary");
+
+    document.getElementById("previewDescription").textContent =
+        jobDescription.value.trim() ||
+        "Your job description will appear here as you type.";
+
+}
+
+
+/* CHARACTER COUNTER */
+
+function updateCharacterCount() {
+
+    document.getElementById("charCount").textContent =
+        jobDescription.value.length + " / 3000";
+
+}
+
+
+/* JOB POST STRENGTH */
+
+function calculateStrength() {
+
+    let score = 0;
+
+    if (jobTitle.value.trim().length > 0) {
+        score += 20;
+    }
+
+    if (companyName.value.trim().length > 0) {
+        score += 20;
+    }
+
+    if (locationInput.value.trim().length > 0) {
+        score += 15;
+    }
+
+    if (salaryInput.value.trim().length > 0) {
+        score += 15;
+    }
+
+    if (jobDescription.value.trim().length >= 50) {
+        score += 30;
+    }
+
+    document.getElementById("strengthScore").textContent =
+        score + "%";
+
+    document.getElementById("strengthBar").style.width =
+        score + "%";
+
+    let message = "";
+
+    if (score === 0) {
+        message = "Start filling in the job details to improve your job post strength.";
+    }
+    else if (score < 50) {
+        message = "Good start! Add more information to improve your job listing.";
+    }
+    else if (score < 80) {
+        message = "Almost there! Complete the remaining details.";
+    }
+    else {
+        message = "Excellent! Your job post has strong information for candidates.";
+    }
+
+    document.getElementById("strengthMessage").textContent = message;
+
+}
+
+
+/* DESCRIPTION TEMPLATES */
+
+function useTemplate(type) {
+
+    if (type === "developer") {
+
+        jobDescription.value =
+`We are looking for a talented Software Developer to join our team.
+
+Responsibilities:
+• Develop and maintain software applications.
+• Write clean and efficient code.
+• Identify and fix technical issues.
+• Work with team members to develop solutions.
+
+Requirements:
+• Knowledge of programming languages.
+• Understanding of software development.
+• Problem-solving and communication skills.
+
+Interested candidates can apply through HireNova.`;
+
+    }
+
+    else if (type === "designer") {
+
+        jobDescription.value =
+`We are looking for a creative UI/UX Designer to join our team.
+
+Responsibilities:
+• Design attractive user interfaces.
+• Create wireframes and prototypes.
+• Improve user experience.
+• Collaborate with developers and team members.
+
+Requirements:
+• Knowledge of UI/UX design principles.
+• Creativity and attention to detail.
+• Understanding of design tools.
+
+Interested candidates can apply through HireNova.`;
+
+    }
+
+    else if (type === "internship") {
+
+        jobDescription.value =
+`We are inviting applications for an exciting internship opportunity.
+
+Responsibilities:
+• Assist with ongoing projects.
+• Learn and work with experienced professionals.
+• Complete assigned tasks.
+• Participate in team discussions.
+
+Requirements:
+• Basic technical knowledge.
+• Willingness to learn.
+• Good communication skills.
+• Ability to work in a team.
+
+Freshers and students are welcome to apply through HireNova.`;
+
+    }
+
+    updatePreview();
+    updateCharacterCount();
+    calculateStrength();
+
+}
+
+
+/* INPUT EVENT LISTENERS */
+
+[
+    jobTitle,
+    companyName,
+    locationInput,
+    salaryInput,
+    jobDescription
+].forEach(function(input) {
+
+    input.addEventListener("input", function() {
+
+        updatePreview();
+        updateCharacterCount();
+        calculateStrength();
+
+    });
+
+});
+
+
+/* RESET FORM */
+
+document.getElementById("jobForm").addEventListener("reset", function() {
+
+    setTimeout(function() {
+
+        updatePreview();
+        updateCharacterCount();
+        calculateStrength();
+
+    }, 0);
+
+});
+
+
+/* INITIAL DISPLAY */
+
+updatePreview();
+updateCharacterCount();
+calculateStrength();
+
+</script>
+
+</body>
+</html>

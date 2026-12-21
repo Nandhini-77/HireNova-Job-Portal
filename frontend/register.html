@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | HireNova</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(10, 25, 48, 0.82),
+                    rgba(20, 65, 115, 0.68),
+                    rgba(8, 30, 58, 0.85)
+                ),
+                url("/static/images/register%20image.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 470px;
+            background: #E2E8F0;
+            padding: 35px 40px;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.30);
+            border-top: 5px solid #06B6D4;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .logo img {
+            width: 165px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .register-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .register-heading h2 {
+            color: #101D35;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .register-heading p {
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        /* Email Already Registered Alert */
+
+        .error-message {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #FFF1F2;
+            border: 1px solid #FDA4AF;
+            border-left: 4px solid #E11D48;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .error-icon {
+            font-size: 23px;
+            color: #E11D48;
+        }
+
+        .error-message strong {
+            display: block;
+            color: #BE123C;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .error-message p {
+            color: #881337;
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #26364D;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #CBD5E1;
+            border-radius: 7px;
+            background: #FFFFFF;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        /* Show / Hide Password */
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .password-wrapper span {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #2563EB;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.3s;
+        }
+
+        .password-wrapper span:hover {
+            color: #06B6D4;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #2563EB, #06B6D4);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(37, 99, 235, 0.25);
+        }
+
+        .login-text {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #64748B;
+        }
+
+        .login-text a {
+            color: #2563EB;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-text a:hover {
+            color: #06B6D4;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 11px;
+            color: #718096;
+        }
+
+        @media (max-width: 500px) {
+            .register-container {
+                padding: 28px 22px;
+            }
+
+            .logo img {
+                width: 145px;
+            }
+
+            .register-heading h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <div class="logo">
+            <img src="/static/images/hirenova_logo.png"
+                 alt="HireNova Logo">
+        </div>
+
+        <div class="register-heading">
+            <h2>Create Your Account</h2>
+            <p>Join HireNova and discover new opportunities.</p>
+        </div>
+
+        {% if error %}
+        <div class="error-message">
+            <span class="error-icon">⚠</span>
+            <div>
+                <strong>Email Already Registered!</strong>
+                <p>{{ error }}</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <form action="/register" method="POST">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text"
+                       name="full_name"
+                       placeholder="Enter your full name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email"
+                       name="email"
+                       placeholder="Enter your email address"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel"
+                       name="phone"
+                       placeholder="Enter your phone number">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+
+                <div class="password-wrapper">
+                    <input type="password"
+                           name="password"
+                           id="password"
+                           placeholder="Create a password"
+                           required>
+
+                    <span onclick="togglePassword('password', this)">
+                        Show
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+
+                <div class="password-wrapper">
+                    <input type="password"
+                           name="confirm_password"
+                           id="confirm_password"
+                           placeholder="Confirm your password"
+                           required>
+
+                    <span onclick="togglePassword('confirm_password', this)">
+                        Show
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Account Type</label>
+
+                <select name="user_type" required>
+                    <option value="">Select Account Type</option>
+                    <option value="job_seeker">Job Seeker</option>
+                    <option value="employer">Employer</option>
+                </select>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create Account →
+            </button>
+
+        </form>
+
+        <p class="login-text">
+            Already have an account?
+            <a href="/login">Sign In</a>
+        </p>
+
+        <div class="footer">
+            © 2026 HireNova. All rights reserved.
+        </div>
+
+    </div>
+
+    <script>
+        function togglePassword(inputId, button) {
+
+            const passwordInput = document.getElementById(inputId);
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                button.textContent = "Hide";
+            } else {
+                passwordInput.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>

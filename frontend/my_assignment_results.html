@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Assignment Results | HireNova</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #101D3A;
+            min-height: 100vh;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(9, 24, 55, 0.91),
+                    rgba(21, 64, 115, 0.84),
+                    rgba(8, 105, 130, 0.78)
+                ),
+                url("{{ url_for('static', filename='images/background.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            min-height: 85px;
+            background: #101D3A;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 6%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .logo img {
+            width: 160px;
+            height: 58px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .back-dashboard {
+            display: inline-block;
+            background: #2563EB;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-dashboard:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* HERO */
+
+        .hero {
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(16, 29, 58, 0.97),
+                    rgba(29, 78, 140, 0.91),
+                    rgba(6, 148, 180, 0.82)
+                );
+            padding: 40px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.16);
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #D7E7FA;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .hero-icon {
+            position: absolute;
+            right: 60px;
+            top: 20px;
+            font-size: 95px;
+            opacity: 0.22;
+        }
+
+        /* NAVIGATION BUTTONS */
+
+        .top-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #2563EB, #0891B2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            background: linear-gradient(135deg, #1D4ED8, #0E7490);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 16px rgba(37,99,235,0.25);
+        }
+
+        .secondary-btn {
+            background: #101D3A;
+        }
+
+        .secondary-btn:hover {
+            background: #1E3A5F;
+        }
+
+        /* SECTION TITLE */
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-title h2 {
+            font-size: 23px;
+            color: #FFFFFF;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+
+        .result-label {
+            background: #E0ECFF;
+            color: #1D4ED8;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* RESULT CARD */
+
+        .result-card {
+            background: rgba(255,255,255,0.97);
+            padding: 28px;
+            margin-bottom: 24px;
+            border-radius: 16px;
+            border: 1px solid #E5ECF5;
+            box-shadow: 0 8px 25px rgba(16,29,58,0.13);
+            transition: 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 32px rgba(37,99,235,0.20);
+            border-color: #38BDF8;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .title-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .assignment-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #DBEAFE, #CFFAFE);
+            border-radius: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            transition: 0.3s;
+        }
+
+        .result-card:hover .assignment-icon {
+            transform: rotate(-5deg) scale(1.08);
+        }
+
+        .result-card h2 {
+            font-size: 20px;
+            color: #101D3A;
+        }
+
+        .small-label {
+            font-size: 12px;
+            color: #94A3B8;
+            margin-top: 5px;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: #FFF3CD;
+            color: #9A6700;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .evaluated {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+
+        /* DETAILS GRID */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .detail-box {
+            background: #F8FAFD;
+            border: 1px solid #E8EEF7;
+            border-radius: 10px;
+            padding: 16px;
+            transition: 0.3s;
+        }
+
+        .detail-box:hover {
+            background: #EFF6FF;
+            border-color: #BFDBFE;
+        }
+
+        .detail-box span {
+            display: block;
+            font-size: 12px;
+            color: #64748B;
+            margin-bottom: 8px;
+        }
+
+        .detail-box strong {
+            font-size: 14px;
+            color: #263B5C;
+            overflow-wrap: anywhere;
+        }
+
+        /* ANSWER */
+
+        .answer-section {
+            margin-bottom: 22px;
+        }
+
+        .answer-section h3,
+        .feedback-section h3 {
+            font-size: 15px;
+            margin-bottom: 11px;
+            color: #263B5C;
+        }
+
+        .answer-box {
+            background: #F8FAFD;
+            border-left: 4px solid #2563EB;
+            padding: 17px;
+            border-radius: 8px;
+            color: #52647F;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+            white-space: pre-line;
+        }
+
+        /* MARKS */
+
+        .marks-box {
+            background: linear-gradient(120deg, #EAF2FF, #CFFAFE);
+            padding: 22px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+            border: 1px solid #BFDBFE;
+        }
+
+        .marks-box p {
+            font-size: 14px;
+            color: #52647F;
+        }
+
+        .marks {
+            font-size: 27px;
+            font-weight: 800;
+            color: #2563EB;
+        }
+
+        .marks small {
+            font-size: 13px;
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        /* FEEDBACK */
+
+        .feedback-box {
+            background: #F8FAFD;
+            border: 1px solid #E5ECF5;
+            padding: 17px;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #52647F;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+            white-space: pre-line;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            background: rgba(255,255,255,0.97);
+            padding: 65px 25px;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(16,29,58,0.13);
+        }
+
+        .empty-icon {
+            font-size: 60px;
+            margin-bottom: 18px;
+        }
+
+        .empty h2 {
+            color: #101D3A;
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #E0F2FE;
+            font-size: 13px;
+            margin-top: 35px;
+            background: rgba(16,29,58,0.75);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 750px) {
+
+            .navbar {
+                flex-direction: row;
+                gap: 15px;
+            }
+
+            .hero-icon {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .marks-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+        @media(max-width: 450px) {
+
+            .container {
+                padding: 12px;
+            }
+
+            .hero {
+                padding: 28px 22px;
+            }
+
+            .result-card {
+                padding: 20px;
+            }
+
+            .back-dashboard {
+                font-size: 12px;
+                padding: 10px 13px;
+            }
+
+            .logo img {
+                width: 130px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
+                 alt="HireNova Logo">
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <h1>My Assignment Results</h1>
+
+            <p>
+                Track your assignment submissions, check your evaluation
+                results and review valuable feedback from employers.
+                Keep improving your skills and move forward in your career.
+            </p>
+
+            <div class="hero-icon">🏆</div>
+
+        </section>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="top-actions">
+
+            <a href="{{ url_for('view_assignments') }}" class="action-btn">
+                + View Assignments
+            </a>
+
+        </div>
+
+        <!-- RESULTS -->
+
+        <div class="section-title">
+
+            <h2>Your Submission History</h2>
+
+            <span class="result-label">
+                📊 PERFORMANCE TRACKER
+            </span>
+
+        </div>
+
+        {% if results %}
+
+            {% for result in results %}
+
+                <div class="result-card">
+
+                    <!-- CARD HEADER -->
+
+                    <div class="card-header">
+
+                        <div class="title-area">
+
+                            <div class="assignment-icon">
+                                📑
+                            </div>
+
+                            <div>
+
+                                <h2>{{ result.assignment_title }}</h2>
+
+                                <p class="small-label">
+                                    Assignment Submission
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        {% if result.status == 'Evaluated' %}
+
+                            <span class="status evaluated">
+                                ✓ Evaluated
+                            </span>
+
+                        {% else %}
+
+                            <span class="status">
+                                ⏳ {{ result.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- DETAILS -->
+
+                    <div class="details-grid">
+
+                        <div class="detail-box">
+
+                            <span>📅 Submitted At</span>
+
+                            <strong>{{ result.submitted_at }}</strong>
+
+                        </div>
+
+                        <div class="detail-box">
+
+                            <span>📌 Current Status</span>
+
+                            <strong>{{ result.status }}</strong>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ANSWER -->
+
+                    <div class="answer-section">
+
+                        <h3>📝 Your Submitted Answer</h3>
+
+                        <div class="answer-box">
+                            {{ result.answer }}
+                        </div>
+
+                    </div>
+
+                    <!-- MARKS -->
+
+                    <div class="marks-box">
+
+                        <p>🏆 Your Evaluation Score</p>
+
+                        <div class="marks">
+
+                            {% if result.marks is not none %}
+
+                                {{ result.marks }} <small>/ 100</small>
+
+                            {% else %}
+
+                                <small>Not evaluated yet</small>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- FEEDBACK -->
+
+                    <div class="feedback-section">
+
+                        <h3>💬 Employer Feedback</h3>
+
+                        <div class="feedback-box">
+
+                            {% if result.feedback %}
+
+                                {{ result.feedback }}
+
+                            {% else %}
+
+                                Feedback has not been provided yet.
+                                Please check again later.
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty">
+
+                <div class="empty-icon">📂</div>
+
+                <h2>No Assignment Results Yet</h2>
+
+                <p>
+                    You haven't submitted any assignments yet.
+                    Explore available company assignments and showcase
+                    your skills to potential employers.
+                </p>
+
+                <a href="{{ url_for('view_assignments') }}"
+                   class="action-btn"
+                   style="margin-top:22px;">
+
+                    Explore Assignments →
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        © 2026 HireNova. All Rights Reserved.
+
+    </footer>
+
+</body>
+
+</html>

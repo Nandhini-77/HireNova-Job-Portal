@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Management | HireNova</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(9, 24, 55, 0.88),
+                    rgba(21, 64, 115, 0.82),
+                    rgba(8, 105, 130, 0.75)
+                ),
+                url("{{ url_for('static', filename='images/background.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #172554;
+        }
+
+        .navbar {
+            background: #101D3A;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .logo span {
+            color: #38BDF8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #E2E8F0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #38BDF8;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #101D3A, #1D4ED8);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #DBEAFE;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .form-card, .interview-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #DCE4F0;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            background: #FAFCFF;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            margin-top: 22px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 9px;
+            background: #2563EB;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .submit-btn:hover {
+            background: #1D4ED8;
+        }
+
+        .interview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .interview-card {
+            margin-bottom: 0;
+            border-top: 4px solid #2563EB;
+        }
+
+        .candidate-name {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .job-name {
+            font-size: 13px;
+            color: #64748B;
+            margin-bottom: 18px;
+        }
+
+        .detail {
+            font-size: 13px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong {
+            color: #334155;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            margin: 5px 0 15px;
+        }
+
+        .Scheduled {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        .Completed {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+
+        .Cancelled {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        .status-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .status-form select {
+            flex: 1;
+        }
+
+        .update-btn {
+            border: none;
+            background: #101D3A;
+            color: white;
+            padding: 0 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .update-btn:hover {
+            background: #2563EB;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 13px;
+            color: #64748B;
+            font-size: 14px;
+            grid-column: 1 / -1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #E0F2FE;
+            font-size: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .form-grid, .interview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .navbar {
+                padding: 18px 20px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .status-form {
+                flex-direction: column;
+            }
+
+            .update-btn {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Hire<span>Nova</span></div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+        <a href="{{ url_for('employer_applications') }}">← Back to Application</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="welcome">
+        <h1>Interview Management</h1>
+        <p>
+            Schedule candidate interviews, manage interview details,
+            and track the progress of your recruitment process.
+        </p>
+    </section>
+
+    <h2 class="section-title">📅 Schedule a New Interview</h2>
+
+    <div class="form-card">
+
+        <form method="POST" action="{{ url_for('interview_management') }}">
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Select Candidate & Job Application</label>
+
+                    <select name="application_id" required>
+                        <option value="">Choose an application</option>
+
+                        {% for application in applications %}
+                        <option value="{{ application.application_id }}">
+                            {{ application.full_name }} -
+                            {{ application.job_title }} -
+                            {{ application.company_name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Interview Date & Time</label>
+                    <input type="datetime-local"
+                           name="interview_date"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Interview Mode</label>
+
+                    <select name="interview_mode" required>
+                        <option value="Online">Online</option>
+                        <option value="In Person">In Person</option>
+                        <option value="Phone">Phone</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Meeting Link (For Online Interview)</label>
+                    <input type="url"
+                           name="meeting_link"
+                           placeholder="https://meet.google.com/...">
+                </div>
+
+                <div class="form-group">
+                    <label>Interview Location</label>
+                    <input type="text"
+                           name="location"
+                           placeholder="Enter office location">
+                </div>
+
+                <div class="form-group full">
+                    <label>Interview Notes / Instructions</label>
+                    <textarea name="notes"
+                              placeholder="Enter interview instructions or additional details..."></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                + Schedule Interview
+            </button>
+
+        </form>
+
+    </div>
+
+    <h2 class="section-title">👥 Scheduled Interviews</h2>
+
+    <div class="interview-grid">
+
+        {% for interview in interviews %}
+
+        <div class="interview-card">
+
+            <div class="candidate-name">
+                {{ interview.full_name }}
+            </div>
+
+            <div class="job-name">
+                {{ interview.job_title }} | {{ interview.company_name }}
+            </div>
+
+            <span class="status {{ interview.status }}">
+                {{ interview.status }}
+            </span>
+
+            <div class="detail">
+                <strong>📧 Email:</strong>
+                {{ interview.email }}
+            </div>
+
+            <div class="detail">
+                <strong>📅 Interview Date:</strong>
+                {{ interview.interview_date.strftime('%d %b %Y, %I:%M %p') }}
+            </div>
+
+            <div class="detail">
+                <strong>💻 Mode:</strong>
+                {{ interview.interview_mode }}
+            </div>
+
+            {% if interview.meeting_link %}
+            <div class="detail">
+                <strong>🔗 Meeting Link:</strong>
+                <a href="{{ interview.meeting_link }}" target="_blank">
+                    Join Meeting
+                </a>
+            </div>
+            {% endif %}
+
+            {% if interview.location %}
+            <div class="detail">
+                <strong>📍 Location:</strong>
+                {{ interview.location }}
+            </div>
+            {% endif %}
+
+            {% if interview.notes %}
+            <div class="detail">
+                <strong>📝 Notes:</strong>
+                {{ interview.notes }}
+            </div>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('update_interview', interview_id=interview.interview_id) }}"
+                  class="status-form">
+
+                <select name="status" required>
+                    <option value="Scheduled"
+                        {% if interview.status == 'Scheduled' %}selected{% endif %}>
+                        Scheduled
+                    </option>
+
+                    <option value="Completed"
+                        {% if interview.status == 'Completed' %}selected{% endif %}>
+                        Completed
+                    </option>
+
+                    <option value="Cancelled"
+                        {% if interview.status == 'Cancelled' %}selected{% endif %}>
+                        Cancelled
+                    </option>
+                </select>
+
+                <button type="submit" class="update-btn">
+                    Update
+                </button>
+
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            <h3>No Interviews Scheduled Yet</h3>
+            <p style="margin-top:10px;">
+                Schedule your first candidate interview using the form above.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    © 2026 HireNova | Smart Recruitment Management Platform
+</footer>
+
+</body>
+</html>
