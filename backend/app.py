@@ -28,13 +28,19 @@ if not app.secret_key:
 
 oauth = OAuth(app)
 
-google = oauth.register(
-    name="google",
-    client_id=os.environ.get("GOOGLE_CLIENT_ID"),
-    client_secret=os.environ.get("GOOGLE_CLIENT_SECRET"),
-    server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
-    client_kwargs={"scope": "openid email profile"},
-)
+GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID")
+GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET")
+
+google = None
+
+if GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET:
+    google = oauth.register(
+        name="google",
+        client_id=GOOGLE_CLIENT_ID,
+        client_secret=GOOGLE_CLIENT_SECRET,
+        server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
+        client_kwargs={"scope": "openid email profile"},
+    )
 
 # Resume Upload Configuration
 
@@ -2513,6 +2519,9 @@ def mark_all_notifications_read():
 # Google Login
 @app.route("/google-login")
 def google_login():
+    if google is None:
+        return "Google Login is currently unavailable. Please use email and password login.", 503
+
     return google.authorize_redirect(
         url_for("google_callback", _external=True)
     )
@@ -2522,26 +2531,58 @@ def google_login():
 @app.route("/google-callback")
 def google_callback():
 
+    if google is None:
+        return "Google Login is currently unavailable. Please use email and password login.", 503
+
+    connection = None
+    cursor = None
+
     try:
+        # Get Google authentication token
         token = google.authorize_access_token()
-        userinfo = token.get("userinfo") or google.userinfo()
 
-        if not userinfo:
-            return "Unable to get Google account details.", 400
+        # Get Google user information
+        user_info = google.get("userinfo").json()
 
-        email = userinfo.get("email")
+        email = user_info.get("email")
+        full_name = user_info.get("name") or "Google User"
 
-        if not email or not userinfo.get("email_verified"):
-            return "Google email could not be verified.", 400
+        if not email:
+            return "Google account email was not provided.", 400
 
-        full_name = userinfo.get("name") or email.split("@")[0]
+        if not user_info.get("email_verified"):
+            return "Please use a verified Google email address.", 400
 
-        connection = None
-        cursor = None
+        # Connect to database
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
 
-        try:
-            connection = get_db_connection()
-            cursor = connection.cursor(dictionary=True)
+        cursor.execute(
+            "SELECT * FROM users WHERE email = %s",
+            (email,)
+        )
+
+        user = cursor.fetchone()
+
+        # Create account if user does not exist
+        if not user:
+            password_hash = generate_password_hash(
+                secrets.token_urlsafe(32)
+            )
+
+            cursor.execute("""
+                INSERT INTO users
+                (full_name, email, phone, password_hash, user_type)
+                VALUES (%s, %s, %s, %s, %s)
+            """, (
+                full_name,
+                email,
+                None,
+                password_hash,
+                "job_seeker"
+            ))
+
+            connection.commit()
 
             cursor.execute(
                 "SELECT * FROM users WHERE email = %s",
@@ -2550,48 +2591,24 @@ def google_callback():
 
             user = cursor.fetchone()
 
-            if not user:
-                password_hash = generate_password_hash(
-                    secrets.token_urlsafe(32)
-                )
+        # Save user session
+        session["user_id"] = user["user_id"]
+        session["full_name"] = user["full_name"]
+        session["user_type"] = user["user_type"]
 
-                cursor.execute("""
-                    INSERT INTO users
-                    (full_name, email, phone, password_hash, user_type)
-                    VALUES (%s, %s, %s, %s, %s)
-                """, (
-                    full_name,
-                    email,
-                    None,
-                    password_hash,
-                    "job_seeker"
-                ))
-
-                connection.commit()
-
-                cursor.execute(
-                    "SELECT * FROM users WHERE email = %s",
-                    (email,)
-                )
-
-                user = cursor.fetchone()
-
-            session["user_id"] = user["user_id"]
-            session["full_name"] = user["full_name"]
-            session["user_type"] = user["user_type"]
-
-            return redirect(url_for("dashboard"))
-
-        finally:
-            if cursor:
-                cursor.close()
-
-            if connection and connection.is_connected():
-                connection.close()
+        return redirect(url_for("dashboard"))
 
     except Exception as error:
         print("Google login error:", error)
-        return "Google login failed. Please try again."
+        return "Google login failed. Please try again.", 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
 
 # Interview Preparation
 @app.route("/interview-preparation")
@@ -2604,6 +2621,7 @@ def interview_preparation():
         return "Access denied!"
 
     return render_template("interview_preparation.html")
+
 
 
 # Skill Development
