@@ -7,7 +7,10 @@ import os
 import secrets
 from dotenv import load_dotenv
 from authlib.integrations.flask_client import OAuth
-from db import get_db_connection
+if __package__:
+    from .db import get_db_connection
+else:
+    from db import get_db_connection
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
