@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -85,8 +86,6 @@ body {
     gap: 25px;
 }
 
-/* SIDEBAR */
-
 .sidebar {
     background: white;
     padding: 22px;
@@ -165,7 +164,7 @@ body {
     accent-color: var(--blue);
 }
 
-/* CAREER GROWTH HUB */
+/* CAREER TOOLKIT */
 
 .career-toolkit {
     background: linear-gradient(160deg, #F5F8FF, #EAF2FF);
@@ -818,7 +817,7 @@ body {
     font-size: 11px;
 }
 
-/* SMART JOB MATCH CARD */
+/* SMART MATCH CARD */
 
 .match-card {
     background: #F5F9FF;
@@ -946,6 +945,57 @@ body {
     margin-top: 12px;
 }
 
+/* ADZUNA */
+
+.external-jobs-section {
+    margin-top: 35px;
+}
+
+.external-job-label {
+    background: #E0F2FE;
+    color: #0369A1;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.external-apply-button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    background: var(--blue);
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.external-apply-button:hover {
+    background: var(--blue-dark);
+}
+
+.adzuna-attribution {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 116px;
+    min-height: 23px;
+    margin-top: 20px;
+    padding: 5px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: #2563EB;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
 /* EMPTY MESSAGE */
 
 .empty-message {
@@ -972,7 +1022,7 @@ body {
     line-height: 1.7;
 }
 
-/* APPLICATION POPUP */
+/* POPUP */
 
 .application-overlay {
     position: fixed;
@@ -1007,7 +1057,6 @@ body {
         opacity: 0;
         transform: translateY(20px) scale(0.96);
     }
-
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -1074,17 +1123,21 @@ body {
     gap: 11px;
 }
 
-.popup-primary {
+.popup-primary,
+.popup-secondary {
     display: block;
     width: 100%;
-    background: var(--blue);
-    color: white;
     text-decoration: none;
     padding: 14px;
     border-radius: 9px;
     font-size: 13px;
     font-weight: bold;
     transition: 0.3s;
+}
+
+.popup-primary {
+    background: var(--blue);
+    color: white;
 }
 
 .popup-primary:hover {
@@ -1092,16 +1145,8 @@ body {
 }
 
 .popup-secondary {
-    display: block;
-    width: 100%;
     background: #EDF3FC;
     color: var(--navy);
-    text-decoration: none;
-    padding: 14px;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: bold;
-    transition: 0.3s;
 }
 
 .popup-secondary:hover {
@@ -1210,14 +1255,10 @@ body {
 
 <body>
 
-<!-- APPLICATION STATUS POPUP -->
-
 {% set application_status = request.args.get('application_status') %}
 
 {% if application_status in ['success', 'already_applied', 'error'] %}
-
 <div class="application-overlay show" id="applicationPopup">
-
     <div class="application-popup">
 
         <button type="button"
@@ -1228,44 +1269,33 @@ body {
         </button>
 
         {% if application_status == 'success' %}
-
-        <div class="popup-icon success">✓</div>
-
-        <h2>Application Submitted!</h2>
-
-        <p>
-            Your application has been submitted successfully.
-            You can now track your application status from
-            your My Applications page.
-        </p>
+            <div class="popup-icon success">✓</div>
+            <h2>Application Submitted!</h2>
+            <p>
+                Your application has been submitted successfully.
+                You can now track your application status from
+                your My Applications page.
+            </p>
 
         {% elif application_status == 'already_applied' %}
-
-        <div class="popup-icon warning">!</div>
-
-        <h2>Already Applied</h2>
-
-        <p>
-            You have already applied for this job.
-            You can check your existing application status
-            from your My Applications page.
-        </p>
+            <div class="popup-icon warning">!</div>
+            <h2>Already Applied</h2>
+            <p>
+                You have already applied for this job.
+                You can check your existing application status
+                from your My Applications page.
+            </p>
 
         {% else %}
-
-        <div class="popup-icon error">!</div>
-
-        <h2>Application Failed</h2>
-
-        <p>
-            We are unable to submit your application right now.
-            Please try again later.
-        </p>
-
+            <div class="popup-icon error">!</div>
+            <h2>Application Failed</h2>
+            <p>
+                We are unable to submit your application right now.
+                Please try again later.
+            </p>
         {% endif %}
 
         <div class="popup-actions">
-
             <a href="{{ url_for('my_applications') }}"
                class="popup-primary">
                 View My Applications
@@ -1275,19 +1305,15 @@ body {
                class="popup-secondary">
                 Back to Find Jobs
             </a>
-
         </div>
 
     </div>
-
 </div>
-
 {% endif %}
 
 <!-- NAVBAR -->
 
 <header class="navbar">
-
     <a href="/" class="logo">
         <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
              alt="HireNova Logo">
@@ -1296,26 +1322,22 @@ body {
     <a href="{{ url_for('dashboard') }}" class="back-dashboard">
         ← Back to Dashboard
     </a>
-
 </header>
 
 <div class="page-container">
 
-    <!-- LEFT SIDEBAR -->
+    <!-- SIDEBAR -->
 
     <aside class="sidebar">
 
         <div class="sidebar-promo">
             <div class="promo-icon">🚀</div>
-
             <h3>Your Career. Your Future.</h3>
-
             <p>
                 Discover exciting career opportunities
                 and take the next step towards success
                 with HireNova.
             </p>
-
             <a href="#job-search" class="promo-button">
                 Explore Jobs →
             </a>
@@ -1324,7 +1346,6 @@ body {
         <h3 class="sidebar-title">Explore Careers</h3>
 
         <div class="filter-group">
-
             <h4>Popular Categories</h4>
 
             <label class="filter-option">
@@ -1351,19 +1372,15 @@ body {
                 <input type="checkbox" class="category-filter" value="Data">
                 Data Science
             </label>
-
         </div>
 
         <div class="filter-group">
-
             <h4>Career Tip</h4>
-
             <p style="font-size:12px;line-height:1.8;color:#718096;">
                 Keep your profile updated and highlight
                 your technical skills to improve your
                 career opportunities.
             </p>
-
         </div>
 
         <!-- CAREER GROWTH HUB -->
@@ -1383,12 +1400,10 @@ body {
             <div class="toolkit-feature">
                 <a href="/my-profile">
                     <div class="toolkit-feature-icon">👤</div>
-
                     <div class="toolkit-feature-text">
                         <strong>Profile Improvement</strong>
                         <small>Update your skills and experience.</small>
                     </div>
-
                     <span class="toolkit-arrow">›</span>
                 </a>
             </div>
@@ -1396,12 +1411,10 @@ body {
             <div class="toolkit-feature">
                 <a href="/my-profile">
                     <div class="toolkit-feature-icon">📄</div>
-
                     <div class="toolkit-feature-text">
                         <strong>Resume Mastery</strong>
                         <small>Highlight your skills and projects.</small>
                     </div>
-
                     <span class="toolkit-arrow">›</span>
                 </a>
             </div>
@@ -1409,18 +1422,15 @@ body {
             <div class="toolkit-feature">
                 <a href="/my-applications">
                     <div class="toolkit-feature-icon">📊</div>
-
                     <div class="toolkit-feature-text">
                         <strong>Application Tracker</strong>
                         <small>Monitor your application status.</small>
                     </div>
-
                     <span class="toolkit-arrow">›</span>
                 </a>
             </div>
 
             <details class="toolkit-interview">
-
                 <summary>
                     <span>🎯</span>
                     Interview Preparation
@@ -1435,14 +1445,11 @@ body {
                         <li>Prepare questions for the interviewer.</li>
                     </ul>
                 </div>
-
             </details>
 
             <div class="toolkit-quote">
                 <span>✦</span>
-
                 <strong>Your Next Opportunity Starts Today</strong>
-
                 <p>
                     Keep improving your skills, stay consistent
                     and take one step closer to your dream career.
@@ -1466,7 +1473,6 @@ body {
         <section class="hero">
 
             <div class="hero-content">
-
                 <span class="hero-label">
                     ✨ YOUR NEXT CAREER CHAPTER STARTS HERE
                 </span>
@@ -1485,7 +1491,6 @@ body {
                 <a href="#job-search" class="hero-button">
                     Explore Opportunities →
                 </a>
-
             </div>
 
             <div class="hero-image">
@@ -1526,58 +1531,29 @@ body {
 
             <div class="company-list">
 
-                <div class="company-item" data-company="Google">
-                    <img src="https://www.google.com/s2/favicons?domain=google.com&sz=128" alt="Google logo">
-                    <span>Google</span>
+                {% for company in [
+                    ('Google','google.com'),
+                    ('Microsoft','microsoft.com'),
+                    ('Amazon','amazon.com'),
+                    ('Infosys','infosys.com'),
+                    ('TCS','tcs.com'),
+                    ('Wipro','wipro.com'),
+                    ('IBM','ibm.com'),
+                    ('Accenture','accenture.com'),
+                    ('Zoho','zoho.com'),
+                    ('Cognizant','cognizant.com')
+                ] %}
+
+                <div class="company-item" data-company="{{ company[0] }}">
+                    <img
+                        src="https://www.google.com/s2/favicons?domain={{ company[1] }}&sz=128"
+                        alt="{{ company[0] }} logo">
+                    <span>{{ company[0] }}</span>
                 </div>
 
-                <div class="company-item" data-company="Microsoft">
-                    <img src="https://www.google.com/s2/favicons?domain=microsoft.com&sz=128" alt="Microsoft logo">
-                    <span>Microsoft</span>
-                </div>
-
-                <div class="company-item" data-company="Amazon">
-                    <img src="https://www.google.com/s2/favicons?domain=amazon.com&sz=128" alt="Amazon logo">
-                    <span>Amazon</span>
-                </div>
-
-                <div class="company-item" data-company="Infosys">
-                    <img src="https://www.google.com/s2/favicons?domain=infosys.com&sz=128" alt="Infosys logo">
-                    <span>Infosys</span>
-                </div>
-
-                <div class="company-item" data-company="TCS">
-                    <img src="https://www.google.com/s2/favicons?domain=tcs.com&sz=128" alt="TCS logo">
-                    <span>TCS</span>
-                </div>
-
-                <div class="company-item" data-company="Wipro">
-                    <img src="https://www.google.com/s2/favicons?domain=wipro.com&sz=128" alt="Wipro logo">
-                    <span>Wipro</span>
-                </div>
-
-                <div class="company-item" data-company="IBM">
-                    <img src="https://www.google.com/s2/favicons?domain=ibm.com&sz=128" alt="IBM logo">
-                    <span>IBM</span>
-                </div>
-
-                <div class="company-item" data-company="Accenture">
-                    <img src="https://www.google.com/s2/favicons?domain=accenture.com&sz=128" alt="Accenture logo">
-                    <span>Accenture</span>
-                </div>
-
-                <div class="company-item" data-company="Zoho">
-                    <img src="https://www.google.com/s2/favicons?domain=zoho.com&sz=128" alt="Zoho logo">
-                    <span>Zoho</span>
-                </div>
-
-                <div class="company-item" data-company="Cognizant">
-                    <img src="https://www.google.com/s2/favicons?domain=cognizant.com&sz=128" alt="Cognizant logo">
-                    <span>Cognizant</span>
-                </div>
+                {% endfor %}
 
             </div>
-
         </section>
 
         <!-- SEARCH -->
@@ -1626,7 +1602,6 @@ body {
         <section class="match-banner" id="smart-match">
 
             <div class="match-banner-content">
-
                 <div class="match-banner-icon">🎯</div>
 
                 <div>
@@ -1644,7 +1619,6 @@ body {
                     </p>
                     {% endif %}
                 </div>
-
             </div>
 
             <a href="{{ url_for('my_profile') }}" class="match-profile-link">
@@ -1659,15 +1633,15 @@ body {
 
         {% endif %}
 
-        <!-- JOB RESULTS -->
+        <!-- RESULTS HEADING -->
 
         <div class="results-heading" id="available-jobs">
 
             <div>
                 <h2>Available Opportunities</h2>
-
                 <p id="resultCount">
-                    {{ jobs|length }} job(s) available. Find your next opportunity.
+                    {{ jobs|length + external_jobs|length }}
+                    job(s) available. Find your next opportunity.
                 </p>
             </div>
 
@@ -1685,8 +1659,9 @@ body {
                 </button>
 
             </div>
-
         </div>
+
+        <!-- HIRENOVA JOBS -->
 
         {% if jobs %}
 
@@ -1725,7 +1700,7 @@ body {
                      data-id="{{ job.job_id }}"
                      data-title="{{ job.job_title|e }}"
                      data-company="{{ job.company_name|e }}"
-                     data-salary="{{ job.salary }}">
+                     data-salary="{{ job.salary|default(0) }}">
 
                 <div class="card-top">
 
@@ -1757,32 +1732,22 @@ body {
 
                 <div class="job-info">
                     <span>📍 {{ job.location }}</span>
-
-                    <span class="salary">
-                        💰 ₹{{ job.salary }}
-                    </span>
+                    <span class="salary">💰 ₹{{ job.salary }}</span>
                 </div>
 
                 <p class="job-description">
                     {{ job.job_description }}
                 </p>
 
-                <!-- SMART MATCH SCORE -->
-
                 {% if session.get("user_type") == "job_seeker" and user_skills %}
 
                 <div class="match-card">
 
                     <div class="match-card-top">
-
-                        <span class="match-title">
-                            🎯 Your Job Match
-                        </span>
-
+                        <span class="match-title">🎯 Your Job Match</span>
                         <span class="match-percentage">
                             {{ job.match_score }}% Match
                         </span>
-
                     </div>
 
                     <div class="match-track">
@@ -1817,16 +1782,11 @@ body {
                 {% elif session.get("user_type") == "job_seeker" %}
 
                 <div class="match-card">
-
-                    <span class="match-title">
-                        🎯 Smart Job Match
-                    </span>
-
+                    <span class="match-title">🎯 Smart Job Match</span>
                     <p class="no-match-text">
                         Add your skills to your profile to calculate
                         your job match percentage.
                     </p>
-
                 </div>
 
                 {% endif %}
@@ -1872,12 +1832,11 @@ body {
 
         </div>
 
-        {% else %}
+        {% elif not external_jobs %}
 
-        <div class="empty-message">
+        <div class="empty-message" id="noDatabaseJobs">
             <div class="empty-icon">🔎</div>
             <h3>No Jobs Available</h3>
-
             <p>
                 We couldn't find any jobs matching your search.
                 Try changing your search details or clearing
@@ -1887,17 +1846,184 @@ body {
 
         {% endif %}
 
+        <!-- ADZUNA LIVE JOBS -->
+
+        {% if external_jobs %}
+
+        <section class="external-jobs-section">
+
+            <div class="results-heading">
+
+                <div>
+                    <h2>🌐 Live Company Jobs</h2>
+                    <p>
+                        Discover additional opportunities from external companies.
+                    </p>
+                </div>
+
+                <span class="external-job-label">
+                    ADZUNA LIVE JOBS
+                </span>
+
+            </div>
+
+            <div class="job-grid" id="externalJobGrid">
+
+                {% for job in external_jobs %}
+
+                <article class="job-card"
+                         data-id="{{ job.job_id }}"
+                         data-title="{{ job.job_title|e }}"
+                         data-company="{{ job.company_name|e }}"
+                         data-salary="{{ job.salary_min|default(0) }}">
+
+                    <div class="card-top">
+
+                        <div class="company-logo">
+                            <div class="logo-fallback" style="display:flex;">
+                                {{ job.company_name[0]|upper if job.company_name else 'A' }}
+                            </div>
+                        </div>
+
+                        <span class="external-job-label">
+                            ADZUNA LIVE JOB
+                        </span>
+
+                    </div>
+
+                    <h3>{{ job.job_title }}</h3>
+
+                    <div class="company-name">
+                        {{ job.company_name }}
+                    </div>
+
+                    <div class="job-info">
+                        <span>📍 {{ job.location }}</span>
+                        <span class="salary">💰 {{ job.salary }}</span>
+                        <span>
+                            📅 {{ job.created[:10] if job.created else 'Date unavailable' }}
+                        </span>
+                    </div>
+
+                    <p class="job-description">
+                        {{ job.job_description }}
+                    </p>
+
+                    {% if session.get("user_type") == "job_seeker" and user_skills %}
+
+                    <div class="match-card">
+
+                        <div class="match-card-top">
+                            <span class="match-title">🎯 Your Job Match</span>
+                            <span class="match-percentage">
+                                {{ job.match_score }}% Match
+                            </span>
+                        </div>
+
+                        <div class="match-track">
+                            <div class="match-fill"
+                                 style="width: {{ job.match_score }}%;">
+                            </div>
+                        </div>
+
+                        {% if job.matched_skills %}
+
+                        <p class="match-skills-heading">
+                            Skills found in this job:
+                        </p>
+
+                        <div class="matched-skills">
+                            {% for skill in job.matched_skills %}
+                            <span class="matched-skill">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+
+                        {% else %}
+
+                        <p class="no-match-text">
+                            No matching skills found in this job description.
+                        </p>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% elif session.get("user_type") == "job_seeker" %}
+
+                    <div class="match-card">
+                        <span class="match-title">🎯 Smart Job Match</span>
+                        <p class="no-match-text">
+                            Add your skills to your profile to calculate
+                            your job match percentage.
+                        </p>
+                    </div>
+
+                    {% endif %}
+
+                    <div class="job-tags">
+                        <span class="job-tag">External Opportunity</span>
+                        <span class="job-tag">Company Listing</span>
+                    </div>
+
+                    <div class="card-actions">
+
+                        {% if job.apply_url and job.apply_url != '#' %}
+
+                        <a href="{{ job.apply_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="external-apply-button">
+                            View & Apply →
+                        </a>
+
+                        {% else %}
+
+                        <span class="external-apply-button"
+                              style="opacity:0.6;cursor:not-allowed;">
+                            Application Link Unavailable
+                        </span>
+
+                        {% endif %}
+
+                        <button type="button"
+                                class="save-button"
+                                aria-label="Save job"
+                                title="Save job">
+                            ♡
+                        </button>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            <a href="https://www.adzuna.in/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="adzuna-attribution">
+                Jobs powered by Adzuna
+            </a>
+
+        </section>
+
+        {% endif %}
+
+        <!-- SAVED JOBS EMPTY MESSAGE -->
+
         <div class="empty-message"
              id="noSavedJobs"
              style="display:none;margin-top:15px;">
 
             <div class="empty-icon">♡</div>
             <h3>No Saved Jobs Yet</h3>
-            <p>Click the heart icon on a job card to save it here.</p>
+            <p>
+                Click the heart icon on a job card to save it here.
+            </p>
 
         </div>
-
-        <!-- Bottom Back to Dashboard link removed -->
 
     </main>
 
@@ -1908,6 +2034,7 @@ body {
 /* APPLICATION POPUP */
 
 function closeApplicationPopup() {
+
     const popup = document.getElementById("applicationPopup");
 
     if (popup) {
@@ -1915,6 +2042,7 @@ function closeApplicationPopup() {
     }
 
     const currentUrl = new URL(window.location.href);
+
     currentUrl.searchParams.delete("application_status");
 
     window.history.replaceState(
@@ -1924,40 +2052,44 @@ function closeApplicationPopup() {
     );
 }
 
-/* CLOSE POPUP WHEN CLICKING OUTSIDE */
-
 const applicationPopup = document.getElementById("applicationPopup");
 
 if (applicationPopup) {
+
     applicationPopup.addEventListener("click", function(event) {
+
         if (event.target === applicationPopup) {
             closeApplicationPopup();
         }
+
     });
+
 }
 
-/* CLOSE POPUP USING ESCAPE */
-
 document.addEventListener("keydown", function(event) {
+
     if (event.key === "Escape" && applicationPopup) {
         closeApplicationPopup();
     }
+
 });
+
 
 /* ELEMENTS */
 
 const searchInput = document.getElementById("searchInput");
-const jobGrid = document.getElementById("jobGrid");
 const sortSelect = document.getElementById("sortJobs");
 const savedToggle = document.getElementById("savedToggle");
-
 const resultCount = document.getElementById("resultCount");
-const savedCount = document.getElementById("savedCount");
 const noSavedJobs = document.getElementById("noSavedJobs");
+
+
+/* LOAD SAVED JOBS */
 
 let savedJobs = [];
 
 try {
+
     savedJobs = JSON.parse(
         localStorage.getItem("hireNovaSavedJobs") || "[]"
     );
@@ -1967,36 +2099,67 @@ try {
     }
 
 } catch (error) {
+
     savedJobs = [];
+
 }
 
 let showingSaved = false;
 
+
+/* GET BOTH TYPES OF JOB CARDS */
+
+function getAllJobCards() {
+
+    return Array.from(
+        document.querySelectorAll(
+            "#jobGrid .job-card, #externalJobGrid .job-card"
+        )
+    );
+
+}
+
+
 /* UPDATE SAVED COUNT */
 
 function updateSavedCount() {
-    savedCount.textContent = savedJobs.length;
+
+    const countElement = document.getElementById("savedCount");
+
+    if (countElement) {
+        countElement.textContent = savedJobs.length;
+    }
+
 }
 
-/* UPDATE SAVE BUTTONS */
+
+/* UPDATE HEART BUTTONS */
 
 function updateSaveButtons() {
 
-    document.querySelectorAll(".job-card").forEach(card => {
+    getAllJobCards().forEach(card => {
 
         const id = card.dataset.id;
         const button = card.querySelector(".save-button");
 
         if (!button) return;
 
-        const isSaved = savedJobs.some(job => job.id === id);
+        const isSaved = savedJobs.some(
+            job => String(job.id) === String(id)
+        );
 
         button.classList.toggle("saved", isSaved);
+
         button.textContent = isSaved ? "♥" : "♡";
+
+        button.title = isSaved
+            ? "Remove Saved Job"
+            : "Save Job";
 
     });
 
 }
+
 
 /* SAVE OR REMOVE JOB */
 
@@ -2004,18 +2167,22 @@ function saveJob(card) {
 
     const id = card.dataset.id;
 
-    const existing = savedJobs.find(job => job.id === id);
+    const existing = savedJobs.some(
+        job => String(job.id) === String(id)
+    );
 
     if (existing) {
 
-        savedJobs = savedJobs.filter(job => job.id !== id);
+        savedJobs = savedJobs.filter(
+            job => String(job.id) !== String(id)
+        );
 
     } else {
 
         savedJobs.push({
             id: id,
-            title: card.dataset.title,
-            company: card.dataset.company
+            title: card.dataset.title || "Job",
+            company: card.dataset.company || "Company"
         });
 
     }
@@ -2034,64 +2201,73 @@ function saveJob(card) {
 
 }
 
+
 /* DISPLAY SAVED JOBS */
 
 function displaySavedJobs() {
 
-    if (!jobGrid) return;
-
-    const cards = Array.from(
-        jobGrid.querySelectorAll(".job-card")
-    );
+    const cards = getAllJobCards();
 
     let visible = 0;
 
     cards.forEach(card => {
 
         const isSaved = savedJobs.some(
-            job => job.id === card.dataset.id
+            job => String(job.id) === String(card.dataset.id)
         );
 
         card.style.display = isSaved ? "" : "none";
 
-        if (isSaved) visible++;
+        if (isSaved) {
+            visible++;
+        }
 
     });
 
-    resultCount.textContent = visible + " saved job(s).";
+    resultCount.textContent =
+        visible + " saved job(s) displayed.";
 
-    noSavedJobs.style.display = visible === 0 ? "block" : "none";
+    noSavedJobs.style.display =
+        visible === 0 ? "block" : "none";
 
 }
+
 
 /* DISPLAY ALL JOBS */
 
 function displayAllJobs() {
 
-    if (!jobGrid) return;
+    const cards = getAllJobCards();
 
-    jobGrid.querySelectorAll(".job-card").forEach(card => {
+    cards.forEach(card => {
         card.style.display = "";
     });
 
     noSavedJobs.style.display = "none";
 
-    const count = jobGrid.querySelectorAll(".job-card").length;
-
     resultCount.textContent =
-        count + " job(s) available. Find your next opportunity.";
+        cards.length +
+        " job(s) available. Find your next opportunity.";
 
 }
 
+
 /* SAVE BUTTON CLICK */
 
-document.querySelectorAll(".save-button").forEach(button => {
+document.addEventListener("click", function(event) {
 
-    button.addEventListener("click", function() {
-        saveJob(this.closest(".job-card"));
-    });
+    const button = event.target.closest(".save-button");
+
+    if (!button) return;
+
+    const card = button.closest(".job-card");
+
+    if (card) {
+        saveJob(card);
+    }
 
 });
+
 
 /* SAVED JOBS TOGGLE */
 
@@ -2107,7 +2283,8 @@ savedToggle.addEventListener("click", function() {
 
         this.innerHTML =
             "← Show All Jobs (<span id='savedCount'>" +
-            savedJobs.length + "</span>)";
+            savedJobs.length +
+            "</span>)";
 
     } else {
 
@@ -2115,7 +2292,8 @@ savedToggle.addEventListener("click", function() {
 
         this.innerHTML =
             "♡ Saved Jobs (<span id='savedCount'>" +
-            savedJobs.length + "</span>)";
+            savedJobs.length +
+            "</span>)";
 
     }
 
@@ -2123,44 +2301,64 @@ savedToggle.addEventListener("click", function() {
 
 });
 
-/* SORT JOBS */
+
+/* SORT BOTH JOB SECTIONS */
 
 function sortJobs() {
 
-    if (!jobGrid) return;
-
-    const cards = Array.from(
-        jobGrid.querySelectorAll(".job-card")
-    );
+    const grids = [
+        document.getElementById("jobGrid"),
+        document.getElementById("externalJobGrid")
+    ].filter(Boolean);
 
     const mode = sortSelect.value;
 
-    cards.sort((a, b) => {
+    grids.forEach(grid => {
 
-        const salaryA = parseFloat(a.dataset.salary) || 0;
-        const salaryB = parseFloat(b.dataset.salary) || 0;
+        const cards = Array.from(
+            grid.querySelectorAll(".job-card")
+        );
 
-        if (mode === "high") {
-            return salaryB - salaryA;
-        }
+        cards.sort((a, b) => {
 
-        if (mode === "low") {
-            return salaryA - salaryB;
-        }
+            const salaryA =
+                parseFloat(a.dataset.salary) || 0;
 
-        if (mode === "company") {
-            return a.dataset.company.localeCompare(b.dataset.company);
-        }
+            const salaryB =
+                parseFloat(b.dataset.salary) || 0;
 
-        return 0;
+            const companyA =
+                (a.dataset.company || "").toLowerCase();
+
+            const companyB =
+                (b.dataset.company || "").toLowerCase();
+
+            if (mode === "high") {
+                return salaryB - salaryA;
+            }
+
+            if (mode === "low") {
+                return salaryA - salaryB;
+            }
+
+            if (mode === "company") {
+                return companyA.localeCompare(companyB);
+            }
+
+            return 0;
+
+        });
+
+        cards.forEach(card => {
+            grid.appendChild(card);
+        });
 
     });
-
-    cards.forEach(card => jobGrid.appendChild(card));
 
 }
 
 sortSelect.addEventListener("change", sortJobs);
+
 
 /* CATEGORY BUTTONS */
 
@@ -2180,6 +2378,7 @@ document.querySelectorAll(".category-chip").forEach(button => {
 
 });
 
+
 /* SIDEBAR CATEGORY FILTERS */
 
 document.querySelectorAll(".category-filter").forEach(input => {
@@ -2187,20 +2386,19 @@ document.querySelectorAll(".category-filter").forEach(input => {
     input.addEventListener("change", function() {
 
         document.querySelectorAll(".category-filter").forEach(other => {
+
             if (other !== this) {
                 other.checked = false;
             }
+
         });
 
-        if (this.checked) {
-            searchInput.value = this.value;
-        } else {
-            searchInput.value = "";
-        }
+        searchInput.value = this.checked ? this.value : "";
 
     });
 
 });
+
 
 /* COMPANY SEARCH */
 
@@ -2219,6 +2417,7 @@ document.querySelectorAll(".company-item").forEach(company => {
     });
 
 });
+
 
 /* INITIALIZE */
 

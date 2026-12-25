@@ -4,7 +4,13 @@ from flask import Flask, send_from_directory, request, render_template, redirect
 from werkzeug.security import generate_password_hash, check_password_hash
 import mysql.connector
 import os
+import requests
+import time
 import secrets
+import re
+import math
+import html
+from urllib.parse import urlsplit
 from dotenv import load_dotenv
 from authlib.integrations.flask_client import OAuth
 if __package__:
@@ -15,6 +21,11 @@ else:
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
 load_dotenv(os.path.join(BASE_DIR, ".env"))
+ADZUNA_APP_ID = os.getenv("ADZUNA_APP_ID")
+ADZUNA_APP_KEY = os.getenv("ADZUNA_APP_KEY")
+YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY")
+
+adzuna_cache = {}
 
 app = Flask(__name__, template_folder=FRONTEND_DIR)
 PROFILE_PHOTO_FOLDER = os.path.join(
@@ -44,6 +55,72 @@ if GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET:
         server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
         client_kwargs={"scope": "openid email profile"},
     )
+
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB per request
+
+
+# Block form submissions that come from other websites (CSRF protection)
+@app.before_request
+def block_cross_site_posts():
+    if request.method in ("GET", "HEAD", "OPTIONS"):
+        return None
+
+    source = request.headers.get("Origin") or request.headers.get("Referer")
+
+    if not source or urlsplit(source).netloc != request.host:
+        return "Request blocked: it did not come from this website.", 403
+
+
+@app.errorhandler(413)
+def file_too_large(error):
+    return "File is too large. The maximum size is 5 MB.", 413
+
+
+def skill_matches(skills, text):
+    # Whole-word match, so "java" does not match "javascript"
+    text = text.lower()
+    return [
+        skill for skill in skills
+        if re.search(r"(?<![\w+#])" + re.escape(skill) + r"(?![\w+#])", text)
+    ]
+
+
+def match_score_for(matched, skills):
+    return round(len(matched) / len(skills) * 100) if skills else 0
+
+
+def parse_salary(value):
+    # Reads "50000", "Rs 50,000", "50k" or "5 LPA". A range uses its upper end.
+    text = str(value or "").lower().replace(",", "")
+    numbers = re.findall(r"\d+(?:\.\d+)?", text)
+
+    if not numbers:
+        return None
+
+    amount = max(float(number) for number in numbers)
+
+    if re.search(r"lpa|lakh|lac", text):
+        amount *= 100000
+    elif re.search(r"\d\s*k\b", text):
+        amount *= 1000
+
+    return amount
+
+
+def interview_location_column(cursor):
+    # The interviews table may call this column either name
+    cursor.execute("SHOW COLUMNS FROM interviews LIKE 'interview_location'")
+    return "interview_location" if cursor.fetchall() else "location"
+
+
+def add_location_aliases(rows):
+    # Lets templates use either name
+    for row in rows:
+        value = row.get("interview_location") or row.get("location")
+        row["interview_location"] = row["location"] = value
+    return rows
+
 
 # Resume Upload Configuration
 
@@ -212,8 +289,8 @@ def login():
 
     if request.method == "POST":
 
-        email = request.form.get("email")
-        password = request.form.get("password")
+        email = request.form.get("email", "").strip()
+        password = request.form.get("password", "")
 
         connection = None
         cursor = None
@@ -229,6 +306,7 @@ def login():
 
             if user and check_password_hash(user["password_hash"], password):
 
+                session.clear()
                 session["user_id"] = user["user_id"]
                 session["full_name"] = user["full_name"]
                 session["user_type"] = user["user_type"]
@@ -284,22 +362,25 @@ def dashboard():
 
         if user_type == "job_seeker":
 
-            # Get profile photo
             cursor.execute("""
-                SELECT profile_photo
+                SELECT profile_photo, resume_filename
                 FROM users
                 WHERE user_id = %s
             """, (user_id,))
 
-            photo_result = cursor.fetchone()
+            profile_result = cursor.fetchone()
 
             profile_photo = (
-                photo_result["profile_photo"]
-                if photo_result and photo_result["profile_photo"]
+                profile_result["profile_photo"]
+                if profile_result and profile_result["profile_photo"]
                 else None
             )
 
-            # Get unread notifications
+            resume_uploaded = bool(
+                profile_result and profile_result["resume_filename"]
+            )
+
+            # Unread notifications
             cursor.execute("""
                 SELECT COUNT(*) AS total
                 FROM notifications
@@ -308,19 +389,6 @@ def dashboard():
             """, (user_id,))
 
             unread_notifications = cursor.fetchone()["total"]
-
-            # Check resume upload
-            cursor.execute("""
-                SELECT resume_filename
-                FROM users
-                WHERE user_id = %s
-            """, (user_id,))
-
-            resume_result = cursor.fetchone()
-
-            resume_uploaded = bool(
-                resume_result and resume_result["resume_filename"]
-            )
 
             # Total available jobs
             cursor.execute("""
@@ -385,7 +453,7 @@ def dashboard():
 
         elif user_type == "employer":
 
-            # Total jobs posted by employer
+            # Total jobs posted
             cursor.execute("""
                 SELECT COUNT(*) AS total
                 FROM jobs
@@ -394,7 +462,7 @@ def dashboard():
 
             stats["total"] = cursor.fetchone()["total"]
 
-            # Total applications received
+            # Total applications
             cursor.execute("""
                 SELECT COUNT(*) AS total
                 FROM applications
@@ -463,24 +531,20 @@ def dashboard():
 
             recent_applications = cursor.fetchall()
 
-
-
-            # Get employer company logo
+            # Employer company logo
             cursor.execute("""
                 SELECT company_logo
                 FROM employer_profiles
                 WHERE employer_id = %s
-            """, (session["user_id"],))
+            """, (user_id,))
 
             logo_row = cursor.fetchone()
 
-            if logo_row:
-                if isinstance(logo_row, dict):
-                    company_logo = logo_row.get("company_logo")
-                else:
-                    company_logo = logo_row[0]
-            else:
-                company_logo = None
+            company_logo = (
+                logo_row["company_logo"]
+                if logo_row and logo_row["company_logo"]
+                else None
+            )
 
             return render_template(
                 "employer_dashboard.html",
@@ -490,6 +554,7 @@ def dashboard():
                 recent_applications=recent_applications,
                 company_logo=company_logo
             )
+
         else:
             return "Invalid user account type!"
 
@@ -507,11 +572,6 @@ def dashboard():
         if connection and connection.is_connected():
             connection.close()
 
-
-
-
-
-
 # Logout Page
 @app.route("/logout")
 def logout():
@@ -519,10 +579,8 @@ def logout():
     session.clear()
 
     return redirect(url_for("login"))
+# Available Jobs Page with Search, Filters, Smart Job Match and Adzuna API
 
-
-
-# Available Jobs Page with Search, Filters and Smart Job Match
 @app.route("/jobs")
 def jobs():
 
@@ -560,7 +618,7 @@ def jobs():
                     if skill.strip()
                 ]
 
-        # Get available jobs
+        # Get available jobs from HireNova database
         query = """
             SELECT job_id, job_title, company_name,
                    location, salary, job_description
@@ -586,19 +644,20 @@ def jobs():
                 "%" + search + "%"
             ])
 
-        # Minimum salary filter
+        # Validate minimum salary (applied after the query)
+        salary_value = None
+
         if min_salary:
             try:
                 salary_value = float(min_salary)
-
-                if salary_value < 0:
-                    return "Salary cannot be negative!"
-
-                query += " AND CAST(salary AS DECIMAL(10,2)) >= %s"
-                values.append(salary_value)
-
             except ValueError:
                 return "Please enter a valid salary!"
+
+            if not math.isfinite(salary_value):
+                return "Please enter a valid salary!"
+
+            if salary_value < 0:
+                return "Salary cannot be negative!"
 
         # Location filter
         if location:
@@ -611,7 +670,13 @@ def jobs():
 
         jobs_list = cursor.fetchall()
 
-        # Calculate Smart Job Match Score
+        if salary_value is not None:
+            jobs_list = [
+                job for job in jobs_list
+                if (parse_salary(job["salary"]) or 0) >= salary_value
+            ]
+
+        # Calculate Smart Job Match Score for HireNova jobs
         for job in jobs_list:
 
             job["match_score"] = 0
@@ -624,27 +689,171 @@ def jobs():
                     str(job.get("job_description") or "")
                 ).lower()
 
-                matched_skills = [
-                    skill for skill in user_skills
-                    if skill in job_text
-                ]
+                matched_skills = skill_matches(user_skills, job_text)
 
                 job["matched_skills"] = matched_skills
+                job["match_score"] = match_score_for(matched_skills, user_skills)
 
-                job["match_score"] = round(
-                    (len(matched_skills) / len(user_skills)) * 100
-                )
-
-        # Sort job seeker results by match score
+        # Sort HireNova jobs by Smart Job Match score
         if session["user_type"] == "job_seeker":
+
             jobs_list.sort(
                 key=lambda job: job["match_score"],
                 reverse=True
             )
 
+        # ------------------------------------------------
+        # FETCH LIVE JOBS FROM ADZUNA API
+        # ------------------------------------------------
+
+        external_jobs = []
+
+        if ADZUNA_APP_ID and ADZUNA_APP_KEY:
+
+            cache_key = (
+                search.lower(),
+                min_salary,
+                location.lower()
+            )
+
+            cached_data = adzuna_cache.get(cache_key)
+
+            # Reuse cached results for five minutes
+            if cached_data and time.time() - cached_data["time"] < 300:
+
+                external_jobs = cached_data["jobs"]
+
+            else:
+
+                try:
+
+                    api_url = "https://api.adzuna.com/v1/api/jobs/in/search/1"
+
+                    params = {
+                        "app_id": ADZUNA_APP_ID,
+                        "app_key": ADZUNA_APP_KEY,
+                        "results_per_page": 10,
+                        "content-type": "application/json"
+                    }
+
+                    # Apply search filter
+                    if search:
+                        params["what"] = search
+
+                    # Apply location filter
+                    if location:
+                        params["where"] = location
+
+                    # Apply minimum salary filter
+                    if min_salary:
+                        params["salary_min"] = float(min_salary)
+
+                    response = requests.get(
+                        api_url,
+                        params=params,
+                        timeout=15
+                    )
+
+                    response.raise_for_status()
+
+                    adzuna_data = response.json()
+
+                    results = adzuna_data.get("results", [])
+
+                    for item in results:
+
+                        title = item.get("title", "Job Title Not Available")
+
+                        description = item.get("description", "")
+
+                        company = item.get(
+                            "company", {}
+                        ).get("display_name", "Company Not Available")
+
+                        job_location = item.get(
+                            "location", {}
+                        ).get("display_name", "Location Not Available")
+
+                        salary_min = item.get("salary_min") or 0
+                        salary_max = item.get("salary_max") or 0
+
+                        if salary_min and salary_max:
+                            salary_text = (
+                                f"₹{salary_min:,.0f} - ₹{salary_max:,.0f}"
+                            )
+                        elif salary_min:
+                            salary_text = f"From ₹{salary_min:,.0f}"
+                        elif salary_max:
+                            salary_text = f"Up to ₹{salary_max:,.0f}"
+                        else:
+                            salary_text = "Salary Not Disclosed"
+
+                        external_jobs.append({
+
+                            "job_id": "adzuna_" + str(item.get("id", "")),
+
+                            "job_title": title,
+
+                            "company_name": company,
+
+                            "location": job_location,
+
+                            "salary": salary_text,
+
+                            "salary_min": salary_min,
+
+                            "salary_max": salary_max,
+
+                            "job_description": description,
+
+                            "apply_url": item.get("redirect_url", "#"),
+
+                            "created": item.get("created", ""),
+
+                            "source": "Adzuna"
+
+                        })
+
+                    # Store successful results in cache
+                    adzuna_cache[cache_key] = {
+                        "time": time.time(),
+                        "jobs": external_jobs
+                    }
+
+                except requests.RequestException as error:
+
+                    print("Adzuna API connection error:", error)
+
+                except (ValueError, TypeError) as error:
+
+                    print("Adzuna API data error:", error)
+
+        else:
+
+            print("Adzuna API credentials are missing.")
+
+        # Score a private copy for this user; the shared cache stays unchanged
+        external_jobs = [dict(job) for job in external_jobs]
+
+        for job in external_jobs:
+            matched = skill_matches(
+                user_skills,
+                f"{job['job_title']} {job['job_description']}"
+            )
+            job["matched_skills"] = matched
+            job["match_score"] = match_score_for(matched, user_skills)
+
+        if session["user_type"] == "job_seeker":
+            external_jobs.sort(key=lambda job: job["match_score"], reverse=True)
+
+        # ------------------------------------------------
+        # DISPLAY HIRENOVA AND ADZUNA JOBS
+        # ------------------------------------------------
+
         return render_template(
             "jobs.html",
             jobs=jobs_list,
+            external_jobs=external_jobs,
             search=search,
             min_salary=min_salary,
             location=location,
@@ -652,10 +861,13 @@ def jobs():
         )
 
     except mysql.connector.Error as error:
+
         print("Database error:", error)
+
         return "Unable to load jobs. Please try again."
 
     finally:
+
         if cursor:
             cursor.close()
 
@@ -674,33 +886,42 @@ def post_job():
 
     if request.method == "POST":
 
-        job_title = request.form["job_title"]
-        company_name = request.form["company_name"]
-        location = request.form["location"]
-        salary = request.form["salary"]
-        job_description = request.form["job_description"]
+        values = [
+            request.form.get(name, "").strip()
+            for name in (
+                "job_title", "company_name", "location",
+                "salary", "job_description"
+            )
+        ]
 
-        conn = get_db_connection()
-        cursor = conn.cursor()
+        if not all(values):
+            return "Please fill in all job details!"
 
-        cursor.execute("""
-            INSERT INTO jobs
-            (employer_id, job_title, company_name, location, salary, job_description)
-            VALUES (%s, %s, %s, %s, %s, %s)
-        """, (
-            session["user_id"],
-            job_title,
-            company_name,
-            location,
-            salary,
-            job_description
-        ))
+        conn = None
+        cursor = None
 
-        conn.commit()
-        cursor.close()
-        conn.close()
+        try:
+            conn = get_db_connection()
+            cursor = conn.cursor()
 
-        return "Job posted successfully!"
+            cursor.execute("""
+                INSERT INTO jobs
+                (employer_id, job_title, company_name, location, salary, job_description)
+                VALUES (%s, %s, %s, %s, %s, %s)
+            """, (session["user_id"], *values))
+
+            conn.commit()
+            return "Job posted successfully!"
+
+        except mysql.connector.Error as error:
+            print("Post job error:", error)
+            return "Unable to post job."
+
+        finally:
+            if cursor:
+                cursor.close()
+            if conn and conn.is_connected():
+                conn.close()
 
     return render_template("post_job.html")
 # Apply for a Job
@@ -841,6 +1062,17 @@ def my_profile():
                 "preferred_location", ""
             ).strip()
 
+            if experience_years:
+                try:
+                    years = float(experience_years)
+                except ValueError:
+                    return "Please enter valid years of experience!"
+
+                if not 0 <= years <= 80:
+                    return "Please enter valid years of experience!"
+            else:
+                experience_years = None
+
             photo = request.files.get("profile_photo")
 
             # Update with a new profile photo
@@ -853,11 +1085,8 @@ def my_profile():
                 if extension not in allowed_extensions:
                     return "Only PNG, JPG, JPEG and WEBP images are allowed!"
 
-                filename = secure_filename(photo.filename)
-
-                filename = (
-                    "user_" + str(session["user_id"]) + "_" + filename
-                )
+                # Safe even if the original name has non-English characters
+                filename = f"user_{session['user_id']}_photo.{extension}"
 
                 photo.save(
                     os.path.join(
@@ -971,7 +1200,7 @@ def my_profile():
 
     except Exception as error:
         print("Profile error:", error)
-        return f"Error loading profile: {error}"
+        return "Unable to load your profile. Please try again."
 
     finally:
         if cursor:
@@ -1048,15 +1277,14 @@ def employer_profile():
 
             if logo_file and logo_file.filename:
 
-                filename = secure_filename(logo_file.filename)
-                extension = os.path.splitext(filename)[1].lower()
+                extension = os.path.splitext(logo_file.filename)[1].lower()
 
                 allowed_extensions = [".png", ".jpg", ".jpeg", ".webp"]
 
                 if extension not in allowed_extensions:
                     return "Invalid logo format. Upload PNG, JPG, JPEG or WEBP."
 
-                logo_filename = f"company_{employer_id}_{filename}"
+                logo_filename = f"company_{employer_id}_logo{extension}"
 
                 logo_file.save(
                     os.path.join(
@@ -1562,6 +1790,14 @@ def delete_job(job_id):
         connection = get_db_connection()
         cursor = connection.cursor()
 
+        cursor.execute("""
+            SELECT job_id FROM jobs
+            WHERE job_id = %s AND employer_id = %s
+        """, (job_id, session["user_id"]))
+
+        if not cursor.fetchone():
+            return "Job not found or access denied!"
+
         # Check whether this job has applications
         cursor.execute("""
             SELECT COUNT(*)
@@ -1621,10 +1857,15 @@ def upload_resume():
         if not file.filename.lower().endswith(".pdf"):
             return "Only PDF files are allowed!"
 
-        filename = secure_filename(file.filename)
+        header = file.stream.read(5)
+        file.stream.seek(0)
+
+        if header != b"%PDF-":
+            return "This file is not a valid PDF!"
 
         # Create unique filename for each user
-        filename = "user_" + str(session["user_id"]) + "_" + filename
+        base = secure_filename(file.filename[:-4])[:80] or "resume"
+        filename = f"user_{session['user_id']}_{base}.pdf"
 
         file_path = os.path.join(
             app.config["UPLOAD_FOLDER"],
@@ -2545,7 +2786,7 @@ def google_callback():
         token = google.authorize_access_token()
 
         # Get Google user information
-        user_info = google.get("userinfo").json()
+        user_info = token.get("userinfo") or google.userinfo(token=token)
 
         email = user_info.get("email")
         full_name = user_info.get("name") or "Google User"
@@ -2595,6 +2836,7 @@ def google_callback():
             user = cursor.fetchone()
 
         # Save user session
+        session.clear()
         session["user_id"] = user["user_id"]
         session["full_name"] = user["full_name"]
         session["user_type"] = user["user_type"]
@@ -3006,7 +3248,9 @@ def employer_interviews():
                 return "Application not found or access denied!"
 
             # Insert interview
-            cursor.execute("""
+            column = interview_location_column(cursor)
+
+            cursor.execute(f"""
                 INSERT INTO interviews (
                     application_id,
                     employer_id,
@@ -3014,7 +3258,7 @@ def employer_interviews():
                     interview_date,
                     interview_mode,
                     meeting_link,
-                    interview_location,
+                    {column},
                     notes
                 )
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
@@ -3088,7 +3332,7 @@ def employer_interviews():
             ORDER BY interviews.interview_date DESC
         """, (session["user_id"],))
 
-        interviews_list = cursor.fetchall()
+        interviews_list = add_location_aliases(cursor.fetchall())
 
         return render_template(
             "employer_interviews.html",
@@ -3170,12 +3414,14 @@ def edit_interview(interview_id):
         if interview_mode == "In-person" and not interview_location:
             return "Please provide the interview location!"
 
-        cursor.execute("""
+        column = interview_location_column(cursor)
+
+        cursor.execute(f"""
             UPDATE interviews
             SET interview_date = %s,
                 interview_mode = %s,
                 meeting_link = %s,
-                interview_location = %s,
+                {column} = %s,
                 notes = %s
             WHERE interview_id = %s
             AND employer_id = %s
@@ -3340,7 +3586,7 @@ def my_interviews():
             ORDER BY interviews.interview_date DESC
         """, (session["user_id"],))
 
-        interviews_list = cursor.fetchall()
+        interviews_list = add_location_aliases(cursor.fetchall())
 
         return render_template(
             "my_interviews.html",
@@ -3381,14 +3627,21 @@ def interview_management():
         application_id = request.form.get("application_id")
         interview_date = request.form.get("interview_date")
         interview_mode = request.form.get("interview_mode")
-        meeting_link = request.form.get("meeting_link")
-        location = request.form.get("location")
-        notes = request.form.get("notes")
+        meeting_link = request.form.get("meeting_link", "").strip()
+        location = (
+            request.form.get("location")
+            or request.form.get("interview_location")
+            or ""
+        ).strip()
+        notes = request.form.get("notes", "").strip()
 
         try:
             selected_date = datetime.strptime(
                 interview_date, "%Y-%m-%dT%H:%M"
             )
+
+            if interview_mode not in ["Online", "Phone", "In-person"]:
+                return "Invalid interview mode!"
 
             # Verify that this application belongs to the employer
             cursor.execute("""
@@ -3402,51 +3655,45 @@ def interview_management():
             application = cursor.fetchone()
 
             if not application:
-                cursor.close()
-                conn.close()
-                return redirect(url_for("interview_management"))
+                return "Application not found or access denied!"
 
-            candidate_id = application["user_id"]
+            column = interview_location_column(cursor)
 
-            cursor.execute("""
+            cursor.execute(f"""
                 INSERT INTO interviews
-                (
-                    application_id,
-                    employer_id,
-                    candidate_id,
-                    interview_date,
-                    interview_mode,
-                    meeting_link,
-                    location,
-                    notes
-                )
+                (application_id, employer_id, candidate_id, interview_date,
+                 interview_mode, meeting_link, {column}, notes)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
             """, (
                 application_id,
                 employer_id,
-                candidate_id,
+                application["user_id"],
                 selected_date,
                 interview_mode,
-                meeting_link,
-                location,
-                notes
+                meeting_link or None,
+                location or None,
+                notes or None
             ))
 
             # Notify the candidate
-            message = (
-                f"Your interview for {application['job_title']} "
-                f"has been scheduled."
-            )
-
             cursor.execute("""
                 INSERT INTO notifications (user_id, message)
                 VALUES (%s, %s)
-            """, (candidate_id, message))
+            """, (
+                application["user_id"],
+                f"Your interview for {application['job_title']} "
+                "has been scheduled."
+            ))
 
             conn.commit()
 
         except (ValueError, TypeError):
+            return "Please select a valid interview date and time!"
+
+        except mysql.connector.Error as error:
             conn.rollback()
+            print("Interview scheduling error:", error)
+            return "Unable to schedule the interview."
 
         finally:
             cursor.close()
@@ -3487,7 +3734,7 @@ def interview_management():
         ORDER BY i.interview_date DESC
     """, (employer_id,))
 
-    interviews = cursor.fetchall()
+    interviews = add_location_aliases(cursor.fetchall())
 
     cursor.close()
     conn.close()
@@ -3589,7 +3836,7 @@ def ai_career_assistant_chat():
         }), 403
 
     data = request.get_json(silent=True) or {}
-    user_message = data.get("message", "").strip()
+    user_message = str(data.get("message") or "").strip()
 
     if not user_message:
         return jsonify({
@@ -3665,6 +3912,315 @@ User question:
 
 
 
+# ==========================================
+# SKILL GAP SIMULATOR
+# ==========================================
+
+KNOWN_SKILLS = [
+    "python", "java", "javascript", "typescript", "c++", "c#", "php",
+    "html", "css", "react", "angular", "vue", "node.js", "django", "flask",
+    "spring boot", "sql", "mysql", "postgresql", "mongodb", "git", "docker",
+    "kubernetes", "aws", "azure", "linux", "machine learning",
+    "deep learning", "data analysis", "excel", "power bi", "tableau",
+    "rest api", "communication", "testing", "selenium", "figma"
+]
+
+
+@app.route("/skill-gap")
+def skill_gap():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    if session.get("user_type") != "job_seeker":
+        return redirect(url_for("dashboard"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute(
+            "SELECT skills FROM users WHERE user_id = %s",
+            (session["user_id"],)
+        )
+        row = cursor.fetchone() or {}
+        user_skills = sorted({
+            skill.strip().lower()
+            for skill in (row.get("skills") or "").split(",")
+            if skill.strip()
+        })
+
+        cursor.execute("""
+            SELECT job_title, company_name, location, job_description
+            FROM jobs
+            ORDER BY job_id DESC
+            LIMIT 100
+        """)
+
+        vocabulary = sorted(set(KNOWN_SKILLS) | set(user_skills))
+        jobs_data = []
+
+        for job in cursor.fetchall():
+            required = skill_matches(
+                vocabulary,
+                f"{job['job_title']} {job['job_description']}"
+            )
+
+            if required:
+                jobs_data.append({
+                    "title": job["job_title"],
+                    "company": job["company_name"],
+                    "location": job["location"],
+                    "required": required
+                })
+
+        return render_template(
+            "skill_gap.html",
+            data={"skills": user_skills, "jobs": jobs_data}
+        )
+
+    except mysql.connector.Error as error:
+        print("Skill gap error:", error)
+        return "Unable to load the Skill Gap Simulator."
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+# ==========================================
+# SKILL VIDEO LEARNING (YouTube Data API)
+# ==========================================
+# Only skills in KNOWN_SKILLS can be searched, so users
+# cannot use this page to search for unrelated videos.
+
+youtube_cache = {}
+
+# Clearer search words for skill buttons that have more than one meaning
+VIDEO_SEARCH_TERMS = {
+    "react": "react js",
+    "angular": "angular framework",
+    "vue": "vue js",
+    "git": "git version control",
+    "excel": "microsoft excel",
+    "testing": "software testing",
+    "communication": "communication skills",
+    "azure": "microsoft azure",
+    "aws": "aws cloud"
+}
+
+# Other spellings of a skill
+SKILL_ALIASES = {
+    "node.js": ["nodejs", "node js"],
+    "rest api": ["rest apis", "restful api", "restful apis"],
+    "javascript": ["java script", "js"],
+    "react": ["reactjs"],
+    "c++": ["cpp"],
+    "c#": ["c sharp"],
+    "postgresql": ["postgres"]
+}
+
+# Used only to tell YouTube which language to prefer
+VIDEO_LANGUAGES = {
+    "english": "en", "tamil": "ta", "hindi": "hi", "telugu": "te",
+    "kannada": "kn", "malayalam": "ml", "bengali": "bn",
+    "marathi": "mr", "gujarati": "gu", "punjabi": "pa", "urdu": "ur"
+}
+
+LEARNING_WORDS = re.compile(
+    r"tutorial|course|learn|beginner|advanc|explain|guide|lesson|class|"
+    r"introduction|basics|interview|training|crash|full|project|program|coding",
+    re.IGNORECASE
+)
+
+
+def skills_in(text):
+    return [
+        skill for skill in KNOWN_SKILLS
+        if skill_matches([skill] + SKILL_ALIASES.get(skill, []), text)
+    ]
+
+
+def fetch_skill_videos(query):
+    key = query.lower()
+    cached = youtube_cache.get(key)
+
+    # Cache for 24 hours: the free daily search limit is small
+    if cached and time.time() - cached["time"] < 86400:
+        return cached["videos"]
+
+    params = {
+        "key": YOUTUBE_API_KEY,
+        "part": "snippet",
+        "type": "video",
+        "q": query,                  # exactly what the student asked for
+        "maxResults": 24,
+        "safeSearch": "strict",
+        "videoEmbeddable": "true"
+    }
+
+    for name, code in VIDEO_LANGUAGES.items():
+        if name in key.split():
+            params["relevanceLanguage"] = code
+
+    response = requests.get(
+        "https://www.googleapis.com/youtube/v3/search",
+        params=params,
+        timeout=15
+    )
+    response.raise_for_status()
+
+    wanted = skills_in(query)
+    videos = []
+
+    # YouTube's order is kept
+    for item in response.json().get("items", []):
+        video_id = item.get("id", {}).get("videoId")
+        snippet = item.get("snippet", {})
+        title = html.unescape(snippet.get("title", ""))
+        text = title + " " + html.unescape(snippet.get("description", ""))
+
+        # Drop only results that are clearly not lessons on this skill
+        related = set(wanted) & set(skills_in(text))
+
+        if video_id and related and LEARNING_WORDS.search(text):
+            videos.append({
+                "id": video_id,
+                "title": title,
+                "channel": html.unescape(snippet.get("channelTitle", "")),
+                "thumbnail": snippet.get("thumbnails", {})
+                                    .get("medium", {}).get("url", "")
+            })
+
+    youtube_cache[key] = {"time": time.time(), "videos": videos}
+    return videos
+
+
+@app.route("/video-learning")
+def video_learning():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    if session.get("user_type") != "job_seeker":
+        return redirect(url_for("dashboard"))
+
+    connection = None
+    cursor = None
+    user_skills = []
+    missing = []
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute(
+            "SELECT skills FROM users WHERE user_id = %s",
+            (session["user_id"],)
+        )
+        row = cursor.fetchone() or {}
+        owned = {
+            skill.strip().lower()
+            for skill in (row.get("skills") or "").split(",")
+            if skill.strip()
+        }
+        user_skills = [skill for skill in KNOWN_SKILLS if skill in owned]
+
+        cursor.execute("""
+            SELECT job_title, job_description
+            FROM jobs
+            ORDER BY job_id DESC
+            LIMIT 100
+        """)
+
+        demand = {}
+
+        for job in cursor.fetchall():
+            text = f"{job['job_title']} {job['job_description']}"
+
+            for skill in skill_matches(KNOWN_SKILLS, text):
+                if skill not in owned:
+                    demand[skill] = demand.get(skill, 0) + 1
+
+        missing = sorted(demand, key=demand.get, reverse=True)[:8]
+
+    except mysql.connector.Error as error:
+        # The videos still work without recommendations
+        print("Video learning error:", error)
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+    return render_template(
+        "video_learning.html",
+        data={
+            "userId": session["user_id"],
+            "recommended": missing,
+            "mine": user_skills,
+            "all": KNOWN_SKILLS
+        }
+    )
+
+
+@app.route("/video-learning/videos")
+def video_learning_videos():
+
+    if "user_id" not in session or session.get("user_type") != "job_seeker":
+        return jsonify({"error": "Please log in as a job seeker."}), 401
+
+    query = " ".join(request.args.get("q", "").split())
+
+    if not query or len(query) > 100:
+        return jsonify({"error": "Please type what you want to learn (up to 100 characters)."}), 400
+
+    # Only searches that name a skill are allowed
+    skills = skills_in(query)
+
+    if not skills:
+        return jsonify({
+            "error": "Please include a skill, for example: "
+                     "python advanced course in tamil"
+        }), 400
+
+    # A skill button sends just the skill name
+    if query.lower() in KNOWN_SKILLS:
+        query = f"{VIDEO_SEARCH_TERMS.get(query.lower(), query)} tutorial"
+
+    language = request.args.get("language", "").lower()
+
+    # Add the dropdown language unless the student already typed one
+    if language in VIDEO_LANGUAGES and not (
+        set(query.lower().split()) & set(VIDEO_LANGUAGES)
+    ):
+        query += f" in {language}"
+
+    if not YOUTUBE_API_KEY:
+        return jsonify({"error": "YOUTUBE_API_KEY is missing from the .env file."}), 503
+
+    try:
+        return jsonify({"videos": fetch_skill_videos(query)})
+
+    except (requests.RequestException, ValueError) as error:
+        # Do not print the error itself: its web address contains the API key
+        status = getattr(getattr(error, "response", None), "status_code", None)
+        print("YouTube API error:", type(error).__name__, status)
+
+        return jsonify({
+            "error": "Videos are unavailable. The API key may be wrong "
+                     "or today's limit may be used up."
+        }), 502
+
+
 # Run Application
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")

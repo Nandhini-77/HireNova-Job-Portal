@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Learning - HireNova</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #F0F5FC; color: #172554; }
+
+.sidebar { width: 255px; height: 100vh; position: fixed; top: 0; left: 0; background: #101D3A;
+  padding: 28px 18px; display: flex; flex-direction: column; overflow-y: auto; }
+.sidebar a { display: flex; flex-shrink: 0; align-items: center; gap: 13px; text-decoration: none; color: #B9C7DD;
+  padding: 14px; border-radius: 11px; margin-bottom: 7px; font-size: 13px; font-weight: 500; transition: 0.3s; }
+.sidebar a:hover, .sidebar a.active { background: linear-gradient(110deg, #2563EB, #38BDF8); color: white;
+  box-shadow: 0 5px 15px rgba(37,99,235,0.25); }
+.sidebar .icon { font-size: 19px; }
+.sidebar a.logo { display: block; background: none; box-shadow: none; color: white; font-size: 27px;
+  font-weight: 800; padding: 8px 12px; margin-bottom: 0; }
+.logo span { color: #38BDF8; }
+.logo-sub { color: #94A3B8; font-size: 11px; padding-left: 14px; margin-bottom: 40px; }
+.menu-title { color: #7185A8; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; padding: 0 13px; margin-bottom: 15px; }
+.sidebar a.logout { margin-top: auto; background: rgba(239,68,68,0.12); color: #FCA5A5; }
+.sidebar a.logout:hover { background: #EF4444; color: white; }
+
+.main { margin-left: 255px; padding: 28px 35px; }
+
+.welcome { position: relative; overflow: hidden; border-radius: 19px; padding: 38px; color: white; margin-bottom: 28px;
+  background: linear-gradient(110deg, #172554, #1D4ED8, #38BDF8); background-size: 220% 220%;
+  animation: gradientMove 10s ease infinite; }
+.welcome::before, .welcome::after { content: ""; position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,0.08); animation: drift 7s ease-in-out infinite; }
+.welcome::before { width: 280px; height: 280px; right: 60px; top: -130px; }
+.welcome::after { width: 180px; height: 180px; right: -40px; bottom: -100px; animation-direction: reverse; }
+.welcome small { color: #BAE6FD; font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+.welcome h1 { font-size: 29px; margin: 14px 0 10px; }
+.welcome p { color: #DBEAFE; font-size: 14px; line-height: 1.7; max-width: 550px; }
+#note { display: block; margin-top: 10px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px; }
+.card { background: white; border: 1px solid #E3EAF5; border-radius: 15px; padding: 22px;
+  transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(37,99,235,0.09); }
+.stat-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center;
+  justify-content: center; font-size: 23px; margin-bottom: 16px; }
+.blue { background: #DBEAFE; } .green { background: #D1FAE5; } .purple { background: #EDE9FE; }
+.big { display: block; font-size: 29px; font-weight: 800; overflow-wrap: anywhere; }
+.label { display: block; font-size: 12px; color: #64748B; margin-top: 7px; }
+
+.panel { background: white; border: 1px solid #E3EAF5; border-radius: 16px; padding: 24px; margin-bottom: 22px; }
+h2 { font-size: 17px; margin-bottom: 15px; }
+p, small { color: #64748B; font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { border: 1px solid #DBEAFE; background: #EFF6FF; color: #1D4ED8; border-radius: 30px; padding: 9px 15px;
+  font: 600 12px 'Inter', sans-serif; }
+button.chip { background: white; cursor: pointer; transition: 0.25s; }
+button.chip:hover { transform: translateY(-3px); border-color: #38BDF8; }
+button.chip.on { background: linear-gradient(110deg, #2563EB, #38BDF8); color: white; border-color: transparent;
+  box-shadow: 0 5px 15px rgba(37,99,235,0.25); }
+
+#jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 17px; }
+.row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 5px; }
+.row strong:last-child { color: #2563EB; font-size: 18px; }
+.bar { height: 9px; background: #E3EAF5; border-radius: 9px; margin: 13px 0; overflow: hidden; }
+.bar div { height: 100%; border-radius: 9px; background: linear-gradient(90deg, #2563EB, #38BDF8, #10B981);
+  transition: width 0.7s ease; }
+.footer { text-align: center; color: #94A3B8; font-size: 11px; padding: 30px 0 10px; }
+
+.welcome, .stats, .panel { animation: rise 0.6s both; }
+.welcome { animation: rise 0.6s both, gradientMove 10s ease infinite; }
+.stats { animation-delay: 0.1s; }
+.panel { animation-delay: 0.2s; }
+
+@keyframes rise { from { opacity: 0; translate: 0 22px; } }
+@keyframes gradientMove { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes drift { 50% { translate: 0 -10px; } }
+
+@media(max-width: 750px) {
+  .sidebar { position: static; width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; gap: 4px; padding: 16px; }
+  .logo-sub, .menu-title { display: none; }
+  .sidebar a.logo { width: 100%; }
+  .sidebar a { padding: 9px; margin: 0; }
+  .sidebar a.logout { margin: 0; }
+  .main { margin-left: 0; padding: 18px; }
+  .stats { grid-template-columns: 1fr; }
+  .welcome { padding: 25px; }
+}
+@media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.search { width: 100%; max-width: 440px; padding: 12px 15px; border: 1px solid #CBD5E1; border-radius: 11px;
+  font: inherit; font-size: 13px; margin-bottom: 14px; }
+.group { margin-top: 14px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.filters select, .filters button { height: 43px; margin-bottom: 14px; padding: 0 16px; border-radius: 11px;
+  font: 600 13px 'Inter', sans-serif; cursor: pointer; }
+.filters select { border: 1px solid #CBD5E1; background: white; color: #172554; }
+.filters button { border: 0; background: #2563EB; color: white; }
+.group h3 { font-size: 11px; color: #64748B; letter-spacing: 1px; margin-bottom: 9px; }
+.progress { margin: 8px 0 18px; }
+#videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 17px; }
+.video { padding: 0; overflow: hidden; animation: rise 0.5s both; }
+.thumb { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; cursor: pointer; position: relative; background: #101D3A; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb span { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; background: #2563EBdd; color: white; font-size: 20px; transition: scale 0.25s; }
+.thumb:hover span { scale: 1.18; }
+.info { padding: 14px; }
+.info h3 { font-size: 13px; line-height: 1.5; margin-bottom: 7px; }
+.done { margin-top: 12px; border: 1px solid #DBEAFE; background: #EFF6FF; color: #1D4ED8; border-radius: 9px;
+  padding: 8px 12px; font: 700 11px 'Inter', sans-serif; cursor: pointer; }
+.done.on { background: #10B981; border-color: #10B981; color: white; }
+dialog { width: min(900px, 94vw); margin: auto; border: 0; border-radius: 16px; padding: 14px; background: #101D3A; }
+dialog::backdrop { background: rgba(8,15,32,0.8); }
+dialog iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; display: block; }
+#close { float: right; margin-bottom: 10px; border: 0; border-radius: 8px; padding: 8px 13px; cursor: pointer; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <a href="/" class="logo">Hire<span>Nova.</span></a>
+  <div class="logo-sub">FIND • APPLY • GROW</div>
+  <div class="menu-title">WORKSPACE</div>
+  <a href="/"><span class="icon">⌂</span> Home</a>
+  <a href="/dashboard"><span class="icon">▦</span> Dashboard</a>
+  <a href="/jobs"><span class="icon">⌕</span> Find Jobs</a>
+  <a href="/my-applications"><span class="icon">▤</span> My Applications</a>
+  <a href="/my-interviews"><span class="icon">📅</span> My Interviews</a>
+  <a href="/skill-gap"><span class="icon">◎</span> Skill Gap Simulator</a>
+  <a href="/video-learning" class="active" aria-current="page"><span class="icon">▶</span> Video Learning</a>
+  <a href="/view-assignments"><span class="icon">▣</span> Company Assignments</a>
+  <a href="/my-assignment-results"><span class="icon">◈</span> Assignment Results</a>
+  <a href="/my-profile"><span class="icon">♙</span> My Profile</a>
+  <a href="/upload-resume"><span class="icon">⇧</span> Upload Resume</a>
+  <a href="/view-resume"><span class="icon">▧</span> View Resume</a>
+  <a href="/download-resume"><span class="icon">↓</span> Download Resume</a>
+  <a href="/notifications"><span class="icon">♧</span> Notifications</a>
+  <a href="/logout" class="logout"><span class="icon">↪</span> Logout</a>
+</nav>
+
+<main class="main">
+  <header class="welcome">
+    <small>LEARN WHILE YOU GROW</small>
+    <h1>Video Learning 🎬</h1>
+    <p>Choose a skill and watch lessons without leaving HireNova.</p>
+  </header>
+
+  <section class="panel">
+    <h2>Choose a Skill</h2>
+    <form class="filters" id="form">
+      <input class="search" id="search" type="search" maxlength="100" placeholder="e.g. python advanced course in tamil" aria-label="What do you want to learn?">
+      <select id="lang" aria-label="Video language">
+        <option value="">Any language</option>
+        <option value="english">English</option>
+        <option value="tamil">Tamil</option>
+        <option value="hindi">Hindi</option>
+        <option value="telugu">Telugu</option>
+        <option value="kannada">Kannada</option>
+        <option value="malayalam">Malayalam</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+    <div id="groups"></div>
+  </section>
+
+  <h2 id="heading">Lessons</h2>
+  <div class="progress">
+    <small id="status" role="status">Pick a skill above to see videos.</small>
+    <div class="bar"><div id="fill" style="width:0"></div></div>
+  </div>
+  <div id="videos"></div>
+
+  <div class="footer">Videos are provided by YouTube. © 2026 HireNova.</div>
+</main>
+
+<dialog id="player" aria-label="Video player">
+  <button type="button" id="close">✕ Close</button>
+  <div id="frame"></div>
+</dialog>
+
+<script type="application/json" id="data">{{ data|tojson }}</script>
+<script>
+const data = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const storeKey = "hirenova-watched-" + data.userId;
+
+let watched = new Set();
+try { watched = new Set(JSON.parse(localStorage.getItem(storeKey)) || []); } catch (e) {}
+
+let videos = [];
+let selected = "";
+
+function make(tag, className, text) {
+  const el = document.createElement(tag);
+  el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function drawSkills() {
+  const groups = [["RECOMMENDED FOR YOU", data.recommended], ["YOUR SKILLS", data.mine], ["ALL SKILLS", data.all]];
+
+  $("groups").replaceChildren(...groups.map(([title, skills]) => {
+    const found = skills;
+    if (!found.length) return "";
+
+    const group = make("div", "group");
+    const chips = make("div", "chips");
+
+    found.forEach(skill => {
+      const button = make("button", "chip" + (skill === selected ? " on" : ""), skill);
+      button.type = "button";
+      button.onclick = () => { $("search").value = ""; load(skill, skill); };
+      chips.append(button);
+    });
+
+    group.append(make("h3", "", title), chips);
+    return group;
+  }));
+}
+
+function drawProgress() {
+  const count = videos.filter(v => watched.has(v.id)).length;
+  $("status").textContent = count + " of " + videos.length + " lessons completed";
+  $("fill").style.width = (videos.length ? count / videos.length * 100 : 0) + "%";
+}
+
+function play(video) {
+  const frame = document.createElement("iframe");
+  frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(video.id) + "?autoplay=1";
+  frame.title = video.title;
+  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";   // YouTube needs this
+  $("frame").replaceChildren(frame);
+  $("player").showModal();
+}
+
+function card(video) {
+  const box = make("article", "card video");
+
+  const thumb = make("button", "thumb");
+  thumb.type = "button";
+  thumb.setAttribute("aria-label", "Play " + video.title);
+  const image = document.createElement("img");
+  image.src = video.thumbnail;
+  image.alt = "";
+  image.loading = "lazy";
+  thumb.append(image, make("span", "", "▶"));
+  thumb.onclick = () => play(video);
+
+  const done = make("button", "done");
+  done.type = "button";
+  const label = () => {
+    const on = watched.has(video.id);
+    done.textContent = on ? "✓ Completed" : "Mark as completed";
+    done.classList.toggle("on", on);
+  };
+  done.onclick = () => {
+    watched.has(video.id) ? watched.delete(video.id) : watched.add(video.id);
+    try { localStorage.setItem(storeKey, JSON.stringify([...watched])); } catch (e) {}
+    label();
+    drawProgress();
+  };
+  label();
+
+  const info = make("div", "info");
+  info.append(make("h3", "", video.title), make("small", "", video.channel), document.createElement("br"), done);
+  box.append(thumb, info);
+  return box;
+}
+
+let latest = 0;   // ignores replies to older searches
+
+async function load(text, skill = "") {
+  const request = ++latest;
+  const language = $("lang").value;
+  selected = skill;
+  videos = [];
+  drawSkills();
+  $("heading").textContent = "Lessons: " + text;
+  $("videos").replaceChildren();
+  $("fill").style.width = "0";
+  $("status").textContent = "Loading videos...";
+
+  try {
+    const response = await fetch("/video-learning/videos?q=" + encodeURIComponent(text)
+      + "&language=" + language);
+    const result = await response.json();
+    if (request !== latest) return;
+    if (!response.ok) { $("status").textContent = result.error; return; }
+
+    videos = result.videos;
+    $("videos").replaceChildren(...videos.map(card));
+    drawProgress();
+    if (!videos.length) $("status").textContent = "No lessons found. Try different words.";
+  } catch (error) {
+    if (request === latest) $("status").textContent = "Unable to load videos. Please try again.";
+  }
+}
+
+function stopVideo() {
+  $("frame").replaceChildren();
+}
+
+$("close").onclick = () => $("player").close();
+$("player").addEventListener("close", stopVideo);
+$("form").addEventListener("submit", event => {
+  event.preventDefault();
+  const text = $("search").value.trim();
+  if (text) load(text);
+});
+
+$("lang").addEventListener("change", () => {
+  const text = $("search").value.trim() || selected;
+  if (text) load(text, $("search").value.trim() ? "" : selected);
+});
+
+drawSkills();
+
+const first = new URLSearchParams(location.search).get("skill") || data.recommended[0];
+if (data.all.includes(first)) load(first, first);
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Gap Simulator - HireNova</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #F0F5FC; color: #172554; }
+
+.sidebar { width: 255px; height: 100vh; position: fixed; top: 0; left: 0; background: #101D3A;
+  padding: 28px 18px; display: flex; flex-direction: column; overflow-y: auto; }
+.sidebar a { display: flex; flex-shrink: 0; align-items: center; gap: 13px; text-decoration: none; color: #B9C7DD;
+  padding: 14px; border-radius: 11px; margin-bottom: 7px; font-size: 13px; font-weight: 500; transition: 0.3s; }
+.sidebar a:hover, .sidebar a.active { background: linear-gradient(110deg, #2563EB, #38BDF8); color: white;
+  box-shadow: 0 5px 15px rgba(37,99,235,0.25); }
+.sidebar .icon { font-size: 19px; }
+.sidebar a.logo { display: block; background: none; box-shadow: none; color: white; font-size: 27px;
+  font-weight: 800; padding: 8px 12px; margin-bottom: 0; }
+.logo span { color: #38BDF8; }
+.logo-sub { color: #94A3B8; font-size: 11px; padding-left: 14px; margin-bottom: 40px; }
+.menu-title { color: #7185A8; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; padding: 0 13px; margin-bottom: 15px; }
+.sidebar a.logout { margin-top: auto; background: rgba(239,68,68,0.12); color: #FCA5A5; }
+.sidebar a.logout:hover { background: #EF4444; color: white; }
+
+.main { margin-left: 255px; padding: 28px 35px; }
+
+.welcome { position: relative; overflow: hidden; border-radius: 19px; padding: 38px; color: white; margin-bottom: 28px;
+  background: linear-gradient(110deg, #172554, #1D4ED8, #38BDF8); background-size: 220% 220%;
+  animation: gradientMove 10s ease infinite; }
+.welcome::before, .welcome::after { content: ""; position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,0.08); animation: drift 7s ease-in-out infinite; }
+.welcome::before { width: 280px; height: 280px; right: 60px; top: -130px; }
+.welcome::after { width: 180px; height: 180px; right: -40px; bottom: -100px; animation-direction: reverse; }
+.welcome small { color: #BAE6FD; font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+.welcome h1 { font-size: 29px; margin: 14px 0 10px; }
+.welcome p { color: #DBEAFE; font-size: 14px; line-height: 1.7; max-width: 550px; }
+#note { display: block; margin-top: 10px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px; }
+.card { background: white; border: 1px solid #E3EAF5; border-radius: 15px; padding: 22px;
+  transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(37,99,235,0.09); }
+.stat-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center;
+  justify-content: center; font-size: 23px; margin-bottom: 16px; }
+.blue { background: #DBEAFE; } .green { background: #D1FAE5; } .purple { background: #EDE9FE; }
+.big { display: block; font-size: 29px; font-weight: 800; overflow-wrap: anywhere; }
+.label { display: block; font-size: 12px; color: #64748B; margin-top: 7px; }
+
+.panel { background: white; border: 1px solid #E3EAF5; border-radius: 16px; padding: 24px; margin-bottom: 22px; }
+h2 { font-size: 17px; margin-bottom: 15px; }
+p, small { color: #64748B; font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { border: 1px solid #DBEAFE; background: #EFF6FF; color: #1D4ED8; border-radius: 30px; padding: 9px 15px;
+  font: 600 12px 'Inter', sans-serif; }
+button.chip { background: white; cursor: pointer; transition: 0.25s; }
+button.chip:hover { transform: translateY(-3px); border-color: #38BDF8; }
+button.chip.on { background: linear-gradient(110deg, #2563EB, #38BDF8); color: white; border-color: transparent;
+  box-shadow: 0 5px 15px rgba(37,99,235,0.25); }
+
+#jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 17px; }
+.row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 5px; }
+.row strong:last-child { color: #2563EB; font-size: 18px; }
+.bar { height: 9px; background: #E3EAF5; border-radius: 9px; margin: 13px 0; overflow: hidden; }
+.bar div { height: 100%; border-radius: 9px; background: linear-gradient(90deg, #2563EB, #38BDF8, #10B981);
+  transition: width 0.7s ease; }
+.footer { text-align: center; color: #94A3B8; font-size: 11px; padding: 30px 0 10px; }
+
+.welcome, .stats, .panel { animation: rise 0.6s both; }
+.welcome { animation: rise 0.6s both, gradientMove 10s ease infinite; }
+.stats { animation-delay: 0.1s; }
+.panel { animation-delay: 0.2s; }
+
+@keyframes rise { from { opacity: 0; translate: 0 22px; } }
+@keyframes gradientMove { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes drift { 50% { translate: 0 -10px; } }
+
+@media(max-width: 750px) {
+  .sidebar { position: static; width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; gap: 4px; padding: 16px; }
+  .logo-sub, .menu-title { display: none; }
+  .sidebar a.logo { width: 100%; }
+  .sidebar a { padding: 9px; margin: 0; }
+  .sidebar a.logout { margin: 0; }
+  .main { margin-left: 0; padding: 18px; }
+  .stats { grid-template-columns: 1fr; }
+  .welcome { padding: 25px; }
+}
+@media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <a href="/" class="logo">Hire<span>Nova.</span></a>
+  <div class="logo-sub">FIND • APPLY • GROW</div>
+  <div class="menu-title">WORKSPACE</div>
+  <a href="/"><span class="icon">⌂</span> Home</a>
+  <a href="/dashboard"><span class="icon">▦</span> Dashboard</a>
+  <a href="/jobs"><span class="icon">⌕</span> Find Jobs</a>
+  <a href="/my-applications"><span class="icon">▤</span> My Applications</a>
+  <a href="/my-interviews"><span class="icon">📅</span> My Interviews</a>
+  <a href="/skill-gap" class="active" aria-current="page"><span class="icon">◎</span> Skill Gap Simulator</a>
+  <a href="/view-assignments"><span class="icon">▣</span> Company Assignments</a>
+  <a href="/my-assignment-results"><span class="icon">◈</span> Assignment Results</a>
+  <a href="/my-profile"><span class="icon">♙</span> My Profile</a>
+  <a href="/upload-resume"><span class="icon">⇧</span> Upload Resume</a>
+  <a href="/view-resume"><span class="icon">▧</span> View Resume</a>
+  <a href="/download-resume"><span class="icon">↓</span> Download Resume</a>
+  <a href="/notifications"><span class="icon">♧</span> Notifications</a>
+  <a href="/logout" class="logout"><span class="icon">↪</span> Logout</a>
+</nav>
+
+<main class="main">
+  <header class="welcome">
+    <small>PLAN YOUR NEXT STEP</small>
+    <h1>Skill Gap Simulator 🎯</h1>
+    <p>Tap a missing skill to see what would change if you learned it.</p>
+    <small id="note"></small>
+  </header>
+
+  <section class="stats">
+    <div class="card"><div class="stat-icon blue">📊</div><span class="big" id="avg">0%</span><span class="label">Average readiness</span></div>
+    <div class="card"><div class="stat-icon green">✅</div><span class="big" id="ready">0</span><span class="label">Jobs at 70% or more</span></div>
+    <div class="card"><div class="stat-icon purple">🚀</div><span class="big" id="best">-</span><span class="label">Best skill to learn next</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>Your Skills</h2>
+    <div class="chips" id="mine"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Skills to Try (most in demand first)</h2>
+    <div class="chips" id="missing"></div>
+  </section>
+
+  <h2>Job Readiness</h2>
+  <div id="jobs"></div>
+
+  <div class="footer">© 2026 HireNova. All Rights Reserved. | Find • Apply • Grow</div>
+</main>
+
+<script type="application/json" id="data">{{ data|tojson }}</script>
+<script>
+let data;
+try {
+  data = JSON.parse(document.getElementById("data").textContent);
+} catch (e) {
+  // Opened directly as a file, without Flask: show sample data
+  document.getElementById("note").textContent = "Demo mode: showing sample data.";
+  data = {
+    skills: ["python", "html"],
+    jobs: [
+      { title: "Python Developer", company: "Sample Co", location: "Pune", required: ["python", "flask", "sql"] },
+      { title: "Web Developer", company: "Demo Labs", location: "Chennai", required: ["html", "css", "javascript"] },
+      { title: "Data Analyst", company: "Example Ltd", location: "Delhi", required: ["python", "sql", "excel"] }
+    ]
+  };
+}
+
+const owned = new Set(data.skills);
+const trying = new Set();
+const lastWidth = new Map();   // lets bars animate from their old value
+const $ = id => document.getElementById(id);
+
+function make(tag, className, text) {
+  const el = document.createElement(tag);
+  el.className = className;
+  if (text !== undefined) el.textContent = text;   // textContent prevents script injection
+  return el;
+}
+
+function score(job, extra) {
+  const have = job.required.filter(s => owned.has(s) || extra.has(s)).length;
+  return Math.round(have / job.required.length * 100);
+}
+
+function total(extra) {
+  return data.jobs.reduce((sum, job) => sum + score(job, extra), 0);
+}
+
+function render() {
+  const count = data.jobs.length;
+  $("avg").textContent = (count ? Math.round(total(trying) / count) : 0) + "%";
+  $("ready").textContent = data.jobs.filter(j => score(j, trying) >= 70).length;
+
+  const demand = {};
+  data.jobs.forEach(j => j.required.forEach(s => {
+    if (!owned.has(s)) demand[s] = (demand[s] || 0) + 1;
+  }));
+
+  // Best next skill = biggest total readiness gain
+  let best = "-", gain = 0;
+  Object.keys(demand).filter(s => !trying.has(s)).forEach(s => {
+    const g = total(new Set([...trying, s])) - total(trying);
+    if (g > gain) { gain = g; best = s; }
+  });
+  $("best").textContent = best;
+
+  $("mine").replaceChildren(...(owned.size
+    ? [...owned].map(s => make("span", "chip", s))
+    : [make("p", "", "Add skills in My Profile to get started.")]));
+
+  $("missing").replaceChildren(...Object.keys(demand)
+    .sort((a, b) => demand[b] - demand[a])
+    .map(s => {
+      const button = make("button", "chip" + (trying.has(s) ? " on" : ""), `${s} (${demand[s]})`);
+      button.setAttribute("aria-pressed", trying.has(s));
+      button.onclick = () => {
+        trying.has(s) ? trying.delete(s) : trying.add(s);
+        render();
+      };
+      return button;
+    }));
+
+  $("jobs").replaceChildren(...(count
+    ? [...data.jobs].sort((a, b) => score(b, trying) - score(a, trying)).map(job => {
+        const now = score(job, trying);
+        const card = make("div", "card job");
+        const row = make("div", "row");
+        row.append(make("strong", "", job.title), make("strong", "", now + "%"));
+        const bar = make("div", "bar");
+        const fill = make("div", "");
+        fill.style.width = (lastWidth.get(job) || 0) + "%";
+        lastWidth.set(job, now);
+        requestAnimationFrame(() => requestAnimationFrame(() => fill.style.width = now + "%"));
+        bar.append(fill);
+        const gaps = job.required.filter(s => !owned.has(s) && !trying.has(s));
+        card.append(row, make("small", "", `${job.company} · ${job.location}`), bar,
+          make("small", "", gaps.length ? "Missing: " + gaps.join(", ") : "You cover all listed skills."));
+        return card;
+      })
+    : [make("p", "", "No jobs with recognised skills yet.")]));
+}
+
+render();
+</script>
+</body>
+</html>
