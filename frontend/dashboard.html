@@ -719,82 +719,6 @@ body {
     }
 }
 
-@media(max-width: 750px) {
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-    }
-
-    .sidebar .logo-sub {
-        margin-bottom: 20px;
-    }
-
-    .sidebar a {
-        display: inline-flex;
-        margin: 3px;
-        padding: 10px;
-    }
-
-    .sidebar .logout {
-        margin-top: 10px;
-    }
-
-    .main {
-        margin-left: 0;
-        padding: 18px;
-    }
-
-    .topbar {
-        flex-wrap: wrap;
-    }
-
-    .search-box {
-        width: 100%;
-    }
-
-    .stats-container {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .actions-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .welcome {
-        padding: 25px;
-    }
-
-    .welcome h1 {
-        font-size: 22px;
-    }
-
-    .ai-assistant {
-        grid-template-columns: 1fr;
-        padding: 25px;
-    }
-
-    .ai-visual {
-        min-height: 190px;
-    }
-}
-
-@media(max-width: 450px) {
-    .stats-container,
-    .actions-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .top-right {
-        gap: 12px;
-    }
-
-    .ai-content h2 {
-        font-size: 23px;
-    }
-}
-
 /* ===== VISUAL EFFECTS (same theme colours) ===== */
 
 .welcome { background-size: 220% 220%; animation: gradientMove 10s ease infinite; }
@@ -896,9 +820,129 @@ body {
 @keyframes pulse { 50% { box-shadow: 0 0 55px rgba(56,189,248,0.75); scale: 1.06; } }
 @keyframes pop { 50% { scale: 1.2; } }
 
-@media(max-width: 450px) {
-    .action-card.featured { flex-direction: column; align-items: flex-start; }
-    .badge { margin-left: 0; }
+/* ===== LAYOUT FOR EVERY SCREEN ===== */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+.main { max-width: 1500px; min-width: 0; }
+.content-grid > *, .stats-container > *, .actions-grid > *, .ai-assistant > * { min-width: 0; }
+.welcome h1 { overflow-wrap: anywhere; }
+.chart-area canvas { max-width: 100%; }
+.mobile-bar, .overlay, .bottom-nav, .menu-close { display: none; }
+
+/* Tablet and phone: the sidebar becomes a slide-in menu */
+@media(max-width: 900px) {
+    .mobile-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        position: sticky; top: 0; z-index: 90; background: #101D3A;
+        padding: 10px 14px; padding-top: calc(10px + env(safe-area-inset-top));
+    }
+    .mobile-bar .brand { color: white; font-size: 22px; font-weight: 800; text-decoration: none; }
+    .mobile-bar .brand span { color: #38BDF8; }
+    .mobile-bar button, .mobile-bar .bell {
+        width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+        border: 0; border-radius: 11px; background: rgba(255,255,255,0.1); color: white;
+        font-size: 22px; text-decoration: none; cursor: pointer;
+    }
+    .sidebar {
+        width: min(290px, 85vw); height: 100vh; height: 100dvh; z-index: 120;
+        transform: translateX(-105%); visibility: hidden;
+        transition: transform 0.3s, visibility 0.3s;
+        padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+    .sidebar > * { flex-shrink: 0; }
+    .sidebar .logo-sub { margin-bottom: 22px; }
+    body.menu-open { overflow: hidden; }
+    body.menu-open .sidebar { transform: none; visibility: visible; box-shadow: 10px 0 40px rgba(0,0,0,0.35); }
+    .menu-close {
+        display: block; position: absolute; top: 18px; right: 14px; width: 40px; height: 40px;
+        border: 0; border-radius: 10px; background: rgba(255,255,255,0.1); color: white;
+        font-size: 24px; cursor: pointer;
+    }
+    .overlay { display: block; position: fixed; inset: 0; z-index: 110; background: rgba(15,23,42,0.55);
+        opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    body.menu-open .overlay { opacity: 1; pointer-events: auto; }
+    .main { margin-left: 0; padding: 20px; }
+    .topbar { margin-bottom: 18px; flex-wrap: wrap; }
+    .top-right .notification { display: none; }
+    .search-box { flex: 1; width: auto; min-width: 220px; }
+    .content-grid { grid-template-columns: 1fr; }
+    .actions-grid { grid-template-columns: 1fr 1fr; }
+    .ai-assistant { grid-template-columns: 1fr; padding: 28px; }
+}
+
+/* Phone */
+@media(max-width: 600px) {
+    .main { padding: 14px; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+    /* Profile first, then a full-width search */
+    .topbar { flex-direction: column-reverse; align-items: stretch; gap: 12px; }
+    .search-box { flex: none; min-width: 0; padding: 12px 14px; }
+    .search-box input { font-size: 16px; } /* stops iPhone zooming on tap */
+
+    .welcome { padding: 22px 18px; min-height: 0; border-radius: 16px; margin-bottom: 22px; }
+    .welcome h1 { font-size: 21px; line-height: 1.35; }
+    .welcome p { font-size: 13px; }
+    .welcome-button { display: block; text-align: center; padding: 13px; }
+
+    .section-heading { flex-wrap: wrap; gap: 6px; }
+    .section-heading h2 { font-size: 17px; }
+    .section-heading > span { display: none; }
+
+    .stats-container { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+    .stat-card { padding: 14px; }
+    .stat-icon { width: 38px; height: 38px; font-size: 19px; }
+    .stat-card h2 { font-size: 24px; margin-top: 10px; }
+    .stat-card p { font-size: 11px; line-height: 1.4; }
+
+    .content-grid { gap: 14px; margin-bottom: 22px; }
+    .panel { padding: 16px; }
+    .panel-header { flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chart-area { height: 210px; }
+    .motivation { min-height: 0; padding: 22px 18px; }
+    .motivation h2 { font-size: 19px; }
+
+    .video-panel { gap: 12px; margin-bottom: 22px; }
+    .video-play { width: 48px; height: 48px; font-size: 19px; border-radius: 14px; }
+    .video-panel > div:nth-child(2) { flex: 1 1 100%; min-width: 0; order: 2; }
+    .video-chips a { padding: 10px 14px; font-size: 12px; }
+    .video-panel .ai-button { order: 3; width: 100%; justify-content: center; }
+
+    /* Quick access: compact rows that are easy to tap */
+    .actions-grid { grid-template-columns: 1fr; gap: 10px; }
+    .action-card { display: grid; grid-template-columns: 46px 1fr; column-gap: 13px; padding: 15px; align-content: start; }
+    .action-card .action-icon { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+    .action-card > :not(.action-icon) { grid-column: 2; }
+    .action-card h3 { margin-bottom: 4px; }
+    .action-card p { font-size: 12px; }
+    .action-card > div:last-child:not(.action-icon) { margin-top: 8px !important; }
+    .action-card.featured { display: grid; align-items: start; }
+    .badge { margin: 8px 0 0; justify-self: start; }
+
+    .ai-assistant { padding: 22px 18px; gap: 6px; }
+    .ai-content h2 { font-size: 21px; }
+    .ai-content h2 br { display: none; }
+    .ai-button { min-height: 44px; }
+    .ai-content .ai-button { display: flex; justify-content: center; }
+    .ai-visual { display: none; }
+    .footer { padding-top: 22px; line-height: 1.7; }
+
+    /* Bottom shortcut bar */
+    .bottom-nav {
+        display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+        background: white; border-top: 1px solid #E2EAF5; box-shadow: 0 -4px 18px rgba(15,23,42,0.08);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav a, .bottom-nav button {
+        flex: 1; min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; gap: 3px; border: 0; background: none; border-radius: 10px;
+        color: #64748B; font: 600 10px 'Inter', sans-serif; text-decoration: none; cursor: pointer;
+    }
+    .bottom-nav b { font-size: 20px; line-height: 1; font-weight: 500; }
+    .bottom-nav .active { color: #2563EB; background: #EFF6FF; }
+}
+
+@media(max-width: 340px) {
+    .stats-container { grid-template-columns: 1fr; }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -909,9 +953,19 @@ body {
 
 <body>
 
+<!-- MOBILE TOP BAR -->
+<header class="mobile-bar">
+    <button type="button" class="menu-open-button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <a href="/" class="brand">Hire<span>Nova.</span></a>
+    <a href="{{ url_for('notifications') }}" class="bell" aria-label="Notifications">🔔</a>
+</header>
+<div class="overlay"></div>
+
 <!-- SIDEBAR -->
 
-<div class="sidebar">
+<div class="sidebar" id="sidebar">
+
+<button type="button" class="menu-close" aria-label="Close menu">×</button>
 
 <a href="/" class="logo">Hire<span>Nova.</span></a>
 
@@ -1686,6 +1740,21 @@ body {
 
 <!-- FOOTER -->
 
+<!-- PHONE SHORTCUT BAR -->
+<nav class="bottom-nav" aria-label="Shortcuts">
+    <a href="/dashboard" class="active"><b>▦</b>Dashboard</a>
+    {% if user_type == "employer" %}
+    <a href="/post-job"><b>＋</b>Post Job</a>
+    <a href="/manage-jobs"><b>▤</b>My Jobs</a>
+    <a href="/employer-applications"><b>▣</b>Applications</a>
+    {% else %}
+    <a href="/jobs"><b>⌕</b>Jobs</a>
+    <a href="/my-applications"><b>▤</b>Applied</a>
+    <a href="{{ url_for('video_learning') }}"><b>▶</b>Learn</a>
+    {% endif %}
+    <button type="button" class="menu-open-button" aria-controls="sidebar" aria-expanded="false"><b>☰</b>Menu</button>
+</nav>
+
 <div class="footer">
     © 2026 HireNova. All Rights Reserved. | Find • Apply • Grow
 </div>
@@ -1695,6 +1764,34 @@ body {
 <!-- ================================= -->
 <!-- APPLICATION ANALYTICS CHARTS -->
 <!-- ================================= -->
+
+<script>
+(function () {
+    const body = document.body;
+    const openers = document.querySelectorAll(".menu-open-button");
+    const closer = document.querySelector(".menu-close");
+    let lastOpener = null;
+
+    function setMenu(open) {
+        body.classList.toggle("menu-open", open);
+        openers.forEach(function (b) { b.setAttribute("aria-expanded", open); });
+        if (open) setTimeout(function () { closer.focus(); }, 320);
+        else if (lastOpener) lastOpener.focus();
+    }
+
+    openers.forEach(function (b) {
+        b.addEventListener("click", function () { lastOpener = b; setMenu(true); });
+    });
+    closer.addEventListener("click", function () { setMenu(false); });
+    document.querySelector(".overlay").addEventListener("click", function () { setMenu(false); });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && body.classList.contains("menu-open")) setMenu(false);
+    });
+    window.matchMedia("(min-width: 901px)").addEventListener("change", function (e) {
+        if (e.matches) body.classList.remove("menu-open");
+    });
+})();
+</script>
 
 <script>
 

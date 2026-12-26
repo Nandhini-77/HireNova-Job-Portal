@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -922,146 +921,151 @@ td strong {
     }
 }
 
-@media(max-width: 850px) {
+.sidebar { overflow-y: auto; }
+.sidebar > * { flex-shrink: 0; }
+.main { min-width: 0; max-width: 1600px; }
+.stats-grid > *, .workspace-grid > *, .quotes-grid > *, .analytics-grid > *, .content-grid > * { min-width: 0; }
+.page-heading, .welcome h1 { overflow-wrap: anywhere; }
+.mobile-bar, .overlay, .bottom-nav, .menu-close { display: none; }
 
+/* Tablet and phone: the sidebar becomes a slide-in menu */
+@media(max-width: 900px) {
+    .mobile-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        position: sticky; top: 0; z-index: 90; background: var(--navy);
+        padding: 10px 14px; padding-top: calc(10px + env(safe-area-inset-top));
+    }
+    .mobile-bar .brand { color: white; font-size: 22px; font-weight: 800; text-decoration: none; }
+    .mobile-bar .brand span { color: var(--sky); }
+    .mobile-bar button, .mobile-bar .add {
+        width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+        border: 0; border-radius: 11px; background: rgba(255,255,255,0.1); color: white;
+        font-size: 22px; text-decoration: none; cursor: pointer;
+    }
     .sidebar {
-        width: 75px;
-        padding: 20px 10px;
+        width: min(290px, 85vw); height: 100vh; height: 100dvh; z-index: 120;
+        transform: translateX(-105%); visibility: hidden;
+        transition: transform 0.3s, visibility 0.3s;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
     }
+    .logo { padding: 45px 0 20px; }
+    .sidebar-bottom { padding-top: 14px; }
+    body.menu-open { overflow: hidden; }
+    body.menu-open .sidebar { transform: none; visibility: visible; box-shadow: 10px 0 40px rgba(0,0,0,0.35); }
+    .menu-close {
+        display: block; position: absolute; top: 12px; right: 12px; width: 40px; height: 40px;
+        border: 0; border-radius: 10px; background: rgba(255,255,255,0.1); color: white;
+        font-size: 24px; cursor: pointer;
+    }
+    .overlay { display: block; position: fixed; inset: 0; z-index: 110; background: rgba(15,23,42,0.55);
+        opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    body.menu-open .overlay { opacity: 1; pointer-events: auto; }
 
-    .logo img {
-        width: 48px;
-    }
-
-    .sidebar-label {
-        display: none;
-    }
-
-    .nav-links a {
-        justify-content: center;
-        padding: 13px 5px;
-        font-size: 0;
-    }
-
-    .nav-icon {
-        font-size: 19px;
-    }
-
-    .sidebar-bottom a {
-        text-align: center;
-        font-size: 0;
-    }
-
-    .sidebar-bottom a::first-letter {
-        font-size: 18px;
-    }
-
-    .main {
-        margin-left: 75px;
-        padding: 22px;
-    }
-
-    .welcome-image {
-        width: 42%;
-        height: 220px;
-    }
-
-    .quotes-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    .main { margin-left: 0; padding: 20px; }
+    .welcome { min-height: 0; flex-direction: column; align-items: stretch; gap: 18px; }
+    .welcome-image { width: 100%; height: auto; aspect-ratio: 16 / 8; margin: 0; }
+    .quotes-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* Phone */
 @media(max-width: 600px) {
+    .main { padding: 14px; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 
-    .main {
-        padding: 15px;
-    }
+    .topbar { gap: 12px; margin-bottom: 18px; }
+    .page-heading h2 { font-size: 19px; }
+    .page-heading p { font-size: 12px; }
+    .profile-info { display: none; }
 
-    .topbar {
-        align-items: flex-start;
-    }
+    .welcome { padding: 20px 18px; border-radius: 16px; margin-bottom: 22px; }
+    .welcome h1 { font-size: 21px; line-height: 1.35; }
+    .welcome-button { display: block; text-align: center; padding: 14px; }
+    .welcome-image { aspect-ratio: 16 / 10; }
 
-    .page-heading h2 {
-        font-size: 19px;
-    }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+    .stat-card { padding: 14px; }
+    .stat-icon { width: 38px; height: 38px; font-size: 18px; }
+    .stat-card h2 { font-size: 24px; margin-top: 10px; }
+    .stat-card p { font-size: 11px; line-height: 1.4; }
 
-    .profile-info {
-        display: none;
-    }
+    .analytics-panel, .panel { padding: 16px; }
+    .analytics-header { flex-direction: column; align-items: flex-start; }
+    .analytics-grid { grid-template-columns: 1fr; gap: 16px; }
+    .analytics-chart { height: 220px; }
+    .analytics-detail-card { padding: 13px; }
+    .analytics-detail-card p { font-size: 11px; }
+    .panel-heading a { padding: 10px 0 10px 10px; }
 
-    .welcome {
-        padding: 23px;
-        flex-direction: column;
-        align-items: flex-start;
-    }
+    /* Applications table turns into cards: no sideways scrolling */
+    .table-wrapper { overflow: visible; }
+    table { min-width: 0; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none; }
+    tbody tr { border: 1px solid var(--border); border-radius: 12px; padding: 6px 13px; margin-bottom: 10px; background: #F8FAFC; }
+    td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0;
+        font-size: 12px; text-align: right; overflow-wrap: anywhere; }
+    td::before { content: attr(data-label); color: var(--muted); font-size: 10px; font-weight: 700;
+        letter-spacing: 0.5px; text-align: left; flex-shrink: 0; }
+    td:last-child { border-bottom: 0; }
+    td[colspan] { display: block; text-align: center; }
+    td[colspan]::before { content: none; }
+    .save-button { min-height: 40px; padding: 9px 18px; font-size: 12px; }
 
-    .welcome h1 {
-        font-size: 21px;
-    }
+    /* Workspace: compact rows that are easy to tap */
+    .workspace-grid { grid-template-columns: 1fr; gap: 10px; }
+    .workspace-card { display: grid; grid-template-columns: 46px 1fr 18px; column-gap: 13px; align-items: center; padding: 15px; }
+    .workspace-icon { width: 46px; height: 46px; margin: 0; grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+    .workspace-card h4 { grid-column: 2; margin-bottom: 4px; }
+    .workspace-card p { grid-column: 2; }
+    .workspace-arrow { position: static; grid-column: 3; grid-row: 1 / span 2; }
 
-    .welcome-image {
-        width: 100%;
-        height: 210px;
-        margin: 5px 0 0;
-    }
+    .bottom-banner { flex-direction: column; align-items: stretch; padding: 20px 18px; }
+    .bottom-banner a { text-align: center; padding: 14px; font-size: 12px; }
+    .quotes-grid { grid-template-columns: 1fr; gap: 10px; }
+    .quote-card { min-height: 0; padding: 18px; }
+    .company-description { padding: 24px 18px; }
+    .company-description h3 { font-size: 18px; line-height: 1.45; }
+    .company-description p { font-size: 12px; line-height: 1.9; }
 
-    .stats-grid,
-    .workspace-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+    /* Bottom shortcut bar */
+    .bottom-nav {
+        display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+        background: white; border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(15,23,42,0.08);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
+    .bottom-nav a, .bottom-nav button {
+        flex: 1; min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; gap: 3px; border: 0; background: none; border-radius: 10px;
+        color: var(--muted); font: 600 10px 'Inter', sans-serif; text-decoration: none; cursor: pointer;
+    }
+    .bottom-nav b { font-size: 19px; line-height: 1; font-weight: 500; }
+    .bottom-nav .active { color: var(--blue); background: #EFF6FF; }
+}
 
-    .stat-card,
-    .workspace-card {
-        padding: 14px;
-    }
+@media(max-width: 340px) {
+    .stats-grid { grid-template-columns: 1fr; }
+}
 
-    .stat-card h2 {
-        font-size: 22px;
-    }
-
-    .bottom-banner {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .quotes-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .company-description {
-        padding: 25px 20px;
-    }
-
-    .company-description h3 {
-        font-size: 18px;
-    }
-
-    .company-description p {
-        font-size: 11px;
-    }
-
-    .analytics-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .analytics-chart {
-        height: 230px;
-    }
-
-    .analytics-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- MOBILE TOP BAR -->
+<header class="mobile-bar">
+    <button type="button" class="menu-open-button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <a href="{{ url_for('home') }}" class="brand">Hire<span>Nova.</span></a>
+    <a href="{{ url_for('post_job') }}" class="add" aria-label="Post a job">＋</a>
+</header>
+<div class="overlay"></div>
+
 <!-- SIDEBAR -->
 
-<aside class="sidebar">
+<aside class="sidebar" id="sidebar">
+
+    <button type="button" class="menu-close" aria-label="Close menu">×</button>
 
     <div class="logo">
         <img src="{{ url_for('static', filename='images/hirenova_logo.png') }}"
@@ -1149,7 +1153,8 @@ td strong {
                     <img
                         src="{{ url_for('static', filename='profile_photos/' ~ company_logo) }}"
                         alt="Company Logo"
-                        onerror="this.style.display='none'; this.parentElement.textContent='{{ (full_name or 'E')[0]|upper }}';">
+                        data-initial="{{ (full_name or 'E')[0]|upper }}"
+                        onerror="this.parentElement.textContent=this.dataset.initial;">
                 {% else %}
                     {{ (full_name or 'E')[0]|upper }}
                 {% endif %}
@@ -1391,13 +1396,13 @@ td strong {
 
                         <tr>
 
-                            <td>
+                            <td data-label="CANDIDATE">
                                 <strong>{{ application.full_name }}</strong>
                             </td>
 
-                            <td>{{ application.job_title }}</td>
+                            <td data-label="JOB POSITION">{{ application.job_title }}</td>
 
-                            <td>
+                            <td data-label="STATUS">
 
                                 {% if application.status == 'Pending' %}
 
@@ -1427,7 +1432,7 @@ td strong {
 
                             </td>
 
-                            <td>
+                            <td data-label="ACTION">
 
                                 <form method="POST"
                                       action="{{ url_for('save_candidate',
@@ -1688,6 +1693,44 @@ td strong {
 
 </main>
 
+<!-- PHONE SHORTCUT BAR -->
+<nav class="bottom-nav" aria-label="Shortcuts">
+    <a href="{{ url_for('dashboard') }}" class="active"><b>📊</b>Dashboard</a>
+    <a href="{{ url_for('manage_jobs') }}"><b>💼</b>My Jobs</a>
+    <a href="{{ url_for('employer_applications') }}"><b>📄</b>Applications</a>
+    <a href="{{ url_for('employer_resume_center') }}"><b>📁</b>Resumes</a>
+    <button type="button" class="menu-open-button" aria-controls="sidebar" aria-expanded="false"><b>☰</b>Menu</button>
+</nav>
+
+
+<!-- MENU SCRIPT -->
+<script>
+(function () {
+    const body = document.body;
+    const openers = document.querySelectorAll(".menu-open-button");
+    const closer = document.querySelector(".menu-close");
+    let lastOpener = null;
+
+    function setMenu(open) {
+        body.classList.toggle("menu-open", open);
+        openers.forEach(function (b) { b.setAttribute("aria-expanded", open); });
+        if (open) setTimeout(function () { closer.focus(); }, 320);
+        else if (lastOpener) lastOpener.focus();
+    }
+
+    openers.forEach(function (b) {
+        b.addEventListener("click", function () { lastOpener = b; setMenu(true); });
+    });
+    closer.addEventListener("click", function () { setMenu(false); });
+    document.querySelector(".overlay").addEventListener("click", function () { setMenu(false); });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && body.classList.contains("menu-open")) setMenu(false);
+    });
+    window.matchMedia("(min-width: 901px)").addEventListener("change", function (e) {
+        if (e.matches) body.classList.remove("menu-open");
+    });
+})();
+</script>
 
 <!-- CHART SCRIPT -->
 
